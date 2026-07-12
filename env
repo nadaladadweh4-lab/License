@@ -1,0 +1,17 @@
+# ══════════════════════════════════════════
+# .env — لا ترفع هذا الملف على GitHub أبداً
+# أضفه في .gitignore
+# ══════════════════════════════════════════
+
+PORT=3000
+
+# SQL Server
+DB_CONNECTION_STRING=Driver={SQL Server};Server=HP;Database=licenses;UID=sa;PWD=123;TrustServerCertificate=yes;
+
+# Orthophotos ArcGIS Credentials
+ORTHO_USER=geomolg
+ORTHO_PASS=Geomolg@mtit#2020
+ORTHO_HOST=orthophotos.geomolg.ps
+ORTHO_TOKEN_PATH=/adaptor/tokens/generateToken
+ORTHO_REFERER=https://orthophotos.geomolg.ps/
+ORTHO_SERVICE=Orthophotos_WB_2025_15cm_tif_PG1923

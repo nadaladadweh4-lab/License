@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج رخصة بناء - Building License Form</title>
+    <link rel="stylesheet" href="license-form-style.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo.png" alt="Logo" class="logo">
+                <span class="nav-title">نظام رخص البناء الإلكتروني</span>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-secondary" onclick="window.location.href='index.html'">
+                    العودة للرئيسية
+                </button>
+                <button class="btn btn-secondary" id="btnLogout">
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- محتوى الصفحة -->
+    <div class="form-container">
+        <h1 class="form-title">نموذج رخصة بناء</h1>
+        
+        <!-- رسائل النظام -->
+        <div id="successMessage" class="message success-message">
+            <span id="successText"></span>
+        </div>
+        
+        <div id="errorMessage" class="message error-message">
+            <span id="errorText"></span>
+        </div>
+        
+        <div id="loadingMessage" class="message loading-message">
+            جاري حفظ البيانات...
+        </div>
+
+        <form id="licenseForm">
+            <!-- القسم الأول: معلومات حساب الرخصة -->
+            <section class="form-section section-1">
+                <h2 class="section-title">القسم الأول: معلومات حساب الرخصة</h2>
+                <div class="vertical-fields">
+                    <div class="form-group">
+                        <label for="localAuthorityClassification">تصنيف الهيئة المحلية <span class="required">*</span></label>
+                        <select id="localAuthorityClassification" name="localAuthorityClassification" required>
+                            <option value="">اختر التصنيف</option>
+                            <option value="بلدية أ">بلدية أ</option>
+                            <option value="بلدية ب">بلدية ب</option>
+                            <option value="بلدية ج">بلدية ج</option>
+                            <option value="مجلس قروي">مجلس قروي</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interfaceParameters">محددات الواجهة</label>
+                        <input type="text" id="interfaceParameters" name="interfaceParameters" placeholder="أدخل محددات الواجهة">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="buildingElements">عناصر البناء</label>
+                        <input type="text" id="buildingElements" name="buildingElements" placeholder="أدخل عناصر البناء">
+                    </div>
+                </div>
+            </section>
+
+            <!-- خط فاصل -->
+            <hr class="section-divider">
+
+            <!-- القسم الثاني: معلومات طباعة الرخصة -->
+            <section class="form-section section-2">
+                <h2 class="section-title">القسم الثاني: معلومات طباعة الرخصة</h2>
+                <div class="horizontal-row">
+                    <div class="form-group">
+                        <label for="licenseIssueDate">تاريخ إصدار الترخيص <span class="required">*</span></label>
+                        <input type="date" id="licenseIssueDate" name="licenseIssueDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sessionNumber">صدق بجلسة رقم <span class="required">*</span></label>
+                        <input type="number" id="sessionNumber" name="sessionNumber" placeholder="رقم الجلسة" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sessionDate">بتاريخ <span class="required">*</span></label>
+                        <input type="date" id="sessionDate" name="sessionDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fileNumber">رقم الملف <span class="required">*</span></label>
+                        <input type="text" id="fileNumber" name="fileNumber" placeholder="رقم الملف" required>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم الثالث: بيانات الموقع -->
+            <section class="form-section section-3">
+                <h2 class="section-title">القسم الثالث: بيانات الموقع</h2>
+                <div class="table-responsive">
+                    <table class="data-table location-table">
+                        <thead>
+                            <tr>
+                                <th>المحافظة</th>
+                                <th>المدينة / القرية</th>
+                                <th>الحي</th>
+                                <th>الشارع</th>
+                                <th>الحوض</th>
+                                <th>القسيمة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input type="text" id="governorate" name="governorate" readonly placeholder="تلقائي" title="يتم ملؤه تلقائياً من البلدة">
+                                </td>
+                                <td>
+                                    <select id="cityVillage" name="cityVillage" required>
+                                        <option value="">اختر البلدة</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <input type="text" id="neighborhood" name="neighborhood" placeholder="الحي">
+                                </td>
+                                <td>
+                                    <input type="text" id="street" name="street" placeholder="الشارع">
+                                </td>
+                                <td>
+                                    <input type="text" id="basin" name="basin" placeholder="الحوض">
+                                </td>
+                                <td>
+                                    <input type="text" id="parcel" name="parcel" placeholder="القسيمة">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- القسم الرابع: الأطراف المعنية -->
+            <section class="form-section section-4">
+                <h2 class="section-title">القسم الرابع: الأطراف المعنية</h2>
+                <div class="table-responsive">
+                    <table class="data-table stakeholders-table">
+                        <thead>
+                            <tr>
+                                <th>الصفة</th>
+                                <th>الاسم</th>
+                                <th>رقم الهوية</th>
+                                <th>العنوان</th>
+                                <th>رقم الهاتف</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- صاحب الرخصة -->
+                            <tr>
+                                <td class="role-cell">صاحب الرخصة</td>
+                                <td>
+                                    <input type="text" id="ownerName" name="ownerName" placeholder="الاسم" required>
+                                </td>
+                                <td>
+                                    <input type="text" id="ownerID" name="ownerID" placeholder="9 أرقام" 
+                                           pattern="[0-9]{9}" maxlength="9" required 
+                                           title="يجب إدخال 9 أرقام فقط">
+                                </td>
+                                <td>
+                                    <input type="text" id="ownerAddress" name="ownerAddress" placeholder="العنوان">
+                                </td>
+                                <td>
+                                    <input type="text" id="ownerPhone" name="ownerPhone" placeholder="10 أرقام" 
+                                           pattern="[0-9]{10}" maxlength="10" required 
+                                           title="يجب إدخال 10 أرقام فقط">
+                                </td>
+                            </tr>
+                            
+                            <!-- المكتب المصمم -->
+                            <tr>
+                                <td class="role-cell">المكتب المصمم</td>
+                                <td>
+                                    <input type="text" id="designOfficeName" name="designOfficeName" placeholder="الاسم" required>
+                                </td>
+                                <td>
+                                    <input type="text" id="designOfficeID" name="designOfficeID" placeholder="9 أرقام" 
+                                           pattern="[0-9]{9}" maxlength="9" required 
+                                           title="يجب إدخال 9 أرقام فقط">
+                                </td>
+                                <td>
+                                    <input type="text" id="designOfficeAddress" name="designOfficeAddress" placeholder="العنوان">
+                                </td>
+                                <td>
+                                    <input type="text" id="designOfficePhone" name="designOfficePhone" placeholder="10 أرقام" 
+                                           pattern="[0-9]{10}" maxlength="10" required 
+                                           title="يجب إدخال 10 أرقام فقط">
+                                </td>
+                            </tr>
+                            
+                            <!-- المهندس المشرف -->
+                            <tr>
+                                <td class="role-cell">المهندس المشرف</td>
+                                <td>
+                                    <input type="text" id="supervisorName" name="supervisorName" placeholder="الاسم" required>
+                                </td>
+                                <td>
+                                    <input type="text" id="supervisorID" name="supervisorID" placeholder="9 أرقام" 
+                                           pattern="[0-9]{9}" maxlength="9" required 
+                                           title="يجب إدخال 9 أرقام فقط">
+                                </td>
+                                <td>
+                                    <input type="text" id="supervisorAddress" name="supervisorAddress" placeholder="العنوان">
+                                </td>
+                                <td>
+                                    <input type="text" id="supervisorPhone" name="supervisorPhone" placeholder="10 أرقام" 
+                                           pattern="[0-9]{10}" maxlength="10" required 
+                                           title="يجب إدخال 10 أرقام فقط">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- القسم الخامس: نص القرار والاعتماد -->
+            <section class="form-section section-5">
+                <h2 class="section-title">القسم الخامس: نص القرار والاعتماد</h2>
+                
+                <!-- فقرة متغيرة -->
+                <div class="decision-intro">
+                    <p class="decision-text">
+                        إستناداً إلى مصادقة اللجنة الإقليمية المذكورة رقم: 
+                        <input type="number" id="committeeApprovalNumber" name="committeeApprovalNumber" 
+                               class="inline-input" placeholder="رقم" required>
+                        بتاريخ: 
+                        <input type="date" id="committeeApprovalDate" name="committeeApprovalDate" 
+                               class="inline-input" required>
+                        يسمح بترخيص الآتي:
+                    </p>
+                </div>
+                
+                <!-- مربع نص لوصف الترخيص -->
+                <div class="form-group">
+                    <label for="licenseDescription">وصف الترخيص <span class="required">*</span></label>
+                    <textarea id="licenseDescription" name="licenseDescription" rows="5" 
+                              placeholder="أدخل وصف تفصيلي للترخيص..." required></textarea>
+                </div>
+                
+                <!-- فقرة قانونية ثابتة -->
+                <div class="legal-paragraph">
+                    <p>
+                        شريطة أن الأعمال المذكورة وفقاً لنظام الأبنية والتخطيط الصادر بمقتضى قانون تنظيم المدن والقرى رقم 79 لسنة 1966، 
+                        ووفقاً للملحقات الموقعة والمصادق عليها والملحقة بهذه الرخصة وأن تنفيذ الشروط الخاصة التالية المعلنة بموجب القرار:
+                    </p>
+                </div>
+                
+                <!-- مربع نص للشروط الخاصة -->
+                <div class="form-group">
+                    <label for="specialConditions">الشروط الخاصة <span class="required">*</span></label>
+                    <textarea id="specialConditions" name="specialConditions" rows="5" 
+                              placeholder="أدخل الشروط الخاصة..." required></textarea>
+                </div>
+            </section>
+
+            <!-- القسم السادس: الرسوم المالية -->
+            <section class="form-section section-6">
+                <h2 class="section-title">القسم السادس: الرسوم المالية</h2>
+                <div class="fees-row">
+                    <div class="fee-group">
+                        <label>رسوم (غير مستردة) بتاريخ:</label>
+                        <div class="fee-inputs">
+                            <input type="date" id="nonRefundableFeeDate" name="nonRefundableFeeDate" required>
+                            <span class="fee-label">بموجب وصل رقم:</span>
+                            <input type="text" id="nonRefundableFeeReceipt" name="nonRefundableFeeReceipt" 
+                                   placeholder="رقم الوصل" required>
+                        </div>
+                    </div>
+                    
+                    <div class="fee-group">
+                        <label>دفعت بقية رسوم البناء بتاريخ:</label>
+                        <div class="fee-inputs">
+                            <input type="date" id="remainingFeeDate" name="remainingFeeDate" required>
+                            <span class="fee-label">بموجب وصل رقم:</span>
+                            <input type="text" id="remainingFeeReceipt" name="remainingFeeReceipt" 
+                                   placeholder="رقم الوصل" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- رسوم بدل قائم -->
+                <div class="fee-row">
+                    <span class="fee-label">
+                        رسوم بدل قائم
+                        <span class="tooltip-icon" title="تُحسب هذه الرسوم فقط على الأبنية القائمة المطلوب ترخيصها بنسبة 20% من قيمتها">?</span>
+                    </span>
+                    <span id="replacementFeesTotal" class="fee-value">0 دينار</span>
+                </div>
+                <div class="fee-breakdown" id="replacementFeesBreakdown" style="display: none; font-size: 0.85em; color: #666; margin-top: 2px;"></div>
+            </section>
+
+            <!-- أزرار التحكم -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <span>💾</span> حفظ الرخصة
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="clearForm()">
+                    <span>🔄</span> مسح الحقول
+                </button>
+                <button type="button" class="btn btn-info" onclick="printForm()">
+                    <span>🖨️</span> طباعة
+                </button>
+                <button type="button" class="btn btn-back" onclick="window.location.href='index.html'">
+                    <span>↩️</span> العودة للرئيسية
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script src="license-form-app.js"></script>
+</body>
+</html>

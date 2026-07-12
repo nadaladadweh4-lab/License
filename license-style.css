@@ -1,0 +1,509 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Cairo', 'Tajawal', Arial, sans-serif;
+    background: #f0f0f0;
+    padding: 1rem;
+    color: #000;
+    direction: rtl;
+}
+
+/* ═══════════════════════════════════════════
+   المستند الرئيسي
+═══════════════════════════════════════════ */
+.license-document {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #F5E6D3;
+    padding: 1.2rem 1.6rem;
+    border: 2px solid #8B7355;
+    font-size: 13px;
+    font-family: 'Cairo', sans-serif;
+    line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════
+   الترويسة — flex layout
+═══════════════════════════════════════════ */
+.header-wrap {
+    width: 100%;
+    margin-bottom: 0.4em;
+    padding-bottom: 0.3em;
+    direction: rtl;
+}
+
+/* الصف العلوي: ثلاث كتل موسّطة عمودياً */
+.hd-top-row {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;        /* كل الكتل بنفس الارتفاع */
+    justify-content: space-between;
+    width: 100%;
+    gap: 0.5em;
+    padding: 0.3em 0;
+}
+
+.hd-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    align-self: stretch;
+}
+
+/* الكتلة اليسرى: توسيط عمودي */
+.hd-left {
+    justify-content: center;
+}
+
+/* الكتلة الوسطى: البسملة أعلى، رخصة الإعمار أسفل */
+.hd-center {
+    justify-content: space-between;
+}
+
+/* الكتلة اليمنى: position:relative لتحديد الرقم بالمطلق */
+.hd-right {
+    justify-content: center;   /* نصوص اللجنة موسّطة عمودياً */
+    align-items: center;
+    position: relative;        /* أساس لـ position:absolute على الرقم */
+}
+.hd-right-top {
+    text-align: center;
+}
+/* رقم الرخصة: مُثبَّت أسفل الحاوية اليمنى — مستقل لا يحرك النصوص */
+.hd-license-num-wrap {
+    position: absolute;
+    bottom: 0;
+    right: 50%;
+    transform: translateX(50%);   /* توسيط أفقي داخل العمود */
+    text-align: center;
+}
+
+/* الصف السفلي: رخصة الإعمار وسط + رقم يمين */
+.hd-bottom-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.15em 0 0;
+    direction: rtl;
+}
+.hd-bottom-spacer {
+    flex: 1;
+}
+.hd-permit-label {
+    font-size: 0.95em;
+    font-weight: 700;
+    text-align: center;
+    margin-top: auto;    /* يدفع النص للأسفل */
+}
+.hd-license-num-wrap {
+    text-align: center;
+    align-self: center;
+}
+
+/* النصوص */
+.hd-palestine {
+    font-size: 1.85em;
+    font-weight: 800;
+    text-decoration: none;
+    line-height: 1.2;
+}
+.hd-subline {
+    font-size: 0.9em;
+    font-weight: 600;
+    line-height: 1.7;
+}
+.hd-bismillah {
+    font-size: 0.95em;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 0.3em;
+    text-align: center;
+}
+.hd-logo {
+    width: 75px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+.hd-committee {
+    font-size: 0.95em;
+    font-weight: 700;
+    line-height: 1.5;
+}
+.hd-governorate {
+    font-size: 0.9em;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.lr-num {
+    font-size: 1.5em;
+    font-weight: 800;
+    color: #C41E3A;
+    display: inline-block;
+}
+
+/* ═══════════════════════════════════════════
+   جدول التواريخ
+═══════════════════════════════════════════ */
+.dates-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+    margin: 0.3em 0 0.4em;
+    font-size: 0.88em;
+    font-weight: 600;
+}
+.dates-tbl td {
+    border: none;
+    background: transparent;
+    padding: 0.1em 0.3em;
+    white-space: nowrap;
+}
+.dt-right { text-align: right; }
+.dt-left  { text-align: left; }
+
+/* ═══════════════════════════════════════════
+   النصوص المتغيرة — رفيعة وحمراء
+═══════════════════════════════════════════ */
+.red-text {
+    color: #C41E3A;
+    font-weight: 400;
+    display: inline;
+    min-width: 20px;
+    border-bottom: 1px solid transparent;
+}
+.red-text:focus {
+    outline: none;
+    border-bottom: 1px dashed #C41E3A;
+}
+.read-only-field { cursor: default; caret-color: transparent; }
+.read-only-field:focus { outline: none !important; border-bottom-color: transparent !important; }
+
+/* ═══════════════════════════════════════════
+   الجداول
+═══════════════════════════════════════════ */
+.info-table,
+.stakeholders-table,
+.fees-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.35em 0;
+    background: #E8D4BA;
+    font-size: 0.86em;
+}
+.info-table th, .info-table td,
+.stakeholders-table th, .stakeholders-table td,
+.fees-table th, .fees-table td {
+    border: 1.5px solid #8B7355;
+    padding: 0.3em 0.4em;
+    text-align: center;
+}
+.info-table thead th,
+.stakeholders-table thead th,
+.fees-table thead th {
+    background: #D4C4AB;
+    font-weight: 700;
+}
+.info-table tbody td,
+.stakeholders-table tbody td { background: #ECDFC8; }
+.fees-table tbody td          { background: #ECDFC8; }
+.fees-table tfoot td          { background: #D4C4AB; font-weight: 700; }
+.stakeholders-table tbody td:first-child {
+    font-weight: 700;
+    background: #D4C4AB;
+    text-align: right;
+    padding-right: 0.6em;
+}
+.info-table tbody td:last-child { text-align: right; padding-right: 0.6em; }
+.total-label { text-align: right; padding-right: 0.8em; }
+
+/* صف الإعفاء من الرسوم داخل الجدول */
+.exemption-label {
+    text-align: center;
+    font-weight: 700;
+    background: #fff0f0 !important;
+    color: #C41E3A;
+    font-size: 0.92em;
+    border: 1.5px solid #8B7355;
+}
+.exemption-reason {
+    text-align: right;
+    font-weight: 600;
+    background: #fff0f0 !important;
+    color: #C41E3A;
+    font-size: 0.92em;
+    padding-right: 0.8em;
+    border: 1.5px solid #8B7355;
+}
+
+/* ═══════════════════════════════════════════
+   نصوص المستند — الثابتة عريضة
+═══════════════════════════════════════════ */
+.approval-section {
+    margin: 0.4em 0 0.2em;
+    font-size: 0.88em;
+    line-height: 1.7;
+    font-weight: 700;
+}
+.approval-section p { margin-bottom: 0.1em; }
+.license-allowed-text { margin-top: 0.05em; font-weight: 700; }
+
+.legal-text {
+    margin: 0.3em 0;
+    font-size: 0.87em;
+    line-height: 1.7;
+    text-align: justify;
+    font-weight: 700;
+}
+.legal-text p { margin-bottom: 0.2em; }
+
+.payment-section {
+    margin: 0.3em 0;
+    font-size: 0.87em;
+    line-height: 1.8;
+    text-align: right;
+    font-weight: 700;
+}
+.payment-section p { margin-bottom: 0.05em; }
+.payment-line { white-space: nowrap; }
+
+/* ═══════════════════════════════════════════
+   خط فاصل — مخفي
+═══════════════════════════════════════════ */
+.sep-line { display: none; }
+
+/* ═══════════════════════════════════════════
+   التوقيعات
+═══════════════════════════════════════════ */
+.sig-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+    table-layout: fixed;
+    margin-top: 0.8em;
+}
+.sig-cell {
+    border: none;
+    background: transparent;
+    padding: 0.2em 0.5em;
+    vertical-align: bottom;
+}
+.sig-right { width: 40%; text-align: right; }
+.sig-mid   { width: 20%; }
+.sig-left  { width: 40%; text-align: right; }
+.sig-label { font-size: 0.87em; font-weight: 600; }
+.sig-line-div {
+    border-bottom: 1.5px solid #000;
+    margin-top: 0.5em;
+    width: 80%;
+}
+
+/* ═══════════════════════════════════════════
+   أزرار التحكم
+═══════════════════════════════════════════ */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 2px dashed #8B7355;
+}
+.btn-back, .btn-print {
+    padding: 0.65rem 2rem;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.btn-back        { background: #1B5E6F; color: #fff; }
+.btn-back:hover  { background: #0F3D4A; }
+.btn-print       { background: #2E7D32; color: #fff; }
+.btn-print:hover { background: #1B5E20; }
+
+/* ═══════════════════════════════════════════
+   الطباعة — A4
+   ┌─ license-document (flex column, 297mm) ─┐
+   │  header-tbl   → flex-shrink: 0          │
+   │  dates-tbl    → flex-shrink: 0          │
+   │  body-content → flex: 1  (يتمدد)        │
+   │  sig-tbl      → flex-shrink: 0          │
+   └──────────────────────────────────────── ┘
+═══════════════════════════════════════════ */
+@media print {
+    @page { size: A4 portrait; margin: 0; }
+
+    *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    html, body {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        background: #F5E6D3 !important;
+    }
+
+    .no-print, .controls { display: none !important; }
+
+    .license-document {
+        width: 210mm !important;
+        max-width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 7mm 8mm !important;
+        border: none !important;
+        background: #F5E6D3 !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    /* الترويسة — ثابتة */
+    .header-wrap {
+        flex-shrink: 0 !important;
+        width: 100% !important;
+    }
+    .hd-top-row {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: stretch !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+    }
+    .hd-block {
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        align-self: stretch !important;
+    }
+    .hd-bottom-row {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+    }
+    .hd-bottom-spacer { flex: 1 !important; }
+    .hd-permit-label  { font-size: 0.95em !important; font-weight: 700 !important; text-align: center !important; margin-top: auto !important; }
+    /* ثبات رقم الرخصة عند الطباعة */
+    .hd-right {
+        position: relative !important;
+        justify-content: center !important;
+    }
+    .hd-license-num-wrap {
+        position: absolute !important;
+        bottom: 0 !important;
+        right: 50% !important;
+        transform: translateX(50%) !important;
+        text-align: center !important;
+    }
+
+    /* جدول التواريخ — ثابت */
+    .dates-tbl {
+        flex-shrink: 0 !important;
+        display: table !important;
+        width: 100% !important;
+    }
+    .dates-tbl tbody { display: table-row-group !important; }
+    .dates-tbl tr    { display: table-row !important; }
+    .dates-tbl td    { display: table-cell !important; }
+
+    /* المحتوى الوسط — يتمدد */
+    .body-content {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        overflow: hidden !important;
+        min-height: 0 !important;
+    }
+
+    .sep-line { display: none !important; }
+
+    /* التوقيعات — ثابتة في الأسفل */
+    .sig-tbl {
+        flex-shrink: 0 !important;
+        display: table !important;
+        width: 100% !important;
+        margin-top: 4mm !important;
+    }
+    .sig-tbl tbody { display: table-row-group !important; }
+    .sig-tbl tr    { display: table-row !important; }
+    .sig-cell      { display: table-cell !important; }
+    .sig-right { width: 40% !important; }
+    .sig-mid   { width: 20% !important; }
+    .sig-left  { width: 40% !important; }
+
+    /* كل النصوص سوداء ماعدا رقم الرخصة */
+    * { color: #000 !important; }
+
+    .red-text {
+        color: #000 !important;
+        font-weight: 400 !important;
+        border: none !important;
+    }
+
+    #licenseId, .lr-num {
+        color: #C41E3A !important;
+        font-weight: 800 !important;
+    }
+
+    [contenteditable] { border: none !important; outline: none !important; }
+
+    .header-tbl { border-bottom: 1px solid #8B7355 !important; }
+
+    .info-table, .stakeholders-table, .fees-table {
+        background: #E8D4BA !important;
+        margin: 0.2mm 0 !important;
+    }
+    .info-table th, .info-table td,
+    .stakeholders-table th, .stakeholders-table td,
+    .fees-table th, .fees-table td {
+        border: 1px solid #8B7355 !important;
+        background: #ECDFC8 !important;
+        padding: 0.25em 0.35em !important;
+    }
+    .info-table thead th,
+    .stakeholders-table thead th,
+    .fees-table thead th,
+    .fees-table tfoot td,
+    .stakeholders-table tbody td:first-child {
+        background: #D4C4AB !important;
+    }
+
+    .exemption-label,
+    .exemption-reason {
+        background: #fff0f0 !important;
+        color: #C41E3A !important;
+    }
+
+    table { page-break-inside: avoid !important; }
+    .sig-line-div { border-bottom: 1px solid #000 !important; }
+}
+
+/* ═══════════════════════════════════════════
+   شاشات صغيرة
+═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .controls { flex-direction: column; }
+    .btn-back, .btn-print { width: 100%; }
+}

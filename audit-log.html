@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل التعديلات — نظام رخص البناء</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --br:      #3D1F1A;
+            --br2:     #5C2E26;
+            --gold:    #C9A84C;
+            --goldf:   #E8C97A;
+            --goldPale:#F5E9C0;
+            --ivory:   #FAF7F0;
+            --beige:   #F0E6D3;
+            --beige2:  #EDE0C8;
+            --beige3:  #DDD0B8;
+            --stone:   #C4B49A;
+            --white:   #FFFFFF;
+            --tmid:    #6B4A3A;
+            --tsoft:   #9A7060;
+            --tdim:    #B8A898;
+            --red:     #C62828;
+            --green:   #3A6B45;
+            --blue:    #2B5282;
+            --shadow:  rgba(61,31,26,.10);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--ivory);
+            font-family: 'Tajawal', sans-serif;
+            color: var(--br);
+            min-height: 100vh;
+        }
+
+        .page-body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.4rem 2rem 5rem;
+        }
+
+        /* ── PAGE INTRO ── */
+        .page-intro {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1.5px solid var(--beige3);
+        }
+
+        .page-intro-left h2 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--br);
+        }
+
+        .page-intro-left p {
+            font-size: .82rem;
+            color: var(--tsoft);
+            margin-top: .25rem;
+        }
+
+        .btn-back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .5rem 1.1rem;
+            background: var(--white);
+            border: 1.5px solid var(--beige3);
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--tmid);
+            text-decoration: none;
+            transition: all .2s;
+            white-space: nowrap;
+        }
+        .btn-back-home:hover {
+            border-color: var(--gold);
+            color: var(--br);
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        /* ── STATS ── */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1.5px solid var(--beige3);
+            border-radius: 14px;
+            padding: 1.1rem 1.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: .25rem;
+            transition: box-shadow .2s, border-color .2s;
+        }
+        .stat-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 4px 18px var(--shadow);
+        }
+
+        .stat-label {
+            font-size: .7rem;
+            font-weight: 700;
+            color: var(--tsoft);
+            letter-spacing: .4px;
+        }
+
+        .stat-val {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--br);
+            line-height: 1;
+        }
+        .stat-val.gold  { color: var(--gold); }
+        .stat-val.sm    { font-size: 1rem; padding-top: .3rem; font-weight: 700; }
+
+        /* ── FILTERS ── */
+        .filters-wrap {
+            background: var(--white);
+            border: 1.5px solid var(--beige3);
+            border-radius: 14px;
+            padding: 1.3rem 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 12px var(--shadow);
+        }
+
+        .filters-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: .78rem;
+            font-weight: 800;
+            color: var(--tsoft);
+            letter-spacing: .5px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        /* Smart filter rows */
+        .filter-rows { display: flex; flex-direction: column; gap: .65rem; }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+        }
+
+        .filter-type-select {
+            background: var(--ivory);
+            border: 1.5px solid var(--beige3);
+            border-radius: 8px;
+            padding: .6rem .85rem;
+            font-family: 'Tajawal', sans-serif;
+            font-size: .83rem;
+            color: var(--br);
+            outline: none;
+            cursor: pointer;
+            min-width: 155px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .filter-type-select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,168,76,.12);
+            background: var(--white);
+        }
+
+        .filter-value-wrap { flex: 1; display: flex; gap: .5rem; }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: .3rem;
+            flex: 1;
+        }
+
+        .filter-label {
+            font-size: .7rem;
+            font-weight: 700;
+            color: var(--tmid);
+        }
+
+        .filter-input {
+            background: var(--ivory);
+            border: 1.5px solid var(--beige3);
+            border-radius: 8px;
+            padding: .6rem .85rem;
+            font-family: 'Tajawal', sans-serif;
+            font-size: .85rem;
+            color: var(--br);
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+            width: 100%;
+        }
+        .filter-input::placeholder { color: var(--tdim); }
+        .filter-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,168,76,.12);
+            background: var(--white);
+        }
+
+        .btn-remove-row {
+            width: 30px; height: 30px;
+            border-radius: 7px;
+            border: 1.5px solid var(--beige3);
+            background: var(--white);
+            color: var(--tsoft);
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            transition: all .15s;
+        }
+        .btn-remove-row:hover { border-color: var(--red); color: var(--red); }
+
+        /* bottom bar */
+        .filters-bar {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            margin-top: .85rem;
+        }
+
+        .btn-add-filter {
+            display: flex; align-items: center; gap: .4rem;
+            padding: .52rem 1rem;
+            background: var(--white);
+            border: 1.5px dashed var(--beige3);
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: .8rem; font-weight: 700;
+            color: var(--tsoft);
+            cursor: pointer;
+            transition: all .2s;
+        }
+        .btn-add-filter:hover { border-color: var(--gold); color: var(--br); }
+
+        .btn-search {
+            display: flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .52rem .9rem;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: .77rem;
+            font-weight: 700;
+            color: var(--tdim);
+            cursor: pointer;
+            transition: color .15s;
+            white-space: nowrap;
+        }
+        .btn-search:hover { color: var(--br); }
+
+        .btn-clear-all {
+            margin-right: auto;
+            padding: .52rem .9rem;
+            background: transparent;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: .77rem;
+            font-weight: 700;
+            color: var(--tdim);
+            cursor: pointer;
+            transition: color .15s;
+        }
+        .btn-clear-all:hover { color: var(--red); }
+
+        /* ── SEARCH HIGHLIGHT ── */
+        .cell-highlight {
+            background: rgba(201,168,76,.22);
+            border-radius: 3px;
+            padding: 0 2px;
+            font-weight: 800;
+            color: var(--br);
+        }
+
+        .no-results-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3.5rem 2rem;
+            gap: .7rem;
+        }
+        .no-results-icon { font-size: 2.2rem; opacity: .35; }
+        .no-results-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem; font-weight: 800;
+            color: var(--br);
+        }
+        .no-results-sub {
+            font-size: .82rem;
+            color: var(--tsoft);
+            text-align: center;
+        }
+        .no-results-terms {
+            display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center;
+            margin-top: .3rem;
+        }
+        .no-results-tag {
+            background: var(--goldPale);
+            border: 1px solid var(--beige3);
+            border-radius: 6px;
+            padding: .2rem .65rem;
+            font-size: .75rem;
+            font-weight: 700;
+            color: var(--tmid);
+        }
+
+        /* ── TABLE WRAP ── */
+        .table-wrap {
+            background: var(--white);
+            border: 1.5px solid var(--beige3);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .table-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .9rem 1.4rem;
+            background: var(--beige);
+            border-bottom: 1.5px solid var(--beige3);
+        }
+
+        .table-top-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: .88rem;
+            font-weight: 800;
+            color: var(--br);
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .count-badge {
+            background: var(--br);
+            color: var(--goldPale);
+            font-family: 'Cairo', sans-serif;
+            font-size: .68rem;
+            font-weight: 800;
+            padding: .15rem .55rem;
+            border-radius: 6px;
+        }
+
+        .btn-export {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .4rem .9rem;
+            background: var(--white);
+            border: 1.5px solid var(--beige3);
+            border-radius: 7px;
+            font-family: 'Cairo', sans-serif;
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--tsoft);
+            cursor: pointer;
+            transition: all .2s;
+        }
+        .btn-export:hover { border-color: var(--green); color: var(--green); }
+
+        /* ── TABLE ── */
+        .audit-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .82rem;
+        }
+
+        .audit-table thead tr { background: #F8F3EA; }
+
+        .audit-table th {
+            padding: .7rem 1rem;
+            text-align: right;
+            font-family: 'Cairo', sans-serif;
+            font-size: .67rem;
+            font-weight: 800;
+            color: var(--tsoft);
+            letter-spacing: .5px;
+            border-bottom: 1.5px solid var(--beige3);
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+            transition: color .15s;
+        }
+        .audit-table th:hover { color: var(--br); }
+        .audit-table th.sort-active { color: var(--gold); }
+
+        .sort-icon {
+            display: inline-block;
+            margin-right: .2rem;
+            opacity: .35;
+            font-size: .58rem;
+            vertical-align: middle;
+        }
+        .sort-active .sort-icon { opacity: 1; }
+
+        .audit-table tbody tr {
+            border-bottom: 1px solid #F5F0E8;
+            transition: background .1s;
+            cursor: pointer;
+        }
+        .audit-table tbody tr:last-child { border-bottom: none; }
+        .audit-table tbody tr:nth-child(even):not(.row-detail) { background: #FDFBF7; }
+        .audit-table tbody tr:hover:not(.row-detail) { background: var(--beige) !important; }
+
+        .audit-table td {
+            padding: .65rem 1rem;
+            color: var(--tmid);
+            vertical-align: middle;
+        }
+
+        .cell-id    { font-family:'Cairo',sans-serif; font-weight:800; color:var(--tsoft); font-size:.78rem; }
+        .cell-lic   { font-family:'Cairo',sans-serif; font-weight:900; color:var(--br); font-size:.92rem; }
+        .cell-user  { display:flex; align-items:center; gap:.5rem; }
+        .user-av    {
+            width:28px; height:28px; border-radius:50%;
+            background:var(--goldPale); border:1.5px solid var(--beige3);
+            display:flex; align-items:center; justify-content:center;
+            font-family:'Cairo',sans-serif; font-size:.68rem; font-weight:800;
+            color:var(--br); flex-shrink:0;
+        }
+        .cell-uname { font-size:.82rem; font-weight:700; color:var(--br); }
+        .cell-date  { font-size:.76rem; color:var(--tsoft); white-space:nowrap; }
+        .cell-field {
+            background:rgba(43,82,130,.07); color:var(--blue);
+            padding:.18rem .55rem; border-radius:5px;
+            font-family:'Cairo',sans-serif; font-size:.74rem; font-weight:700;
+            display:inline-block; white-space:nowrap;
+            max-width:160px; overflow:hidden; text-overflow:ellipsis;
+        }
+        .cell-old   { color:var(--red); font-size:.78rem; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .cell-new   { color:var(--green); font-size:.78rem; font-weight:700; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .cell-rsn   { color:var(--tsoft); font-size:.77rem; font-style:italic; max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+        /* ── EXPANDED ROW ── */
+        .row-detail { display:none; }
+        .row-detail.open { display:table-row; }
+
+        .detail-inner {
+            padding: 1.1rem 1.5rem 1.2rem;
+            background: #FDFAF5;
+            border-top: 1px dashed var(--beige3);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .detail-block { flex:1; min-width:160px; }
+        .detail-lbl   { font-size:.65rem; font-weight:800; color:var(--tdim); letter-spacing:.6px; margin-bottom:.3rem; }
+        .detail-val   { font-size:.85rem; color:var(--br); word-break:break-all; font-weight:600; }
+        .detail-val.old { color:var(--red); }
+        .detail-val.new { color:var(--green); }
+
+        /* ── PAGINATION ── */
+        .pagination {
+            display:flex; align-items:center; justify-content:center;
+            gap:.4rem; padding:1rem 1.4rem;
+            border-top:1.5px solid #F5F0E8; background:#FDFBF7;
+        }
+
+        .pg-btn {
+            width:32px; height:32px; border-radius:7px;
+            border:1.5px solid var(--beige3); background:var(--white);
+            font-family:'Cairo',sans-serif; font-size:.8rem; font-weight:700;
+            color:var(--tmid); cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            transition:all .15s;
+        }
+        .pg-btn:hover     { border-color:var(--gold); color:var(--br); }
+        .pg-btn.pg-active { background:var(--br); color:var(--goldPale); border-color:var(--br); }
+        .pg-btn.pg-dis    { opacity:.3; cursor:not-allowed; pointer-events:none; }
+        .pg-info          { font-size:.72rem; color:var(--tdim); padding:0 .4rem; }
+
+        /* ── STATES ── */
+        .state-box { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4rem 2rem; gap:.8rem; }
+        .state-icon { font-size:2rem; opacity:.3; }
+        .state-text { font-size:.88rem; color:var(--tsoft); }
+
+        .loading-dots { display:flex; align-items:center; gap:.4rem; padding:4rem; justify-content:center; }
+        .loading-dots span {
+            width:8px; height:8px; border-radius:50%; background:var(--gold);
+            animation:ldot 1.2s ease-in-out infinite;
+        }
+        .loading-dots span:nth-child(2) { animation-delay:.18s; }
+        .loading-dots span:nth-child(3) { animation-delay:.36s; }
+        @keyframes ldot { 0%,100%{opacity:.2;transform:scale(.7)} 50%{opacity:1;transform:scale(1.2)} }
+
+        /* ── ACCESS DENIED ── */
+        .access-denied {
+            display:flex; flex-direction:column; align-items:center;
+            justify-content:center; min-height:60vh; gap:1.2rem; text-align:center;
+        }
+        .denied-icon  { font-size:3.5rem; opacity:.35; }
+        .denied-title { font-family:'Cairo',sans-serif; font-size:1.3rem; font-weight:900; color:var(--red); }
+        .denied-sub   { font-size:.88rem; color:var(--tsoft); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width:900px) {
+            .stats-row    { grid-template-columns:repeat(2,1fr); }
+            .filters-grid { grid-template-columns:1fr 1fr; }
+        }
+        @media (max-width:600px) {
+            .page-body    { padding:1.5rem 1rem 4rem; }
+            .filters-grid { grid-template-columns:1fr; }
+            .page-intro   { flex-direction:column; align-items:flex-start; gap:.7rem; }
+            .audit-table  { font-size:.74rem; }
+            .audit-table td, .audit-table th { padding:.5rem .55rem; }
+        }
+
+        /* ── شريط اسم المستخدم المنفصل ── */
+        .username-strip {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 14px;
+            background: rgba(201,168,76,0.10);
+            border: 1px solid rgba(201,168,76,0.28);
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #C9A84C;
+            font-family: 'Cairo', sans-serif;
+            min-width: 0;
+            width: 100%;
+            justify-content: center;
+        }
+        .username-strip .user-avatar { opacity: 0.8; }
+        .username-strip .user-name-display {
+            max-width: 130px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* ── أزرار أيقونة فقط مع Tooltip ── */
+        .btn-icon-only {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background: transparent;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            text-decoration: none;
+        }
+        .btn-icon-only:hover { background: rgba(201,168,76,0.18); color: #C9A84C; }
+        .btn-icon-only svg { pointer-events: none; }
+
+        .btn-tooltip {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            background: rgba(40,25,15,0.92);
+            color: #F5EFE6;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+            padding: 4px 10px;
+            border-radius: 6px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.18s, transform 0.18s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+            z-index: 9999;
+        }
+        .btn-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%; left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: rgba(40,25,15,0.92);
+        }
+        .btn-icon-only:hover .btn-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="main-header">
+    <div class="header-content">
+        <div class="header-flex" style="position: relative;">
+
+            <!-- يمين: اسم المستخدم فوق + الأزرار تحت -->
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                <div class="username-strip">
+                    <div class="user-avatar">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <span class="user-name-display" id="displayUsername">...</span>
+                </div>
+                <div class="user-logout-pill" style="padding: 6px 12px; gap: 0;">
+                    <a href="home.html" class="btn-icon-only" title="الرئيسية" aria-label="الرئيسية" style="text-decoration:none;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        <span class="btn-tooltip">الرئيسية</span>
+                    </a>
+                    <div class="pill-divider"></div>
+                    <button class="btn-icon-only" id="btnLogout" type="button" aria-label="الخروج">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        <span class="btn-tooltip">الخروج</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- وسط: العنوان والجملة -->
+            <div class="header-text-center" style="position: absolute; left: 50%; transform: translateX(-50%); text-align: center; pointer-events: none;">
+                <h1 class="main-title">نظام رخص البناء الإلكتروني</h1>
+                <p class="subtitle" style="color: rgb(69, 26, 18); font-size:0.78rem;">تم تصميم نظام رخص الابنية الالكتروني وفق نظام الابنية رقم (6) لعام 2011 ورقم (1) لعام 2016</p>
+            </div>
+
+            <!-- يسار: اللوجو -->
+            <div class="header-brand" style="display: flex; flex-direction: column; align-items: center;">
+                <img src="logo.png" alt="شعار الوزارة" class="header-logo">
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<!-- ══════════ PAGE BODY ══════════ -->
+<div class="page-body">
+
+    <!-- ACCESS DENIED -->
+    <div id="accessDenied" class="access-denied" style="display:none;">
+        <div class="denied-icon">🔒</div>
+        <div class="denied-title">غير مصرح بالوصول</div>
+        <div class="denied-sub">هذه الصفحة مخصصة لمستخدمي الإدارة فقط</div>
+        <a href="home.html" class="btn-back-home">← العودة للرئيسية</a>
+    </div>
+
+    <!-- MAIN -->
+    <div id="mainContent" style="display:none;">
+
+        <div class="page-intro">
+            <div class="page-intro-left">
+                <h2>سجل التعديلات </h2>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-label">إجمالي التعديلات</div>
+                <div class="stat-val gold" id="statTotal">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">عدد الرخص المعدّلة</div>
+                <div class="stat-val" id="statLicenses">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">عدد المحررين</div>
+                <div class="stat-val" id="statEditors">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">آخر تعديل</div>
+                <div class="stat-val sm" id="statLastEdit">—</div>
+            </div>
+        </div>
+
+        <div class="filters-wrap">
+            <div class="filters-title">
+                <span style="display:inline-block;width:3px;height:14px;background:var(--gold);border-radius:2px;"></span>
+                تصفية النتائج
+                <button class="btn-add-filter" onclick="addFilterRow()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    إضافة فلتر
+                </button>
+            </div>
+            <div class="filter-rows" id="filterRows">
+                <!-- rows injected by JS -->
+            </div>
+            <div class="filters-bar">
+                <button class="btn-clear-all" onclick="resetFilters()">مسح الكل</button>
+                <button class="btn-search" onclick="applyFilters()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    بحث
+                </button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <div class="table-topbar">
+                <div class="table-top-title">
+                    نتائج السجل
+                    <span class="count-badge" id="countBadge">0</span>
+                </div>
+                <button class="btn-export" onclick="exportCSV()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    تصدير CSV
+                </button>
+            </div>
+            <div id="tableBody">
+                <div class="loading-dots"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+/* ── AUTH ── */
+(function(){
+    const raw = sessionStorage.getItem('currentUser');
+    if (!raw) { window.location.href = 'login.html'; return; }
+    try {
+        const u = JSON.parse(raw);
+        const name = u.username || u.name || u.Username || u.Name || u['User Name'] || '';
+        const el = document.getElementById('displayUsername');
+        if (el) el.textContent = name || 'مستخدم';
+        const isAdmin = name.startsWith('Molg_') || name.endsWith('_admin');
+        if (!isAdmin) {
+            document.getElementById('accessDenied').style.display = 'flex';
+            return;
+        }
+        document.getElementById('mainContent').style.display = 'block';
+        window.__currentUser = name;
+        loadAllHistory();
+    } catch(e) { window.location.href = 'login.html'; }
+})();
+
+document.getElementById('btnLogout').addEventListener('click', () => {
+    sessionStorage.clear();
+    window.location.href = 'login.html';
+});
+
+/* ── STATE ── */
+let allData=[], filtered=[], pageNum=1;
+const PG=30;
+let sortCol='EditDate', sortDir='desc', expanded=null;
+
+/* ── LOAD ── */
+async function loadAllHistory() {
+    setLoading();
+    try {
+        const r = await fetch('/api/edit/history');
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const d = await r.json();
+        if (!d.success) throw new Error(d.error || 'فشل في جلب البيانات');
+        allData = d.history || [];
+        filtered = [...allData];
+        updateStats();
+        renderTable();
+    } catch(e) {
+        setState('error', 'تعذّر الاتصال بالخادم. تأكد من تشغيل النظام.');
+    }
+}
+
+/* ── STATS ── */
+function updateStats(){
+    document.getElementById('statTotal').textContent    = allData.length.toLocaleString('ar');
+    document.getElementById('statLicenses').textContent = new Set(allData.map(r=>r.LicenseID)).size.toLocaleString('ar');
+    document.getElementById('statEditors').textContent  = new Set(allData.map(r=>r.EditedBy).filter(Boolean)).size.toLocaleString('ar');
+    const latest = [...allData].sort((a,b)=>new Date(b.EditDate||0)-new Date(a.EditDate||0))[0];
+    if (latest) {
+        const d=new Date(latest.EditDate);
+        document.getElementById('statLastEdit').textContent = isNaN(d)?latest.EditDate:d.toLocaleDateString('ar-PS');
+    }
+}
+
+/* ── FILTERS ── */
+let activeSearchTerms = []; // [{key, val}]
+
+function applyFilters(){
+    const rows = document.querySelectorAll('.filter-row');
+    activeSearchTerms = [];
+    filtered = allData.filter(r => {
+        for (const row of rows) {
+            const key = row.querySelector('.filter-type-select').value;
+            const val = row.querySelector('.filter-input').value.trim();
+            if (!val) continue;
+            if (key === 'LicenseID') {
+                if (String(r.LicenseID) !== val) return false;
+            } else if (key === 'EditedBy') {
+                if (!(r.EditedBy||'').toLowerCase().includes(val.toLowerCase())) return false;
+            } else if (key === 'FieldLabel') {
+                if (!(r.FieldLabel||r.FieldName||'').toLowerCase().includes(val.toLowerCase())) return false;
+            } else if (key === 'dateFrom') {
+                const d = new Date(r.EditDate);
+                if (isNaN(d) || d < new Date(val)) return false;
+            } else if (key === 'dateTo') {
+                const d = new Date(r.EditDate);
+                if (isNaN(d) || d > new Date(val + 'T23:59:59')) return false;
+            } else if (key === 'OldValue') {
+                if (!(r.OldValue!=null?String(r.OldValue):'').toLowerCase().includes(val.toLowerCase())) return false;
+            } else if (key === 'NewValue') {
+                if (!(r.NewValue!=null?String(r.NewValue):'').toLowerCase().includes(val.toLowerCase())) return false;
+            } else if (key === 'EditReason') {
+                if (!(r.EditReason||'').toLowerCase().includes(val.toLowerCase())) return false;
+            }
+        }
+        return true;
+    });
+    // collect terms for highlight (non-date only)
+    rows.forEach(row => {
+        const key = row.querySelector('.filter-type-select').value;
+        const val = row.querySelector('.filter-input').value.trim();
+        if (val && key !== 'dateFrom' && key !== 'dateTo') activeSearchTerms.push({key, val});
+    });
+    pageNum=1; renderTable();
+}
+
+function resetFilters(){
+    document.getElementById('filterRows').innerHTML = '';
+    filterRowCount = 0;
+    addFilterRow('LicenseID');
+    activeSearchTerms = [];
+    filtered=[...allData]; pageNum=1; renderTable();
+}
+
+/* ── SORT ── */
+function setSort(col){
+    sortDir = sortCol===col ? (sortDir==='asc'?'desc':'asc') : 'desc';
+    sortCol=col; renderTable();
+}
+
+/* ── RENDER ── */
+function hl(text, key) {
+    if (!activeSearchTerms.length) return text;
+    const term = activeSearchTerms.find(t => t.key === key);
+    if (!term || !text || text === '—') return text;
+    const escaped = term.val.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return text.replace(new RegExp(`(${escaped})`, 'gi'),
+        '<span class="cell-highlight">$1</span>');
+}
+
+function renderTable(){
+    const sorted=[...filtered].sort((a,b)=>{
+        let av=a[sortCol]||'',bv=b[sortCol]||'';
+        if(sortCol==='LicenseID') return sortDir==='asc'?Number(av)-Number(bv):Number(bv)-Number(av);
+        if(sortCol==='EditDate')  return sortDir==='asc'?new Date(av)-new Date(bv):new Date(bv)-new Date(av);
+        return sortDir==='asc'?String(av).localeCompare(String(bv),'ar'):String(bv).localeCompare(String(av),'ar');
+    });
+    const total=sorted.length;
+    document.getElementById('countBadge').textContent=total.toLocaleString('ar');
+    if(!total){
+        // build no-results with search terms tags
+        const tags = activeSearchTerms.map(t => {
+            const ft = FILTER_TYPES.find(f=>f.key===t.key);
+            return `<span class="no-results-tag">${ft?ft.label:t.key}: ${t.val}</span>`;
+        }).join('');
+        document.getElementById('tableBody').innerHTML=`
+            <div class="no-results-box">
+                <div class="no-results-icon">🔍</div>
+                <div class="no-results-title">لا توجد نتائج مطابقة</div>
+                <div class="no-results-sub">لم يتم العثور على سجلات تطابق معايير البحث التالية:</div>
+                ${tags ? `<div class="no-results-terms">${tags}</div>` : ''}
+            </div>`;
+        return;
+    }
+    const page=sorted.slice((pageNum-1)*PG,pageNum*PG);
+
+    const cols=[
+        {key:'HistoryID', label:'#'},
+        {key:'LicenseID', label:'رقم الرخصة'},
+        {key:'EditedBy',  label:'المستخدم'},
+        {key:'EditDate',  label:'التاريخ والوقت'},
+        {key:'FieldLabel',label:'الحقل المعدّل'},
+        {key:'OldValue',  label:'القيمة القديمة'},
+        {key:'NewValue',  label:'القيمة الجديدة'},
+
+    ];
+
+    const thHtml=cols.map(c=>{
+        const act=sortCol===c.key;
+        const icon=act?(sortDir==='asc'?'▲':'▼'):'⇅';
+        return `<th class="${act?'sort-active':''}" onclick="setSort('${c.key}')"><span class="sort-icon">${icon}</span>${c.label}</th>`;
+    }).join('');
+
+    const tbHtml=page.map((row,i)=>{
+        const idx=(pageNum-1)*PG+i;
+        const initials=(row.EditedBy||'—').substring(0,2).toUpperCase();
+        const oldVal=row.OldValue!=null?String(row.OldValue):'—';
+        const newVal=row.NewValue!=null?String(row.NewValue):'—';
+        const reason=row.EditReason||'—';
+        const fieldLbl=row.FieldLabel||row.FieldName||'—';
+        const licId=String(row.LicenseID||'—');
+        const dateStr=fmtDate(row.EditDate);
+        return `
+        <tr onclick="toggleDetail(${idx})" data-idx="${idx}">
+            <td class="cell-id">${row.HistoryID||idx+1}</td>
+            <td class="cell-lic">${hl(licId,'LicenseID')}</td>
+            <td><div class="cell-user"><span class="cell-uname">${hl(row.EditedBy||'—','EditedBy')}</span></div></td>
+            <td class="cell-date">${dateStr}</td>
+            <td><span class="cell-field" title="${fieldLbl}">${hl(trunc(fieldLbl,22),'FieldLabel')}</span></td>
+            <td class="cell-old" title="${oldVal}">${hl(trunc(oldVal,20),'OldValue')}</td>
+            <td class="cell-new" title="${newVal}">${hl(trunc(newVal,20),'NewValue')}</td>
+        </tr>
+        <tr class="row-detail" id="det-${idx}">
+            <td colspan="7">
+                <div class="detail-inner">
+                    <div class="detail-block"><div class="detail-lbl">رقم الرخصة</div><div class="detail-val">${row.LicenseID||'—'}</div></div>
+                    <div class="detail-block"><div class="detail-lbl">المستخدم المحرر</div><div class="detail-val">${row.EditedBy||'—'}</div></div>
+                    <div class="detail-block"><div class="detail-lbl">التاريخ والوقت</div><div class="detail-val">${dateStr}</div></div>
+                    <div class="detail-block"><div class="detail-lbl">الحقل المعدّل</div><div class="detail-val">${fieldLbl}</div></div>
+                    <div class="detail-block"><div class="detail-lbl">القيمة القديمة</div><div class="detail-val old">${oldVal}</div></div>
+                    <div class="detail-block"><div class="detail-lbl">القيمة الجديدة</div><div class="detail-val new">${newVal}</div></div>
+                </div>
+            </td>
+        </tr>`;
+    }).join('');
+
+    const totalPages=Math.ceil(total/PG);
+    document.getElementById('tableBody').innerHTML=`
+        <div style="overflow-x:auto;">
+            <table class="audit-table">
+                <thead><tr>${thHtml}</tr></thead>
+                <tbody>${tbHtml}</tbody>
+            </table>
+        </div>
+        ${totalPages>1?`<div class="pagination">${buildPg(totalPages)}</div>`:''}`;
+}
+
+/* ── PAGINATION ── */
+function buildPg(total){
+    let h=`<button class="pg-btn ${pageNum===1?'pg-dis':''}" onclick="goPage(${pageNum-1})">‹</button>`;
+    let pages=[];
+    if(total<=7){for(let i=1;i<=total;i++)pages.push(i);}
+    else{
+        pages=[1,2];
+        if(pageNum>4)pages.push('…');
+        for(let i=Math.max(3,pageNum-1);i<=Math.min(total-2,pageNum+1);i++)pages.push(i);
+        if(pageNum<total-3)pages.push('…');
+        pages.push(total-1,total);
+    }
+    pages.forEach(p=>{
+        if(p==='…')h+=`<span class="pg-info">…</span>`;
+        else h+=`<button class="pg-btn ${p===pageNum?'pg-active':''}" onclick="goPage(${p})">${p}</button>`;
+    });
+    h+=`<button class="pg-btn ${pageNum===total?'pg-dis':''}" onclick="goPage(${pageNum+1})">›</button>`;
+    h+=`<span class="pg-info">${pageNum}/${total}</span>`;
+    return h;
+}
+
+function goPage(n){
+    pageNum=n; expanded=null; renderTable();
+    document.querySelector('.table-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ── EXPAND ── */
+function toggleDetail(idx){
+    const det=document.getElementById(`det-${idx}`);
+    if(!det)return;
+    if(expanded!==null&&expanded!==idx){
+        const prev=document.getElementById(`det-${expanded}`);
+        if(prev)prev.classList.remove('open');
+    }
+    det.classList.toggle('open');
+    expanded=det.classList.contains('open')?idx:null;
+}
+
+/* ── STATES ── */
+function setLoading(){
+    document.getElementById('tableBody').innerHTML=`<div class="loading-dots"><span></span><span></span><span></span></div>`;
+}
+function setState(type,msg){
+    const icons={empty:'🔍',error:'⚠️'};
+    document.getElementById('tableBody').innerHTML=
+        `<div class="state-box"><div class="state-icon">${icons[type]||'•'}</div><div class="state-text">${msg}</div></div>`;
+}
+
+/* ── EXPORT ── */
+function exportCSV(){
+    if(!filtered.length)return;
+    const hdrs=['رقم السجل','رقم الرخصة','المستخدم','التاريخ','الحقل','القيمة القديمة','القيمة الجديدة'];
+    const rows=filtered.map(r=>
+        [r.HistoryID,r.LicenseID,r.EditedBy,r.EditDate,r.FieldLabel||r.FieldName,r.OldValue,r.NewValue]
+        .map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(','));
+    const a=Object.assign(document.createElement('a'),{
+        href:URL.createObjectURL(new Blob(['\uFEFF'+[hdrs.join(','),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'})),
+        download:`audit-${new Date().toISOString().slice(0,10)}.csv`
+    });
+    a.click();
+}
+
+/* ── UTILS ── */
+function fmtDate(d){
+    if(!d)return'—';
+    const dt=new Date(d);
+    if(isNaN(dt))return String(d);
+    return dt.toLocaleDateString('ar-PS',{day:'2-digit',month:'2-digit',year:'numeric'})
+           +' '+dt.toLocaleTimeString('ar-PS',{hour:'2-digit',minute:'2-digit'});
+}
+function trunc(s,max){if(!s||s==='—')return'—';return s.length<=max?s:s.substring(0,max)+'…';}
+
+/* ── SMART FILTERS ── */
+const FILTER_TYPES = [
+    { key: 'LicenseID', label: 'رقم الرخصة',    type: 'text',  placeholder: 'مثال: 42' },
+    { key: 'EditedBy',  label: 'اسم المستخدم',   type: 'text',  placeholder: 'Molg_...' },
+    { key: 'FieldLabel',label: 'الحقل المعدّل',  type: 'text',  placeholder: 'اسم الحقل' },
+    { key: 'dateFrom',  label: 'من تاريخ',        type: 'date',  placeholder: '' },
+    { key: 'dateTo',    label: 'إلى تاريخ',       type: 'date',  placeholder: '' },
+    { key: 'OldValue',  label: 'القيمة القديمة',  type: 'text',  placeholder: '' },
+    { key: 'NewValue',  label: 'القيمة الجديدة',  type: 'text',  placeholder: '' },
+];
+
+let filterRowCount = 0;
+
+function buildTypeOptions(selectedKey) {
+    return FILTER_TYPES.map(ft =>
+        `<option value="${ft.key}" ${ft.key === selectedKey ? 'selected' : ''}>${ft.label}</option>`
+    ).join('');
+}
+
+function addFilterRow(selectedKey) {
+    selectedKey = selectedKey || FILTER_TYPES[0].key;
+    const id = ++filterRowCount;
+    const ft = FILTER_TYPES.find(f => f.key === selectedKey) || FILTER_TYPES[0];
+    const inputType = ft.type === 'date' ? 'date' : 'text';
+    const ph = ft.placeholder || '';
+
+    const row = document.createElement('div');
+    row.className = 'filter-row';
+    row.dataset.rid = id;
+    row.innerHTML = `
+        <select class="filter-type-select" onchange="onTypeChange(${id}, this)">
+            ${buildTypeOptions(selectedKey)}
+        </select>
+        <div class="filter-value-wrap">
+            <input type="${inputType}" class="filter-input" id="fv-${id}" placeholder="${ph}"
+                   onkeydown="if(event.key==='Enter')applyFilters()">
+        </div>
+        <button class="btn-remove-row" onclick="removeFilterRow(${id})" title="حذف">×</button>`;
+    document.getElementById('filterRows').appendChild(row);
+}
+
+function onTypeChange(id, sel) {
+    const key = sel.value;
+    const ft = FILTER_TYPES.find(f => f.key === key) || FILTER_TYPES[0];
+    const wrap = sel.parentElement.querySelector('.filter-value-wrap');
+    const inputType = ft.type === 'date' ? 'date' : 'text';
+    wrap.innerHTML = `<input type="${inputType}" class="filter-input" id="fv-${id}"
+        placeholder="${ft.placeholder || ''}" onkeydown="if(event.key==='Enter')applyFilters()">`;
+}
+
+function removeFilterRow(id) {
+    const row = document.querySelector(`.filter-row[data-rid="${id}"]`);
+    if (row) row.remove();
+    if (document.querySelectorAll('.filter-row').length === 0) addFilterRow();
+}
+
+// initialise with one row
+addFilterRow('LicenseID');
+</script>
+</body>
+</html>

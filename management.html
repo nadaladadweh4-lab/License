@@ -1,0 +1,3322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة إدارة النظام</title>
+    <style>
+        @font-face {
+            font-family: 'Cairo';
+            src: local('Cairo'), url('/fonts/Cairo/Cairo-Regular.ttf') format('truetype');
+            font-weight: 400; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Cairo';
+            src: local('Cairo Bold'), url('/fonts/Cairo/Cairo-Bold.ttf') format('truetype');
+            font-weight: 600 700 800 900; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Tajawal';
+            src: local('Tajawal'), url('/fonts/Tajawal/Tajawal-Regular.ttf') format('truetype');
+            font-weight: 400 500; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Tajawal';
+            src: local('Tajawal Bold'), url('/fonts/Tajawal/Tajawal-Bold.ttf') format('truetype');
+            font-weight: 700; font-style: normal;
+        }
+    </style>
+    <style>
+        :root {
+            --br:    #3D1F1A;
+            --br2:   #5C2E26;
+            --gold:  #C9A84C;
+            --goldf: #E8C97A;
+            --ivory: #FAF7F0;
+            --beige: #F0E6D3;
+            --bdr:   #DDD0B8;
+            --stone: #C4B49A;
+            --tmid:  #6B4A3A;
+            --tsoft: #9A7060;
+            --white: #FFFFFF;
+            --green: #6B9E7A;
+            --greenf:#A8C8B0;
+            --gold-lt:    #E8C97A;
+            --gold-pale:  #F5ECD0;
+            --cream:      #FAF7F0;
+            --cream-dk:   #F0E6D3;
+            --warm-50:    #FAF7F0;
+            --warm-100:   #F0E6D3;
+            --warm-200:   #DDD0B8;
+            --warm-300:   #C4B49A;
+            --ink:        #3D1F1A;
+            --ink-70:     rgba(61,31,26,0.7);
+            --ink-40:     rgba(61,31,26,0.4);
+            --ink-15:     rgba(61,31,26,0.15);
+            --ink-07:     rgba(61,31,26,0.07);
+            --sidebar-w:  240px;
+            --topbar-h:   86px;
+            --danger:     #C62828;
+            --success:    #3A6B45;
+            --radius-sm:  6px;
+            --radius:     10px;
+            --radius-lg:  14px;
+            --shadow-sm:  0 1px 3px rgba(61,31,26,0.08), 0 1px 2px rgba(61,31,26,0.06);
+            --shadow:     0 4px 16px rgba(61,31,26,0.10), 0 1px 4px rgba(61,31,26,0.08);
+            --shadow-lg:  0 12px 40px rgba(61,31,26,0.14), 0 4px 12px rgba(61,31,26,0.10);
+            --muted:      #9A7060;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--ivory);
+            color: var(--br);
+            min-height: 100vh;
+            direction: rtl;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ══ HEADER — مطابق لـ search.html ══ */
+        /* ══ HEADER ══ */
+        .main-header {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 200 !important;
+            background: var(--ivory) !important;
+            border-bottom: 1.5px solid var(--bdr) !important;
+            box-shadow: 0 2px 12px rgba(61,31,26,0.10) !important;
+            padding: 0 !important;
+            /* إلغاء أي حجم من style.css الخارجي */
+            height: auto !important;
+            min-height: unset !important;
+        }
+        .header-content {
+            padding: 0.55rem 1.5rem !important;
+        }
+        .header-flex {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            position: relative !important;
+            min-height: unset !important;
+            height: auto !important;
+        }
+        .header-logo  { width: 72px !important; height: 72px !important; object-fit: contain !important; }
+        .main-title   { font-size: 1.05rem !important; font-family: 'Cairo', sans-serif !important; font-weight: 900 !important; color: var(--br) !important; }
+
+        .username-strip {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 14px;
+            background: rgba(201,168,76,0.10);
+            border: 1px solid rgba(201,168,76,0.28);
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--gold);
+            font-family: 'Cairo', sans-serif;
+            min-width: 0;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .header-action-pill {
+            display: inline-flex;
+            align-items: center;
+            background: var(--white);
+            border: 1.5px solid var(--bdr);
+            border-radius: 50px;
+            padding: 5px 10px;
+            gap: 2px;
+        }
+        .hap-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px; height: 30px;
+            border: none;
+            background: transparent;
+            color: var(--tmid);
+            cursor: pointer;
+            border-radius: 50%;
+            transition: color .18s, background .18s;
+            text-decoration: none;
+            padding: 0;
+        }
+        .hap-btn:hover { color: var(--br); background: var(--beige); }
+        .hap-btn svg { pointer-events: none; }
+        .hap-btn[title] { position: relative; }
+        .hap-btn[title]::after {
+            content: attr(title);
+            position: absolute;
+            bottom: calc(100% + 7px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            background: rgba(40,25,15,0.92);
+            color: #F5EFE6;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            white-space: nowrap;
+            padding: 4px 10px;
+            border-radius: 6px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.18s, transform 0.18s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+            z-index: 9999;
+        }
+        .hap-btn[title]::before {
+            content: '';
+            position: absolute;
+            bottom: calc(100% + 2px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            border: 5px solid transparent;
+            border-top-color: rgba(40,25,15,0.92);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.18s, transform 0.18s;
+            z-index: 9999;
+        }
+        .hap-btn[title]:hover::after,
+        .hap-btn[title]:hover::before {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .header-logo { width: 72px !important; height: 72px !important; object-fit: contain; }
+        .main-title { font-size: 1.05rem !important; font-family: 'Cairo', sans-serif; font-weight: 900; color: var(--br); }
+        .header-subtitle { color: rgb(69,26,18); font-size: 0.75rem; font-family: 'Cairo', sans-serif; font-weight: 600; }
+        .header-subtitle-bold { color: rgb(69,26,18); font-size: 0.82rem; font-weight: 800; margin-bottom: 2px; font-family: 'Cairo', sans-serif; }
+
+        #connStatus {
+            font-size: 0.78rem;
+            color: var(--tsoft);
+            background: rgba(201,168,76,0.08);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(201,168,76,0.25);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+        }
+
+        .btn-back {
+            background: var(--white);
+            border: 1.5px solid var(--bdr);
+            color: var(--br);
+            padding: 7px 16px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            transition: all .2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .btn-back:hover {
+            border-color: var(--gold);
+            box-shadow: 0 4px 14px rgba(61,31,26,.1);
+            transform: translateY(-1px);
+        }
+
+        /* ══ LAYOUT — Main Tabs ══ */
+        .layout {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - var(--topbar-h));
+        }
+
+        /* ══ MAIN TABS BAR ══ */
+        .main-tabs-bar {
+            background: var(--white);
+            border-bottom: 2px solid var(--bdr);
+            padding: 0 32px;
+            display: flex;
+            gap: 0;
+            position: sticky;
+            top: var(--topbar-h);
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(61,31,26,0.06);
+        }
+        .main-tab {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 16px 28px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--tsoft);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all .2s;
+            font-family: 'Cairo', sans-serif;
+            white-space: nowrap;
+        }
+        .main-tab:hover { color: var(--br); background: rgba(201,168,76,0.05); }
+        .main-tab.active { color: var(--br); border-bottom-color: var(--gold); }
+        .main-tab svg { width: 17px; height: 17px; flex-shrink: 0; }
+        .main-tab-count {
+            background: rgba(201,168,76,0.15);
+            border: 1px solid rgba(201,168,76,0.35);
+            color: var(--tmid);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 1px 8px;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+        }
+        .main-tab.active .main-tab-count {
+            background: rgba(201,168,76,0.25);
+            color: var(--br);
+        }
+
+        /* ══ MAIN TAB PANE ══ */
+        .main-tab-pane { display: none; }
+        .main-tab-pane.active { display: flex; flex: 1; min-height: 0; }
+
+        /* ══ SUB-SIDEBAR (inside Settings tab) ══ */
+        .sub-sidebar {
+            width: 220px;
+            background: var(--white);
+            border-left: 1.5px solid var(--bdr);
+            padding: 20px 0 32px;
+            flex-shrink: 0;
+            position: sticky;
+            top: calc(var(--topbar-h) + 54px);
+            height: calc(100vh - var(--topbar-h) - 54px);
+            overflow-y: auto;
+        }
+        .sub-sidebar-label {
+            font-size: 0.62rem;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 16px 18px 5px;
+            font-family: 'Cairo', sans-serif;
+        }
+        .sub-sidebar-label:first-child { padding-top: 8px; }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 18px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--tmid);
+            transition: all .15s ease;
+            border-right: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        .nav-item:hover { color: var(--br); background: var(--beige); }
+        .nav-item.active { color: var(--br); font-weight: 700; border-right-color: var(--gold); background: rgba(201,168,76,0.08); }
+        .nav-item .icon { font-size: 0.95rem; width: 18px; text-align: center; flex-shrink: 0; }
+
+        /* ══ MAIN CONTENT AREA ══ */
+        .main {
+            flex: 1;
+            padding: 28px 32px;
+            overflow-x: hidden;
+            background: var(--ivory);
+            min-width: 0;
+        }
+        /* Users pane — full width, no sidebar */
+        .users-pane-content {
+            flex: 1;
+            padding: 28px 32px;
+            overflow-x: hidden;
+            background: var(--ivory);
+            min-width: 0;
+        }
+
+        /* ══ PAGE SECTIONS ══ */
+        .page-section { display: none; animation: fadeUp .25s ease; }
+        .page-section.active { display: block; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ══ SECTION HEADER ══ */
+        .section-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            gap: 16px;
+        }
+        .section-header h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--br);
+            line-height: 1.2;
+            font-family: 'Cairo', sans-serif;
+        }
+        .section-header h2 .emoji-icon {
+            background: linear-gradient(135deg, var(--gold-pale), var(--warm-200));
+            border-radius: 8px;
+            padding: 2px 8px;
+            margin-left: 6px;
+            font-size: 0.9em;
+        }
+        .section-header p {
+            font-size: 0.82rem;
+            color: var(--ink-40);
+            margin-top: 4px;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        /* ══ TOOLBAR ══ */
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .toolbar input[type="text"] {
+            background: #fff;
+            border: 1.5px solid var(--warm-200);
+            color: var(--ink);
+            padding: 9px 14px 9px 38px;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.875rem;
+            flex: 1;
+            min-width: 200px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+            box-shadow: var(--shadow-sm);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24' stroke='%23A07820' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 12px center;
+        }
+        .toolbar input[type="text"]:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(160,120,32,0.12);
+        }
+        .toolbar select {
+            background: #fff;
+            border: 1.5px solid var(--warm-200);
+            color: var(--ink);
+            padding: 9px 14px;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.875rem;
+            outline: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: border-color .2s;
+        }
+        .toolbar select:focus { border-color: var(--gold); }
+
+        /* ══ BUTTONS ══ */
+        .btn {
+            padding: 9px 20px;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all .18s ease;
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(160,120,32,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(160,120,32,0.4);
+        }
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-danger {
+            background: transparent;
+            border: 1.5px solid rgba(181,53,26,0.35);
+            color: var(--danger);
+        }
+        .btn-danger:hover {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+        }
+        .btn-sm { padding: 5px 12px; font-size: 0.78rem; border-radius: var(--radius-sm); }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1.5px solid var(--warm-200);
+            color: var(--ink-70);
+        }
+        .btn-ghost:hover {
+            border-color: var(--warm-300);
+            color: var(--ink);
+            background: var(--warm-50);
+        }
+
+        /* ══ TABLE WRAP ══ */
+        /* ══ TABLE WRAP ══ */
+        .table-wrap {
+            background: var(--white);
+            border: 1.5px solid var(--bdr);
+            border-radius: var(--radius-lg);
+            overflow: auto;
+            max-width: 100%;
+            box-shadow: 0 4px 16px rgba(61,31,26,.06);
+            /* إخفاء الـ scrollbar الأصلي — الـ sticky هو اللي يظهر */
+            scrollbar-width: none;
+        }
+        .table-wrap::-webkit-scrollbar { display: none; }
+
+        /* ══ STICKY SCROLLBAR MIRROR ══ */
+        .sticky-scroll-outer {
+            position: sticky;
+            bottom: 0;
+            z-index: 20;
+            overflow-x: auto;
+            overflow-y: hidden;
+            background: var(--beige);
+            border-top: 1px solid var(--bdr);
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            scrollbar-width: thin;
+            scrollbar-color: var(--stone) var(--beige);
+        }
+        .sticky-scroll-outer::-webkit-scrollbar { height: 9px; }
+        .sticky-scroll-outer::-webkit-scrollbar-track { background: var(--beige); border-radius: 6px; }
+        .sticky-scroll-outer::-webkit-scrollbar-thumb { background: var(--stone); border-radius: 6px; border: 2px solid var(--beige); }
+        .sticky-scroll-outer::-webkit-scrollbar-thumb:hover { background: var(--tmid); }
+        .sticky-scroll-inner { height: 1px; pointer-events: none; }
+
+        table { width: 100%; border-collapse: collapse; }
+
+        thead tr {
+            background: #F8F3EA;
+        }
+        th {
+            padding: 13px 16px;
+            text-align: right;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--tmid);
+            border-bottom: 1.5px solid var(--bdr);
+            white-space: nowrap;
+            letter-spacing: 0.02em;
+            font-family: 'Cairo', sans-serif;
+        }
+        th:first-child { border-radius: 0 var(--radius-lg) 0 0; }
+        th:last-child  { border-radius: var(--radius-lg) 0 0 0; }
+
+        td {
+            padding: 12px 16px;
+            font-size: 0.875rem;
+            border-bottom: 1px solid var(--beige);
+            vertical-align: middle;
+            color: var(--tmid);
+            font-family: 'Tajawal', sans-serif;
+        }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:nth-child(even) td { background: #FDFBF7; }
+        tbody tr:hover td {
+            background: var(--beige) !important;
+        }
+        .td-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+            white-space: nowrap;
+        }
+
+        /* ══ BADGE ══ */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.73rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        .badge-gold {
+            background: rgba(160,120,32,0.1);
+            color: var(--gold);
+            border: 1px solid rgba(160,120,32,0.25);
+        }
+        .badge-blue {
+            background: rgba(30,90,180,0.08);
+            color: #1A5EB8;
+            border: 1px solid rgba(30,90,180,0.2);
+        }
+        .badge-green {
+            background: rgba(30,122,69,0.08);
+            color: var(--success);
+            border: 1px solid rgba(30,122,69,0.2);
+        }
+
+        /* ══ MODAL ══ */
+        .modal-overlay {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(61,31,26,0.55);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal {
+            background: var(--white);
+            border: 1.5px solid var(--bdr);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 580px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 32px;
+            animation: modalIn .22s cubic-bezier(0.34,1.56,0.64,1);
+            box-shadow: var(--shadow-lg);
+        }
+        @keyframes modalIn {
+            from { transform: scale(.94) translateY(10px); opacity: 0; }
+            to   { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--warm-100);
+        }
+        .modal-header h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--ink);
+        }
+        .modal-close {
+            background: var(--warm-50);
+            border: 1px solid var(--warm-100);
+            color: var(--ink-40);
+            font-size: 1rem;
+            cursor: pointer;
+            line-height: 1;
+            padding: 5px 9px;
+            border-radius: 6px;
+            transition: all .15s;
+        }
+        .modal-close:hover {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+        }
+
+        /* ══ FORM ══ */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-left: 4px;
+        }
+        .form-grid.single { grid-template-columns: 1fr; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--ink-70);
+            letter-spacing: 0.03em;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: var(--warm-50);
+            border: 1.5px solid var(--warm-200);
+            color: var(--ink);
+            padding: 9px 13px;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(160,120,32,0.1);
+        }
+        .form-group select option { background: #fff; }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid var(--warm-100);
+        }
+
+        /* ══ TOAST ══ */
+        #toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--ink);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #fff;
+            padding: 12px 26px;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            z-index: 9999;
+            transition: transform .28s cubic-bezier(0.34,1.3,0.64,1), opacity .2s;
+            pointer-events: none;
+            white-space: nowrap;
+            box-shadow: 0 8px 24px rgba(42,26,10,0.25);
+        }
+        #toast.show { transform: translateX(-50%) translateY(0); }
+        #toast.success { background: var(--success); border-color: rgba(255,255,255,0.2); }
+        #toast.error   { background: var(--danger);  border-color: rgba(255,255,255,0.2); }
+
+        /* ══ LOADING / EMPTY ══ */
+        .loading-row td { text-align: center; color: var(--ink-40); padding: 40px; font-size: 0.9rem; }
+        .spinner {
+            display: inline-block;
+            width: 18px; height: 18px;
+            border: 2.5px solid var(--warm-200);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin .65s linear infinite;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .empty-state { text-align: center; padding: 56px 20px; color: var(--ink-40); }
+        .empty-state .empty-icon { font-size: 2.8rem; margin-bottom: 10px; opacity: .35; }
+
+        /* ══ CONFIRM ══ */
+        .confirm-modal { max-width: 400px; text-align: center; }
+        .confirm-modal .confirm-icon { font-size: 3rem; margin-bottom: 10px; }
+        .confirm-modal p { color: var(--ink-70); font-size: 0.88rem; margin: 6px 0 20px; }
+        .confirm-modal h3 { color: var(--ink); font-size: 1.1rem; }
+
+        /* ══ LOOKUP LIST ══ */
+        .lookup-list { list-style: none; }
+        .lookup-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 16px;
+            border-bottom: 1px solid var(--warm-50);
+            transition: background .15s;
+        }
+        .lookup-item:hover { background: var(--warm-50); }
+        .lookup-item:last-child { border-bottom: none; }
+        .lookup-item-val { font-size: 0.88rem; font-weight: 500; }
+
+        /* ══ STATS ROW ══ */
+        .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 28px; }
+        .stat-card {
+            background: #fff;
+            border: 1px solid var(--warm-100);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--gold), var(--gold-lt));
+            border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+        }
+        .stat-card .stat-val { font-size: 2rem; font-weight: 800; color: var(--br); line-height: 1; font-family: 'Cairo', sans-serif; }
+        .stat-card .stat-lbl { font-size: 0.78rem; color: var(--tsoft); margin-top: 5px; font-weight: 500; }
+
+        /* ══ RESPONSIVE ══ */
+        @media (max-width: 900px) {
+            .main-tabs-bar { padding: 0 16px; }
+            .main-tab { padding: 13px 16px; font-size: 0.85rem; }
+            .sub-sidebar { width: 180px; }
+            .main { padding: 20px 16px; }
+            .users-pane-content { padding: 20px 16px; }
+        }
+        @media (max-width: 640px) {
+            .main-tab-pane.active { flex-direction: column; }
+            .sub-sidebar { width: 100%; position: static; height: auto; border-left: none; border-bottom: 1.5px solid var(--bdr); display: flex; flex-wrap: wrap; padding: 8px 0; overflow-x: auto; }
+            .sub-sidebar-label { display: none; }
+            .nav-item { flex-shrink: 0; border-right: none; border-bottom: 3px solid transparent; }
+            .nav-item.active { border-bottom-color: var(--gold); border-right: none; background: none; }
+            .stats-row { grid-template-columns: repeat(2,1fr); }
+            .form-grid { grid-template-columns: 1fr; }
+            .um-stats-row { grid-template-columns: repeat(2,1fr); }
+        }
+
+        /* ══════════════════════════════════════
+           إدارة المستخدمين والصلاحيات — STYLES
+        ══════════════════════════════════════ */
+
+        /* TABS */
+        .um-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--bdr); margin-bottom: 20px; }
+        .um-tab {
+            padding: 11px 20px; font-size: 13px; font-weight: 700;
+            cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px;
+            color: var(--tsoft); transition: all .2s; display: flex; align-items: center; gap: 6px;
+            font-family: 'Cairo', sans-serif;
+        }
+        .um-tab.active { color: var(--br); border-bottom-color: var(--gold); }
+        .um-tab:hover:not(.active) { color: var(--br2); }
+        .um-tab-count { background: var(--beige); border: 1px solid var(--bdr); border-radius: 10px; padding: 1px 7px; font-size: 10px; font-weight: 800; color: var(--tmid); }
+        .um-tab-pane { display: none; }
+        .um-tab-pane.active { display: block; }
+
+        /* STATS ROW */
+        .um-stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+        .um-stat-card { background: var(--white); border: 1.5px solid var(--bdr); border-radius: 14px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(61,31,26,0.08); }
+        .um-stat-label { font-size: 11px; color: var(--tsoft); font-weight: 700; margin-bottom: 6px; font-family: 'Cairo', sans-serif; }
+        .um-stat-val   { font-size: 26px; font-weight: 900; color: var(--br); font-family: 'Cairo', sans-serif; }
+        .um-stat-sub   { font-size: 11px; color: var(--tsoft); margin-top: 3px; }
+        .um-stat-card.green .um-stat-val { color: #3A6B45; }
+        .um-stat-card.gold  .um-stat-val { color: var(--gold); }
+        .um-stat-card.red   .um-stat-val { color: #C62828; }
+
+        /* PANEL */
+        .um-panel { background: var(--white); border: 1.5px solid var(--bdr); border-radius: 14px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(61,31,26,0.08); }
+        .um-panel-head { background: var(--beige); padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid var(--bdr); }
+        .um-panel-title { font-size: 14px; font-weight: 800; color: var(--br); display: flex; align-items: center; gap: 8px; font-family: 'Cairo', sans-serif; }
+        .um-panel-actions { display: flex; gap: 8px; align-items: center; }
+
+        /* BADGES */
+        .um-badge { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+        .um-badge-green  { background: rgba(58,107,69,.1);   color: #3A6B45; border: 1px solid rgba(58,107,69,.25); }
+        .um-badge-gold   { background: rgba(201,168,76,.12); color: #8a6b20; border: 1px solid rgba(201,168,76,.3); }
+        .um-badge-red    { background: rgba(198,40,40,.1);   color: #C62828; border: 1px solid rgba(198,40,40,.22); }
+        .um-badge-blue   { background: rgba(42,70,130,.1);   color: #2A4682; border: 1px solid rgba(42,70,130,.22); }
+        .um-badge-orange { background: rgba(180,80,20,.1);   color: #b44d14; border: 1px solid rgba(180,80,20,.22); }
+        .um-badge-gray   { background: rgba(150,150,150,.1); color: #888;    border: 1px solid rgba(150,150,150,.25); }
+
+        /* PERMISSIONS TABLE */
+        .um-tbl { width: 100%; border-collapse: collapse; font-family: 'Tajawal', sans-serif; }
+        .um-tbl th { padding: 10px 14px; text-align: right; font-size: 12px; font-weight: 800; color: var(--tmid); background: #F8F3EA; border-bottom: 1.5px solid var(--bdr); font-family: 'Cairo', sans-serif; }
+        .um-tbl th.center { text-align: center; }
+        .um-tbl td { padding: 11px 14px; border-bottom: 1px solid var(--beige); font-size: 13px; vertical-align: middle; color: var(--tmid); }
+        .um-tbl td.center { text-align: center; }
+        .um-tbl tr:last-child td { border-bottom: none; }
+        .um-tbl tr:hover td { background: rgba(240,230,211,.35); }
+        .role-name-cell { display: flex; align-items: center; gap: 9px; font-weight: 700; color: var(--br); }
+        .role-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .perm-icon { font-size: 16px; display: inline-block; font-weight: 900; }
+        .pi-yes    { color: #3A6B45; }
+        .pi-partial{ color: #b44d14; }
+        .pi-no     { color: #C62828; }
+
+        /* USERS TABLE */
+        .user-cell { display: flex; align-items: center; gap: 10px; }
+        .um-avatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; font-family: 'Cairo', sans-serif; }
+        .user-fullname { font-weight: 700; font-size: 13px; color: var(--br); }
+        .user-since    { font-size: 11px; color: var(--tsoft); }
+
+        /* SEARCH BAR */
+        .um-search-input { padding: 8px 12px; border: 1.5px solid var(--bdr); border-radius: 9px; font-family: 'Cairo', sans-serif; font-size: 13px; color: var(--br); background: var(--white); outline: none; transition: border .2s; width: 200px; }
+        .um-search-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,.12); }
+        .um-filter-sel { padding: 8px 12px; border: 1.5px solid var(--bdr); border-radius: 9px; font-family: 'Cairo', sans-serif; font-size: 13px; color: var(--br); background: var(--white); outline: none; cursor: pointer; }
+        .um-filter-sel:focus { border-color: var(--gold); }
+
+        /* ICON BTNS */
+        .um-action-btns { display: flex; gap: 5px; justify-content: center; }
+        .um-icon-btn { width: 30px; height: 30px; border-radius: 7px; border: 1.5px solid var(--bdr); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--tmid); transition: all .2s; }
+        .um-icon-btn svg { width: 13px; height: 13px; }
+        .um-icon-btn:hover { background: var(--beige); border-color: var(--gold); color: var(--br); }
+        .um-icon-btn.del:hover { background: rgba(198,40,40,.08); border-color: #C62828; color: #C62828; }
+
+        /* LEGEND */
+        .um-legend { display: flex; gap: 16px; flex-wrap: wrap; padding: 10px 18px; border-top: 1px solid var(--bdr); background: rgba(240,230,211,.25); }
+        .um-legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--tsoft); }
+        .um-legend-dot  { width: 9px; height: 9px; border-radius: 50%; }
+
+        /* MODAL: USER MANAGEMENT */
+        .um-modal-bg { display: none; position: fixed; inset: 0; background: rgba(61,31,26,.5); z-index: 500; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+        .um-modal-bg.open { display: flex; }
+        .um-modal { background: var(--white); border-radius: 16px; padding: 26px; width: 540px; max-width: 95%; max-height: 90vh; overflow-y: auto; border: 1.5px solid var(--bdr); box-shadow: 0 24px 64px rgba(61,31,26,.22); animation: umModalIn .22s cubic-bezier(0.34,1.56,0.64,1); }
+        @keyframes umModalIn { from { transform: scale(.94) translateY(10px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+        .um-modal-title { font-size: 16px; font-weight: 800; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1.5px solid var(--bdr); display: flex; align-items: center; gap: 8px; color: var(--br); font-family: 'Cairo', sans-serif; }
+        .um-form-group { margin-bottom: 14px; }
+        .um-form-label { display: block; font-size: 12px; font-weight: 700; color: var(--tsoft); margin-bottom: 5px; font-family: 'Cairo', sans-serif; }
+        .um-form-label span.req { color: #C62828; }
+        .um-form-control { width: 100%; padding: 9px 12px; border: 1.5px solid var(--bdr); border-radius: 9px; font-family: 'Cairo', sans-serif; font-size: 13px; color: var(--br); background: var(--white); outline: none; transition: border .2s; }
+        .um-form-control:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,.1); }
+        .um-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .um-modal-footer { display: flex; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1.5px solid var(--bdr); }
+        .um-notice-box { padding: 10px 14px; border-radius: 9px; font-size: 12px; margin-bottom: 14px; display: none; }
+        .um-notice-box.show { display: block; }
+        .um-notice-warn { background: rgba(180,80,20,.08); border: 1px solid rgba(180,80,20,.25); color: #b44d14; }
+        .um-notice-info { background: rgba(42,70,130,.06); border: 1px solid rgba(42,70,130,.2); color: #2A4682; }
+
+        /* PERM MATRIX */
+        .perm-matrix { border: 1.5px solid var(--bdr); border-radius: 10px; overflow: hidden; }
+        .pm-head { display: grid; grid-template-columns: 1fr repeat(4,70px); background: #F8F3EA; padding: 9px 12px; font-size: 11px; font-weight: 800; color: var(--tmid); font-family: 'Cairo', sans-serif; }
+        .pm-head span:not(:first-child), .pm-row span:not(:first-child) { text-align: center; }
+        .pm-row { display: grid; grid-template-columns: 1fr repeat(4,70px); padding: 9px 12px; border-top: 1px solid var(--bdr); align-items: center; font-size: 12px; color: var(--tmid); }
+        .pm-row:hover { background: rgba(240,230,211,.4); }
+        .pm-row input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer; }
+        .pm-row input[type=checkbox]:disabled { opacity: .3; cursor: not-allowed; }
+
+        /* TOAST UM */
+        #umToast { position: fixed; bottom: 28px; left: 28px; padding: 12px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #fff; z-index: 9999; transform: translateY(80px); opacity: 0; transition: all .35s; pointer-events: none; font-family: 'Cairo', sans-serif; }
+        #umToast.show { transform: translateY(0); opacity: 1; }
+        #umToast.success { background: #3A6B45; }
+        #umToast.error   { background: #C62828; }
+
+        /* EMPTY STATE */
+        .um-empty { text-align: center; padding: 40px; color: var(--tsoft); }
+        .um-empty svg { width: 48px; height: 48px; opacity: .3; margin-bottom: 10px; }
+        .um-empty p { font-size: 14px; font-weight: 700; font-family: 'Cairo', sans-serif; }
+
+        /* BTN VARIANTS for user mgmt */
+        .btn-um-primary { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 9px; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid rgba(201,168,76,.35); transition: all .2s; background: linear-gradient(135deg, var(--br), var(--br2)); color: var(--beige); }
+        .btn-um-primary:hover { box-shadow: 0 0 14px rgba(201,168,76,.3); transform: translateY(-1px); }
+        .btn-um-outline { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 9px; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; background: transparent; color: var(--br); border: 1.5px solid var(--gold); }
+        .btn-um-outline:hover { background: var(--beige); }
+        .btn-um-sm { padding: 6px 12px !important; font-size: 12px !important; border-radius: 7px !important; }
+        .btn-um-danger { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 9px; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; background: rgba(198,40,40,.08); color: #C62828; border: 1px solid rgba(198,40,40,.25); }
+        .btn-um-danger:hover { background: rgba(198,40,40,.15); }
+    </style>
+</head>
+<body>
+
+<!-- ══ HEADER — نفس تصميم صفحة السيرج ══ -->
+<header class="main-header">
+    <div class="header-content">
+        <div class="header-flex">
+
+            <!-- يمين: اسم المستخدم + أزرار -->
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                <div class="username-strip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span class="user-name-display" id="displayUsername">...</span>
+                </div>
+                <div class="header-action-pill">
+                    <button class="hap-btn" id="btnLogout" title="الخروج" type="button" aria-label="الخروج">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                    </button>
+                    <button class="hap-btn" title="العودة للرئيسية" onclick="window.location.href='index.html'" type="button" aria-label="الرئيسية">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                    </button>
+                    <span id="connStatus" style="font-size:0.78rem;color:var(--tsoft);background:rgba(201,168,76,0.08);padding:4px 12px;border-radius:20px;border:1px solid rgba(201,168,76,0.25);font-family:'Cairo',sans-serif;font-weight:700;"></span>
+                </div>
+            </div>
+
+            <!-- وسط: العنوان -->
+            <div style="position:absolute; left:50%; transform:translateX(-50%); text-align:center; pointer-events:none;">
+                <h1 class="main-title" style="font-family:'Cairo',sans-serif; font-weight:900;">النظام الإلكتروني لإصدار رخص الأبنية</h1>
+                <p style="color:rgb(69,26,18); font-size:0.82rem; font-weight:800; margin-bottom:2px; font-family:'Cairo',sans-serif;">جيوبورتال جيومولج</p>
+                <p style="color:rgb(69,26,18); font-size:0.75rem; font-family:'Cairo',sans-serif; font-weight:600;">لوحة إدارة النظام &nbsp;|&nbsp; ADMIN PANEL</p>
+            </div>
+
+            <!-- يسار: الشعارات -->
+            <div style="display:flex; flex-direction:row; align-items:center; gap:10px;">
+                <img src="geomolg-logo.png" alt="جيومولج" class="header-logo">
+                <div style="width:1px; height:50px; background:rgba(201,168,76,0.35); flex-shrink:0;"></div>
+                <img src="logo.png" alt="شعار الوزارة" class="header-logo">
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<!-- ══ Layout ══ -->
+<div class="layout">
+
+    <!-- ══ MAIN TABS BAR ══ -->
+    <div class="main-tabs-bar">
+        <div class="main-tab active" data-maintab="settings" onclick="switchMainTab(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            إعدادات النظام والرسوم
+        </div>
+        <div class="main-tab" data-maintab="users" onclick="switchMainTab(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            المستخدمون والصلاحيات
+            <span class="main-tab-count" id="mainTabUsersCount">—</span>
+        </div>
+        <div class="main-tab" data-maintab="fields" onclick="switchMainTab(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M3 9h18"/>
+                <path d="M8 4v16"/>
+            </svg>
+            تخصيص النموذج
+        </div>
+    </div>
+
+    <!-- ══ TAB PANE: إعدادات النظام والرسوم ══ -->
+    <div class="main-tab-pane active" id="maintab-settings">
+        <!-- Sub-sidebar -->
+        <nav class="sub-sidebar">
+            <div class="sub-sidebar-label">جداول الرسوم</div>
+            <div class="nav-item active" data-page="area-fees" onclick="switchPage(this)">
+                <span class="icon">📐</span> رسوم المساحة
+            </div>
+            <div class="nav-item" data-page="fixed-fees" onclick="switchPage(this)">
+                <span class="icon">📋</span> الرسوم الثابتة
+            </div>
+            <div class="nav-item" data-page="violation-fees" onclick="switchPage(this)">
+                <span class="icon">⚠️</span> رسوم التجاوزات
+            </div>
+            <div class="sub-sidebar-label">إعدادات النظام</div>
+            <div class="nav-item" data-page="regulation" onclick="switchPage(this)">
+                <span class="icon">📏</span> حدود الأنظمة
+            </div>
+            <div class="nav-item" data-page="lgus" onclick="switchPage(this)">
+                <span class="icon">🏛️</span> البلديات (LGUs)
+            </div>
+            <div class="sub-sidebar-label">إعدادات الحساب</div>
+            <div class="nav-item" data-page="building-elements" onclick="switchPage(this)">
+                <span class="icon">🧱</span> عناصر البناء
+            </div>
+            <div class="sub-sidebar-label">قوائم الاختيار</div>
+            <div class="nav-item" data-page="lookup-purpose" onclick="switchPage(this)">
+                <span class="icon">🏗️</span> أغراض البناء
+            </div>
+            <div class="nav-item" data-page="lookup-ownership" onclick="switchPage(this)">
+                <span class="icon">📄</span> أنواع الملكية
+            </div>
+            <div class="nav-item" data-page="lookup-area" onclick="switchPage(this)">
+                <span class="icon">🗺️</span> تصنيف الصلاحيات
+            </div>
+        </nav>
+
+        <!-- Main content area -->
+        <main class="main">
+
+        <!-- ════════ Area Based Fees ════════ -->
+        <section class="page-section active" id="page-area-fees">
+            <div class="section-header">
+                <div>
+                    <h2>📐 جدول رسوم المساحة (Area_based_Fees)</h2>
+                    <p>رسوم البناء المحسوبة حسب نوع الاستعمال ونوع العنصر</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAddModal('area')">+ إضافة سجل</button>
+            </div>
+            <div class="toolbar">
+                <input type="text" id="area-search" placeholder="🔍 ابحث بنوع الاستعمال أو العنصر..." oninput="filterTable('area')">
+                <select id="area-filter-usage" onchange="filterTable('area')">
+                    <option value="">كل أنواع الاستعمال</option>
+                </select>
+            </div>
+            <div class="table-wrap">
+                <table id="area-table">
+                    <thead>
+                        <tr id="area-thead-tr">
+                            <th>#</th>
+                            <th>نوع الاستعمال</th>
+                            <th>نوع الترخيص</th>
+                            <th>الطابق الأرضي والسدد</th>
+                            <th>الطوابق الأخرى</th>
+                            <th>القبو</th>
+                            <th>الأسوار</th>
+                            <th>برك السباحة</th>
+                            <th>مواقف مسقوفة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="area-tbody">
+                        <tr class="loading-row"><td colspan="10"><span class="spinner"></span> جاري التحميل...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ════════ Fixed Procedure Fees ════════ -->
+        <section class="page-section" id="page-fixed-fees">
+            <div class="section-header">
+                <div>
+                    <h2>📋 جدول الرسوم الثابتة (Fixed_Procedure_Fees)</h2>
+                    <p>الرسوم الإجرائية الثابتة لكل نوع استعمال</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAddModal('fixed')">+ إضافة سجل</button>
+            </div>
+            <div class="toolbar">
+                <input type="text" id="fixed-search" placeholder="🔍 ابحث..." oninput="filterTable('fixed')">
+            </div>
+            <div class="table-wrap">
+                <table id="fixed-table">
+                    <thead>
+                        <tr id="fixed-thead-tr">
+                            <th>#</th>
+                            <th>نوع الاستعمال</th>
+                            <th>نوع الترخيص</th>
+                            <th colspan="6" style="text-align:center;color:var(--muted)">الأعمدة تُحمَّل ديناميكياً</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fixed-tbody">
+                        <tr class="loading-row"><td colspan="10"><span class="spinner"></span> جاري التحميل...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ════════ Violation Fees ════════ -->
+        <section class="page-section" id="page-violation-fees">
+            <div class="section-header">
+                <div>
+                    <h2>⚠️ جدول رسوم التجاوزات (Violation_Fees)</h2>
+                    <p>رسوم المخالفات والتجاوزات البنائية</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAddModal('violation')">+ إضافة تجاوز</button>
+            </div>
+            <div class="toolbar">
+                <input type="text" id="viol-search" placeholder="🔍 ابحث باسم التجاوز أو نوع الاستعمال..." oninput="filterTable('viol')">
+            </div>
+            <div class="table-wrap">
+                <table id="viol-table">
+                    <thead>
+                        <tr id="viol-thead-tr">
+                            <th>#</th>
+                            <th>نوع الاستعمال</th>
+                            <th>اسم التجاوز</th>
+                            <th>الوحدة</th>
+                            <th>السعر</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="viol-tbody">
+                        <tr class="loading-row"><td colspan="6"><span class="spinner"></span> جاري التحميل...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ════════ Regulation Limits ════════ -->
+        <section class="page-section" id="page-regulation">
+            <div class="section-header">
+                <div>
+                    <h2>📏 جدول حدود الأنظمة (Regulation_Limits)</h2>
+                    <p>الحدود التنظيمية لكل نوع استعمال</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAddModal('regulation')">+ إضافة سجل</button>
+            </div>
+            <div class="toolbar">
+                <input type="text" id="reg-search" placeholder="🔍 ابحث..." oninput="filterTable('reg')">
+            </div>
+            <div class="table-wrap">
+                <table id="reg-table">
+                    <thead>
+                        <tr id="reg-thead-tr">
+                            <th>#</th>
+                            <th>نوع الاستعمال</th>
+                            <th colspan="8" style="text-align:center;color:var(--muted)">الأعمدة تُحمَّل ديناميكياً</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reg-tbody">
+                        <tr class="loading-row"><td colspan="10"><span class="spinner"></span> جاري التحميل...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ════════ LGUs ════════ -->
+        <section class="page-section" id="page-lgus">
+            <div class="section-header">
+                <div>
+                    <h2>🏛️ جدول البلديات (LGUs)</h2>
+                    <p>بيانات الهيئات المحلية والمحافظات والمعدلات</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAddModal('lgu')">+ إضافة بلدية</button>
+            </div>
+            <div class="toolbar">
+                <input type="text" id="lgu-search" placeholder="🔍 ابحث باسم البلدة أو المحافظة..." oninput="filterTable('lgu')">
+                <select id="lgu-filter-gov" onchange="filterTable('lgu')">
+                    <option value="">كل المحافظات</option>
+                </select>
+            </div>
+            <div class="table-wrap">
+                <table id="lgu-table">
+                    <thead>
+                        <tr id="lgu-thead-tr">
+                            <th>#</th>
+                            <th>البلدة</th>
+                            <th>المحافظة</th>
+                            <th>التصنيف</th>
+                            <th>نسبة المعدل</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lgu-tbody">
+                        <tr class="loading-row"><td colspan="6"><span class="spinner"></span> جاري التحميل...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ════════ Lookup Pages (purpose / ownership / area) ════════ -->
+        <section class="page-section" id="page-lookup-purpose">
+            <div class="section-header">
+                <div><h2>🏗️ قائمة أغراض البناء</h2><p>Lookup_BuildingPurpose</p></div>
+                <button class="btn btn-primary" onclick="openLookupAdd('BuildingPurpose','BuildingPurpose')">+ إضافة</button>
+            </div>
+            <div class="table-wrap">
+                <ul class="lookup-list" id="list-purpose">
+                    <li style="padding:24px;text-align:center;color:var(--muted)"><span class="spinner"></span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="page-section" id="page-lookup-ownership">
+            <div class="section-header">
+                <div><h2>📄 قائمة أنواع الملكية</h2><p>Lookup_OwnershipType</p></div>
+                <button class="btn btn-primary" onclick="openLookupAdd('OwnershipType','OwnershipType')">+ إضافة</button>
+            </div>
+            <div class="table-wrap">
+                <ul class="lookup-list" id="list-ownership">
+                    <li style="padding:24px;text-align:center;color:var(--muted)"><span class="spinner"></span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="page-section" id="page-lookup-area">
+            <div class="section-header">
+                <div><h2>🗺️ قائمة تصنيف الصلاحيات</h2><p>Lookup_AreaClassification</p></div>
+                <button class="btn btn-primary" onclick="openLookupAdd('AreaClassification','AreaClassification')">+ إضافة</button>
+            </div>
+            <div class="table-wrap">
+                <ul class="lookup-list" id="list-area">
+                    <li style="padding:24px;text-align:center;color:var(--muted)"><span class="spinner"></span></li>
+                </ul>
+            </div>
+        </section>
+
+
+        <!-- ════════ Building Elements ════════ -->
+        <section class="page-section" id="page-building-elements">
+            <div class="section-header">
+                <div>
+                    <h2>🧱 عناصر البناء وإعدادات الحساب</h2>
+                    <p>تعريف كل عنصر: اسمه، العمود المصدر للسعر (dbColumn)، وطريقة الحساب (calcField) — التغييرات تُحفظ مباشرة في قاعدة البيانات</p>
+                </div>
+                <button class="btn btn-primary" onclick="beOpenAddModal()">+ إضافة عنصر</button>
+            </div>
+            <div class="toolbar">
+                <input type="text" id="be-search" placeholder="🔍 ابحث باسم العنصر أو العمود..." oninput="beFilter()">
+                <select id="be-filter-calc" onchange="beFilter()">
+                    <option value="">كل طرق الحساب</option>
+                    <option value="groundFloor">groundFloor — طابق أرضي</option>
+                    <option value="otherFloors">otherFloors — طوابق أخرى</option>
+                    <option value="basement">basement — قبو</option>
+                    <option value="__null">null — مساحة مباشرة</option>
+                </select>
+            </div>
+            <div class="table-wrap">
+                <table id="be-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>اسم العنصر</th>
+                            <th>عمود السعر (dbColumn)</th>
+                            <th>طريقة الحساب (calcField)</th>
+                            <th>الوحدة</th>
+                            <th>نوع خاص</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="be-tbody">
+                        <tr class="loading-row"><td colspan="7"><span class="spinner"></span> جاري التحميل...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top:12px;padding:12px 16px;background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.25);border-radius:var(--radius);font-size:0.8rem;color:var(--tmid);line-height:1.8;">
+                <strong>📌 دليل الحقول:</strong>
+                <strong>dbColumn</strong> — اسم العمود في جدول <code>Area_based_Fees</code> الذي يُؤخذ منه السعر &nbsp;|&nbsp;
+                <strong>calcField</strong> — طريقة احتساب المساحة: <code>groundFloor</code> أو <code>otherFloors</code> أو <code>basement</code> أو فارغ (مساحة مدخلة مباشرة)
+            </div>
+        </section>
+
+    </main>
+    </div><!-- /maintab-settings -->
+
+    <!-- ══ TAB PANE: المستخدمون والصلاحيات ══ -->
+    <div class="main-tab-pane" id="maintab-users">
+        <div class="users-pane-content">
+
+            <!-- ════════ User Management ════════ -->
+            <div class="section-header" style="margin-bottom:20px;">
+                <div>
+                    <h2>👥 إدارة المستخدمين والصلاحيات</h2>
+                    <p>تعريف الأدوار والوصول ومحافظة كل مستخدم</p>
+                </div>
+                <div style="display:flex;gap:8px;">
+                    <button class="btn-um-outline btn-um-sm" onclick="umOpenRoleModal()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        إضافة دور
+                    </button>
+                    <button class="btn-um-primary btn-um-sm" onclick="umOpenUserModal()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                        مستخدم جديد
+                    </button>
+                </div>
+            </div>
+            <div>
+
+                <!-- TABS -->
+                <div class="um-tabs">
+                        <div class="um-tab active" data-umtab="perms" onclick="umSwitchTab(this)">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            الأدوار والصلاحيات
+                            <span class="um-tab-count" id="umRolesCount">0</span>
+                        </div>
+                        <div class="um-tab" data-umtab="users" onclick="umSwitchTab(this)">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                            المستخدمون
+                            <span class="um-tab-count" id="umUsersCount">0</span>
+                        </div>
+                </div>
+
+                <!-- STATS (تظهر فقط في تاب المستخدمين) -->
+                <div class="um-stats-row" id="umStatsRow" style="display:none;">
+                        <div class="um-stat-card green">
+                            <div class="um-stat-label">مستخدمون نشطون</div>
+                            <div class="um-stat-val" id="umStatActive">0</div>
+                            <div class="um-stat-sub">من إجمالي المستخدمين</div>
+                        </div>
+                        <div class="um-stat-card">
+                            <div class="um-stat-label">إجمالي المستخدمين</div>
+                            <div class="um-stat-val" id="umStatTotal">0</div>
+                            <div class="um-stat-sub">في النظام</div>
+                        </div>
+                        <div class="um-stat-card gold">
+                            <div class="um-stat-label">الأدوار المُعرَّفة</div>
+                            <div class="um-stat-val" id="umStatRoles">0</div>
+                            <div class="um-stat-sub">نوع صلاحيات</div>
+                        </div>
+                        <div class="um-stat-card red">
+                            <div class="um-stat-label">غير نشطون</div>
+                            <div class="um-stat-val" id="umStatInactive">0</div>
+                            <div class="um-stat-sub">يحتاجون مراجعة</div>
+                        </div>
+                </div>
+
+                <!-- TAB: PERMISSIONS -->
+                <div id="um-pane-perms" class="um-tab-pane active">
+                        <div class="um-panel">
+                            <div class="um-panel-head">
+                                    <div class="um-panel-title">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                        جدول الصلاحيات حسب الأدوار
+                                    </div>
+                            </div>
+                            <table class="um-tbl">
+                                    <thead>
+                                        <tr>
+                                                <th style="min-width:200px">الدور / المجموعة</th>
+                                                <th class="center">عرض</th>
+                                                <th class="center">إضافة</th>
+                                                <th class="center">تعديل</th>
+                                                <th class="center">حذف</th>
+                                                <th class="center">نطاق البيانات</th>
+                                                <th class="center">المستخدمون</th>
+                                                <th class="center">إجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="umRolesBody"></tbody>
+                            </table>
+                            <div class="um-legend">
+                                    <div class="um-legend-item"><div class="um-legend-dot" style="background:#3A6B45"></div> مسموح لجميع المحافظات</div>
+                                    <div class="um-legend-item"><div class="um-legend-dot" style="background:#b44d14"></div> محدود بمحافظة المستخدم</div>
+                                    <div class="um-legend-item"><div class="um-legend-dot" style="background:#C62828"></div> محظور</div>
+                            </div>
+                        </div>
+                </div>
+
+                <!-- TAB: USERS -->
+                <div id="um-pane-users" class="um-tab-pane">
+                        <div class="um-panel">
+                            <div class="um-panel-head">
+                                    <div class="um-panel-title">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                                        قائمة المستخدمين
+                                    </div>
+                                    <div class="um-panel-actions">
+                                        <input type="text" class="um-search-input" placeholder="🔍 بحث بالاسم أو المستخدم..." id="umSearchInput" oninput="umFilterUsers()">
+                                        <select class="um-filter-sel" id="umFilterRole" onchange="umFilterUsers()">
+                                                <option value="">كل الأدوار</option>
+                                        </select>
+                                        <select class="um-filter-sel" id="umFilterStatus" onchange="umFilterUsers()">
+                                                <option value="">كل الحالات</option>
+                                                <option value="active">نشط</option>
+                                                <option value="inactive">غير نشط</option>
+                                        </select>
+                                    </div>
+                            </div>
+                            <table class="um-tbl">
+                                    <thead>
+                                        <tr>
+                                                <th>المستخدم</th>
+                                                <th>اسم الدخول</th>
+                                                <th>الدور</th>
+                                                <th>المحافظة</th>
+                                                <th>تاريخ الإنشاء</th>
+                                                <th>الحالة</th>
+                                                <th class="center">إجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="umUsersBody"></tbody>
+                            </table>
+                        </div>
+                </div>
+            </div><!-- /um-content -->
+
+        </div>
+    </div><!-- /maintab-users -->
+
+    <style>
+        /* ── تخصيص النموذج (Field Customization) ── */
+        .fc-wrap { flex: 1; min-height: 0; overflow-y: auto; padding: 26px 30px; max-width: 980px; margin: 0 auto; width: 100%; }
+        .fc-intro h2 { margin: 0 0 8px; font-size: 1.22rem; color: var(--br); font-weight: 800; }
+        .fc-intro p { margin: 0 0 22px; color: var(--tmid); font-size: .85rem; line-height: 1.8; }
+        .fc-zones { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .fc-zone-pill {
+            border: 1.5px solid var(--bdr); background: var(--white); color: var(--tmid);
+            padding: 8px 16px; border-radius: 20px; font-family: 'Cairo', sans-serif; font-size: .82rem; font-weight: 700;
+            cursor: pointer; transition: all .18s; display: inline-flex; align-items: center; gap: 7px;
+        }
+        .fc-zone-pill:hover { border-color: var(--gold); color: var(--br); }
+        .fc-zone-pill.active { background: linear-gradient(135deg, var(--br), var(--br2)); color: var(--beige); border-color: var(--br); }
+        .fc-zone-count { background: var(--beige); color: var(--tmid); border-radius: 10px; padding: 1px 7px; font-size: .72rem; font-weight: 700; }
+        .fc-zone-pill.active .fc-zone-count { background: rgba(255,255,255,.22); color: var(--beige); }
+        .fc-zone-note { background: var(--gold-pale); border: 1px solid var(--bdr); border-radius: 8px; padding: 10px 14px; font-size: .8rem; color: var(--tmid); margin-bottom: 14px; line-height: 1.7; }
+        .fc-row { display: flex; align-items: center; gap: 10px; background: var(--white); border: 1.5px solid var(--bdr); border-radius: 10px; padding: 9px 12px; margin-bottom: 8px; transition: opacity .2s, border-color .2s; }
+        .fc-row:hover { border-color: var(--stone); }
+        .fc-row-hidden { opacity: .5; }
+        .fc-drag { cursor: grab; color: var(--stone); font-size: 1.15rem; user-select: none; line-height: 1; flex-shrink: 0; }
+        /* ── ترتيب الحقول بالأندكس ── */
+        .fc-sort-block {
+            display: flex; flex-direction: column; align-items: center; gap: 2px; flex-shrink: 0;
+        }
+        .fc-sort-idx {
+            min-width: 28px; height: 22px; text-align: center; line-height: 22px;
+            font-size: 0.72rem; font-weight: 800; color: var(--gold);
+            background: rgba(201,168,76,0.10); border: 1px solid rgba(201,168,76,0.28);
+            border-radius: 6px; font-family: 'Cairo', sans-serif; user-select: none;
+        }
+        .fc-sort-btns { display: flex; gap: 2px; }
+        .fc-sort-btn {
+            width: 20px; height: 20px; border: 1.5px solid var(--bdr); background: var(--ivory);
+            color: var(--tmid); border-radius: 4px; cursor: pointer; font-size: 0.7rem;
+            line-height: 1; display: flex; align-items: center; justify-content: center;
+            transition: all .15s; padding: 0;
+        }
+        .fc-sort-btn:hover { border-color: var(--gold); background: var(--gold-pale); color: var(--br); }
+        .fc-sort-btn:disabled { opacity: .28; cursor: not-allowed; }
+        .fc-sort-btn:active:not(:disabled) { transform: scale(.9); }
+        .fc-dragging { opacity: .35; }
+        .fc-label-input { flex: 1; min-width: 110px; border: 1.5px solid transparent; background: transparent; padding: 6px 9px; border-radius: 6px; font-family: 'Cairo', sans-serif; font-size: .87rem; font-weight: 700; color: var(--ink); transition: all .15s; }
+        .fc-label-input:hover { border-color: var(--bdr); background: var(--ivory); }
+        .fc-label-input:focus { outline: none; border-color: var(--gold); background: var(--white); }
+        .fc-row-badges { display: flex; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
+        .fc-row-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .fc-options-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding: 2px; }
+        .fc-option-row { display: flex; align-items: center; gap: 6px; }
+        .fc-option-row .fc-opt-label, .fc-option-row .fc-opt-value { flex: 1; border: 1.5px solid var(--bdr); border-radius: 6px; padding: 6px 9px; font-family: 'Cairo', sans-serif; font-size: .82rem; }
+        .fc-option-row .fc-opt-value:disabled { background: var(--beige); color: var(--muted); cursor: not-allowed; }
+        .fc-opt-hidden { display: flex; align-items: center; gap: 4px; font-size: .74rem; color: var(--tmid); white-space: nowrap; flex-shrink: 0; }
+    </style>
+
+    <!-- ══ TAB PANE: تخصيص النموذج ══ -->
+    <div class="main-tab-pane" id="maintab-fields">
+        <div class="fc-wrap">
+            <div class="fc-intro">
+                <h2>تخصيص حقول نموذج الترخيص</h2>
+                <p>
+                    من هنا تقدر تغيّر تسمية أي حقل، تتحكم بإظهاره أو إخفائه، تعدّل عناصر القوائم المنسدلة،
+                    تعيد ترتيب الحقول داخل كل قسم، أو تضيف حقولاً جديدة — كل ذلك بدون أي تعديل على الكود،
+                    والتغييرات تنعكس فوراً لكل من يفتح نموذج الترخيص.
+                    <br>
+                    ملاحظة: الحقول المرتبطة مباشرةً بحسابات الرسوم (مثل تصنيف الأرض، نوع البناء) يمكن
+                    تغيير تسميتها وإظهارها/إخفاؤها، لكن «قيمتها» الأساسية محمية حتى لا تنكسر عملية الحساب —
+                    العناصر الجديدة التي تضيفها بنفسك ليست محمية وقابلة للتعديل الكامل.
+                </p>
+            </div>
+            <div class="fc-zones" id="fcZonesNav"></div>
+            <div class="fc-body" id="fcZoneBody">
+                <div class="empty-state"><span class="spinner"></span> جاري التحميل...</div>
+            </div>
+        </div>
+    </div><!-- /maintab-fields -->
+
+</div>
+
+<!-- ══ Generic Edit/Add Modal ══ -->
+<div class="modal-overlay" id="editModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modalTitle">تعديل سجل</h3>
+            <button class="modal-close" onclick="closeModal('editModal')">✕</button>
+        </div>
+        <form id="editForm" onsubmit="submitForm(event)">
+            <div class="form-grid" id="formFields"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" onclick="closeModal('editModal')">إلغاء</button>
+                <button type="submit" class="btn btn-primary" id="submitBtn">💾 حفظ</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ══ Lookup Add Modal ══ -->
+<div class="modal-overlay" id="lookupModal">
+    <div class="modal" style="max-width:380px">
+        <div class="modal-header">
+            <h3 id="lookupModalTitle">إضافة قيمة</h3>
+            <button class="modal-close" onclick="closeModal('lookupModal')">✕</button>
+        </div>
+        <div class="form-grid single">
+            <div class="form-group">
+                <label id="lookupLabel">القيمة</label>
+                <input type="text" id="lookupInput" placeholder="أدخل القيمة...">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('lookupModal')">إلغاء</button>
+            <button class="btn btn-primary" onclick="submitLookup()">💾 حفظ</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══ Confirm Modal ══ -->
+<div class="modal-overlay" id="confirmModal">
+    <div class="modal confirm-modal">
+        <div class="confirm-icon">🗑️</div>
+        <h3>تأكيد الحذف</h3>
+        <p id="confirmMsg">هل أنت متأكد من حذف هذا السجل؟</p>
+        <div class="modal-footer" style="justify-content:center">
+            <button class="btn btn-ghost" onclick="closeModal('confirmModal')">إلغاء</button>
+            <button class="btn btn-danger" id="confirmBtn">حذف</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══ Toast ══ -->
+<div id="toast"></div>
+
+<!-- ══ Field Customization: Options Editor Modal ══ -->
+<div class="modal-overlay" id="fcOptionsModal">
+    <div class="modal" style="max-width:560px;">
+        <div class="modal-header">
+            <h3 id="fcOptionsModalTitle">خيارات القائمة المنسدلة</h3>
+            <button class="modal-close" onclick="closeModal('fcOptionsModal')">✕</button>
+        </div>
+        <p id="fcOptionsNote" class="fc-zone-note" style="margin-top:0;"></p>
+        <div id="fcOptionsList" class="fc-options-list"></div>
+        <button class="btn btn-ghost btn-sm" onclick="fcAddOptionRow()" style="margin-top:10px;">+ إضافة عنصر جديد</button>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('fcOptionsModal')">إلغاء</button>
+            <button class="btn btn-primary" onclick="fcSaveOptions()">💾 حفظ الخيارات</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══ Field Customization: Add New Field Modal ══ -->
+<div class="modal-overlay" id="fcAddFieldModal">
+    <div class="modal" style="max-width:480px;">
+        <div class="modal-header">
+            <h3 id="fcAddFieldModalTitle">إضافة حقل جديد</h3>
+            <button class="modal-close" onclick="closeModal('fcAddFieldModal')">✕</button>
+        </div>
+        <div class="form-grid single">
+            <div class="form-group">
+                <label>اسم الحقل (التسمية) <span style="color:var(--danger)">*</span></label>
+                <input type="text" id="fc-new-label" placeholder="مثال: ملاحظات إضافية">
+            </div>
+            <div class="form-group">
+                <label>نوع الحقل</label>
+                <select id="fc-new-type" onchange="fcOnNewTypeChange()">
+                    <option value="text">نص قصير</option>
+                    <option value="textarea">نص طويل</option>
+                    <option value="number">رقم</option>
+                    <option value="date">تاريخ</option>
+                    <option value="select">قائمة منسدلة</option>
+                </select>
+            </div>
+            <div class="form-group" id="fc-new-options-wrap" style="display:none;">
+                <label>عناصر القائمة (عنصر بكل سطر)</label>
+                <textarea id="fc-new-options" rows="4" placeholder="مثال:&#10;خيار 1&#10;خيار 2"></textarea>
+            </div>
+            <div class="form-group">
+                <label>نص توضيحي (اختياري)</label>
+                <input type="text" id="fc-new-placeholder" placeholder="يظهر داخل الحقل قبل التعبئة">
+            </div>
+            <div class="form-group">
+                <label style="flex-direction:row; align-items:center; gap:8px;"><input type="checkbox" id="fc-new-required" style="width:auto;"> حقل إلزامي</label>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('fcAddFieldModal')">إلغاء</button>
+            <button class="btn btn-primary" onclick="fcSaveNewField()">💾 إضافة الحقل</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ─── AUTH — مطابق لـ search.html ─── */
+(function(){
+    const raw = sessionStorage.getItem('currentUser');
+    if (!raw) { window.location.href = 'login.html'; return; }
+    try {
+        const u = JSON.parse(raw);
+        const name = u.username || u.name || u.Username || u.Name || '';
+        const el = document.getElementById('displayUsername');
+        if (el) el.textContent = name || 'مستخدم';
+        window.__currentUser = u;
+    } catch(e){ window.location.href = 'login.html'; }
+})();
+document.addEventListener('DOMContentLoaded', function() {
+    var btn = document.getElementById('btnLogout');
+    if (btn) btn.addEventListener('click', function() {
+        sessionStorage.clear();
+        window.location.href = 'login.html';
+    });
+});
+</script>
+
+<script src="field-registry.js"></script>
+<script>
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+const BASE = '';
+let tableData    = { area: [], fixed: [], viol: [], reg: [], lgu: [] };
+let tableColumns = { area: [], fixed: [], viol: [], reg: [], lgu: [] };
+let currentTable = '';
+let currentRowId = null;
+let currentIdCol = '';
+let lookupTable  = '';
+let lookupColumn = '';
+let lookupPage   = '';
+let lookupEditId = null;
+let lookupData   = { BuildingPurpose: [], OwnershipType: [], AreaClassification: [] };
+
+// ═══════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════
+
+// Main top-level tabs
+function switchMainTab(el) {
+    document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.main-tab-pane').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    const paneId = 'maintab-' + el.dataset.maintab;
+    document.getElementById(paneId).classList.add('active');
+    // Load users when switching to users tab
+    if (el.dataset.maintab === 'users') umLoad();
+    if (el.dataset.maintab === 'fields') fcLoad();
+}
+
+function switchPage(navEl) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    navEl.classList.add('active');
+    const page = navEl.dataset.page;
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    if (page === 'area-fees'        && !tableData.area.length)  loadTable('area',  'area-fees');
+    if (page === 'fixed-fees'       && !tableData.fixed.length) loadTable('fixed', 'fixed-fees');
+    if (page === 'violation-fees'   && !tableData.viol.length)  loadTable('viol',  'violation-fees');
+    if (page === 'regulation'       && !tableData.reg.length)   loadTable('reg',   'regulation-limits');
+    if (page === 'lgus'             && !tableData.lgu.length)   loadTable('lgu',   'lgus');
+    if (page === 'lookup-purpose'   && !lookupData.BuildingPurpose.length)    loadLookup('BuildingPurpose','BuildingPurpose','list-purpose');
+    if (page === 'lookup-ownership' && !lookupData.OwnershipType.length)      loadLookup('OwnershipType','OwnershipType','list-ownership');
+    if (page === 'lookup-area'      && !lookupData.AreaClassification.length) loadLookup('AreaClassification','AreaClassification','list-area');
+}
+
+// ═══════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════
+function toast(msg, type='success') {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'show ' + type;
+    setTimeout(() => el.className = '', 2800);
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openModalEl(id) { document.getElementById(id).classList.add('open'); }
+
+async function apiFetch(url, opts={}) {
+    const res = await fetch(BASE + url, { headers: {'Content-Type':'application/json'}, ...opts });
+    let data;
+    try {
+        data = await res.json();
+    } catch(parseErr) {
+        // السيرفر رجع HTML بدل JSON (غالباً IIS يعترض الـ 500)
+        const txt = await res.text().catch(() => '');
+        throw new Error(`خطأ في الخادم (${res.status}) — الرجاء التحقق من السيرفر. ${txt.slice(0,120)}`);
+    }
+    if (!res.ok) throw new Error(data.error || data.message || `خطأ في الخادم (${res.status})`);
+    return data;
+}
+
+function fmtNum(v) {
+    if (v === null || v === undefined || v === '') return '—';
+    const n = parseFloat(v);
+    if (isNaN(n)) return String(v) || '—';
+    return n.toLocaleString('ar-PS');
+}
+
+function escHtml(v) {
+    return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// أول عمود ID في السجل
+function getIdCol(row) {
+    if (!row) return 'id';
+    const candidates = ['id','ID','Id','LicenseID'];
+    for (const c of candidates) if (row[c] !== undefined) return c;
+    return Object.keys(row)[0] || 'id';
+}
+
+// هل القيمة رقمية؟
+function isNumericCol(colName, sampleVal) {
+    const numericKeywords = ['رسوم','سعر','نسبة','معدل','price','fee','rate','area','مساحة','قيمة','value','limit','حد'];
+    const lc = String(colName).toLowerCase();
+    if (numericKeywords.some(k => lc.includes(k))) return true;
+    if (sampleVal !== null && sampleVal !== undefined && sampleVal !== '' && !isNaN(parseFloat(sampleVal))) return true;
+    return false;
+}
+
+// ═══════════════════════════════════════════════
+// GENERIC TABLE LOADER — يعمل لكل الجداول
+// ═══════════════════════════════════════════════
+const tableApiMap = {
+    area:  '/api/mgmt/area-fees',
+    fixed: '/api/mgmt/fixed-fees',
+    viol:  '/api/mgmt/violation-fees',
+    reg:   '/api/mgmt/regulation-limits',
+    lgu:   '/api/mgmt/lgus',
+};
+
+const tableConfig = {
+    area:  { tbodyId: 'area-tbody',  theadId: 'area-thead-tr',  searchId: 'area-search',  filterKey: null },
+    fixed: { tbodyId: 'fixed-tbody', theadId: 'fixed-thead-tr', searchId: 'fixed-search', filterKey: null },
+    viol:  { tbodyId: 'viol-tbody',  theadId: 'viol-thead-tr',  searchId: 'viol-search',  filterKey: null },
+    reg:   { tbodyId: 'reg-tbody',   theadId: 'reg-thead-tr',   searchId: 'reg-search',   filterKey: null },
+    lgu:   { tbodyId: 'lgu-tbody',   theadId: 'lgu-thead-tr',   searchId: 'lgu-search',   filterKey: null },
+};
+
+// الأعمدة التي تُعرض كـ badge ملون (عادةً نوع الاستعمال أو المحافظة)
+function isBadgeCol(colName) {
+    const lc = String(colName).toLowerCase();
+    return lc.includes('استعمال') || lc.includes('usage') || lc.includes('محافظ') || lc.includes('govern') || lc.includes('ترخيص') || lc.includes('license');
+}
+
+async function loadTable(tbl, apiSlug) {
+    const cfg = tableConfig[tbl];
+    document.getElementById(cfg.tbodyId).innerHTML =
+        `<tr class="loading-row"><td colspan="20"><span class="spinner"></span> جاري التحميل...</td></tr>`;
+    try {
+        const data = await apiFetch('/api/mgmt/' + apiSlug);
+        tableData[tbl]    = data.rows    || [];
+        tableColumns[tbl] = data.columns || [];
+        renderTable(tbl);
+        if (tbl === 'area') {
+            buildDropdown('area-filter-usage', tableData.area, tableColumns.area);
+            document.getElementById('connStatus').textContent = '';
+        }
+        if (tbl === 'lgu') {
+            buildLguGovFilter();
+        }
+    } catch(e) {
+        document.getElementById(cfg.tbodyId).innerHTML =
+            `<tr class="loading-row"><td colspan="20">❌ ${escHtml(e.message)}</td></tr>`;
+        if (tbl === 'area') document.getElementById('connStatus').textContent = '❌ خطأ';
+    }
+}
+
+// يبني الجدول ديناميكياً بالكامل من الأعمدة الحقيقية
+function renderTable(tbl, filterText='', extraFilter='') {
+    const cfg  = tableConfig[tbl];
+    const cols = tableColumns[tbl];
+    let rows   = tableData[tbl];
+
+    // فلتر نصي
+    const f = filterText.trim().toLowerCase();
+    if (f) rows = rows.filter(r => Object.values(r).some(v => String(v ?? '').toLowerCase().includes(f)));
+
+    // فلتر إضافي (نوع الاستعمال / المحافظة)
+    if (extraFilter) {
+        const ef = extraFilter.trim().toLowerCase();
+        rows = rows.filter(r => Object.values(r).some(v => String(v ?? '').toLowerCase() === ef));
+    }
+
+    // بناء الهيدر
+    const theadTr = document.getElementById(cfg.theadId);
+    if (theadTr) {
+        theadTr.innerHTML = `<th>#</th>` +
+            cols.filter(c => !['id','ID','Id'].includes(c))
+                .map(c => `<th>${escHtml(c)}</th>`).join('') +
+            `<th>إجراءات</th>`;
+    }
+
+    const tbody = document.getElementById(cfg.tbodyId);
+    if (!rows.length) {
+        tbody.innerHTML = `<tr class="loading-row"><td colspan="${cols.length + 2}">
+            <div class="empty-state"><div class="empty-icon">📭</div>لا توجد نتائج</div></td></tr>`;
+        return;
+    }
+
+    const idCol = getIdCol(rows[0]);
+    const displayCols = cols.filter(c => !['id','ID','Id'].includes(c) && !c.startsWith('__') && c !== '_rowIndex');
+
+    tbody.innerHTML = rows.map((r, i) => {
+        const rid = r[idCol] ?? r['id'] ?? r['ID'] ?? r['Id'] ?? null;
+        const cells = displayCols.map(col => {
+            const val = r[col];
+            if (val === null || val === undefined || val === '') return `<td>—</td>`;
+            const display = String(val);
+            if (isBadgeCol(col)) {
+                const colorClass = col.toLowerCase().includes('محافظ') || col.toLowerCase().includes('govern')
+                    ? 'badge-blue' : 'badge-gold';
+                return `<td><span class="badge ${colorClass}">${escHtml(display)}</span></td>`;
+            }
+            return `<td>${escHtml(display)}</td>`;
+        }).join('');
+
+        return `<tr>
+            <td>${i + 1}</td>
+            ${cells}
+            <td class="td-actions">
+                <button class="btn btn-ghost btn-sm"
+                    onclick='editRow("${tbl}","${escHtml(String(rid))}","${escHtml(idCol)}")'>✏️ تعديل</button>
+                ${rid !== null ? `<button class="btn btn-danger btn-sm"
+                    onclick='confirmDelete("${tbl}","${escHtml(String(rid))}","${escHtml(idCol)}")'>🗑️</button>` : ''}
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+// ═══════════════════════════════════════════════
+// FILTERS
+// ═══════════════════════════════════════════════
+function buildDropdown(selectId, rows, cols) {
+    const sel = document.getElementById(selectId);
+    if (!sel || !rows.length) return;
+    // أول عمود نصي غير id
+    const usageCol = cols.find(c => !['id','ID','Id'].includes(c));
+    if (!usageCol) return;
+    const vals = [...new Set(rows.map(r => String(r[usageCol] ?? '')).filter(Boolean))].sort();
+    const first = sel.options[0];
+    sel.innerHTML = '';
+    sel.appendChild(first);
+    vals.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+}
+
+function buildLguGovFilter() {
+    const sel = document.getElementById('lgu-filter-gov');
+    if (!sel || !tableData.lgu.length) return;
+    const cols = tableColumns.lgu;
+    // ابحث عن عمود المحافظة
+    const govCol = cols.find(c => String(c).includes('محافظ') || String(c).toLowerCase().includes('govern'));
+    if (!govCol) return;
+    const vals = [...new Set(tableData.lgu.map(r => String(r[govCol] ?? '')).filter(Boolean))].sort();
+    const first = sel.options[0];
+    sel.innerHTML = '';
+    sel.appendChild(first);
+    vals.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+}
+
+function filterTable(tbl) {
+    const cfg = tableConfig[tbl];
+    const searchEl  = document.getElementById(cfg.searchId);
+    const filterTxt = searchEl ? searchEl.value : '';
+    let extra = '';
+    if (tbl === 'area') {
+        const sel = document.getElementById('area-filter-usage');
+        if (sel) extra = sel.value;
+    }
+    if (tbl === 'lgu') {
+        const sel = document.getElementById('lgu-filter-gov');
+        if (sel) extra = sel.value;
+    }
+    renderTable(tbl, filterTxt, extra);
+}
+
+// ═══════════════════════════════════════════════
+// EDIT / ADD MODAL
+// ═══════════════════════════════════════════════
+function editRow(tbl, rowId, idCol) {
+    currentTable = tbl; currentRowId = rowId; currentIdCol = idCol;
+    const row = tableData[tbl].find(r => String(r[idCol] ?? r.id ?? r.ID) === String(rowId));
+    if (!row) return toast('لم يتم العثور على السجل', 'error');
+    document.getElementById('modalTitle').textContent = '✏️ تعديل سجل';
+    buildFormFields(tbl, row);
+    openModalEl('editModal');
+}
+
+function openAddModal(tbl) {
+    currentTable = tbl; currentRowId = null; currentIdCol = null;
+    document.getElementById('modalTitle').textContent = '➕ إضافة سجل جديد';
+    buildFormFields(tbl, null);
+    openModalEl('editModal');
+}
+
+function buildFormFields(tbl, row) {
+    const cols = tableColumns[tbl];
+    const container = document.getElementById('formFields');
+    const skipCols  = new Set(['id','ID','Id']);
+    const fields    = cols.length ? cols.filter(c => !skipCols.has(c)) : [];
+
+    if (!fields.length) {
+        container.innerHTML = '<p style="color:var(--muted);text-align:center;">جاري تحميل الأعمدة...</p>';
+        return;
+    }
+
+    container.innerHTML = fields
+        .filter(col => !col.startsWith('__') && col !== '_rowIndex')  // إخفاء الحقول الداخلية
+        .map(col => {
+            const val = row ? (row[col] ?? '') : '';
+            return `<div class="form-group">
+                <label>${escHtml(col)}</label>
+                <input type="text" name="${escHtml(col)}" value="${escHtml(String(val))}" placeholder="${escHtml(col)}">
+            </div>`;
+        }).join('');
+}
+
+async function submitForm(e) {
+    e.preventDefault();
+    const inputs  = document.getElementById('editForm').querySelectorAll('input, select, textarea');
+    const payload = {};
+    inputs.forEach(inp => { if (inp.name) payload[inp.name] = inp.value; });
+
+    const apiBase = tableApiMap[currentTable];
+    try {
+        if (currentRowId) {
+            // POST /update بدل PUT لتجاوز IIS/WebDAV
+            const updateUrl = currentTable === 'lgu'
+                ? `/api/mgmt/lgus-update/${currentRowId}?idCol=${encodeURIComponent(currentIdCol)}`
+                : `${apiBase}/${currentRowId}/update?idCol=${encodeURIComponent(currentIdCol)}`;
+            await apiFetch(updateUrl,
+                { method: 'POST', body: JSON.stringify({ row: payload }) });
+            toast('✅ تم التعديل بنجاح');
+        } else {
+            await apiFetch(apiBase, { method: 'POST', body: JSON.stringify({ row: payload }) });
+            toast('✅ تمت الإضافة بنجاح');
+        }
+        closeModal('editModal');
+        tableData[currentTable]    = [];
+        tableColumns[currentTable] = [];
+        await loadTable(currentTable, apiBase.replace('/api/mgmt/', ''));
+    } catch(e) { toast('❌ ' + e.message, 'error'); }
+}
+
+// ═══════════════════════════════════════════════
+// DELETE
+// ═══════════════════════════════════════════════
+let pendingDelete = null;
+
+function confirmDelete(tbl, rowId, idCol) {
+    pendingDelete = { tbl, rowId, idCol };
+    document.getElementById('confirmMsg').textContent = `هل تريد حذف السجل؟ لا يمكن التراجع.`;
+    document.getElementById('confirmBtn').onclick = executeDelete;
+    openModalEl('confirmModal');
+}
+
+async function executeDelete() {
+    if (!pendingDelete) return;
+    const { tbl, rowId, idCol } = pendingDelete;
+    closeModal('confirmModal');
+    const apiBase = tableApiMap[tbl];
+    try {
+        // نستخدم POST /delete بدل DELETE لتجاوز IIS/WebDAV
+        // للـ LGUs نستخدم مسار مختلف لأن IIS يحجب /lgus/:id/delete
+        const deleteUrl = tbl === 'lgu'
+            ? `/api/mgmt/lgus-delete/${rowId}?idCol=${encodeURIComponent(idCol)}`
+            : `${apiBase}/${rowId}/delete?idCol=${encodeURIComponent(idCol)}`;
+        await apiFetch(deleteUrl, { method: 'POST' });
+        toast('✅ تم الحذف بنجاح');
+    } catch(e) {
+        toast('❌ ' + e.message, 'error');
+    }
+    pendingDelete = null;
+    tableData[tbl]    = [];
+    tableColumns[tbl] = [];
+    await loadTable(tbl, apiBase.replace('/api/mgmt/', ''));
+}
+
+// ═══════════════════════════════════════════════
+// LOOKUP TABLES
+// ═══════════════════════════════════════════════
+async function loadLookup(tableSuffix, colName, listId) {
+    try {
+        const data = await apiFetch(`/api/mgmt/lookup/${tableSuffix}`);
+        lookupData[tableSuffix] = data.rows || [];
+        renderLookupList(tableSuffix, colName, listId);
+    } catch(e) {
+        document.getElementById(listId).innerHTML = `<li style="padding:16px;color:#e57373">❌ ${escHtml(e.message)}</li>`;
+    }
+}
+
+function renderLookupList(tableSuffix, colName, listId) {
+    const ul   = document.getElementById(listId);
+    const rows = lookupData[tableSuffix];
+    if (!rows.length) { ul.innerHTML = '<li style="padding:16px;text-align:center;color:var(--muted)">لا توجد بيانات</li>'; return; }
+    ul.innerHTML = rows.map(r => {
+        const id  = r.ID || r.id || Object.values(r)[0];
+        const val = r[colName] || Object.values(r)[1] || '?';
+        return `<li class="lookup-item">
+            <span class="lookup-item-val">${escHtml(String(val))}</span>
+            <div class="td-actions">
+                <button class="btn btn-ghost btn-sm"
+                    onclick='editLookupItem("${tableSuffix}","${colName}","${listId}","${id}","${escHtml(String(val))}")'>✏️</button>
+                <button class="btn btn-danger btn-sm"
+                    onclick='deleteLookupItem("${tableSuffix}","${colName}","${listId}","${id}")'>🗑️</button>
+            </div>
+        </li>`;
+    }).join('');
+}
+
+function openLookupAdd(tbl, col) {
+    lookupTable = tbl; lookupColumn = col; lookupEditId = null;
+    lookupPage = tbl === 'BuildingPurpose' ? 'list-purpose' : tbl === 'OwnershipType' ? 'list-ownership' : 'list-area';
+    document.getElementById('lookupModalTitle').textContent = 'إضافة قيمة جديدة';
+    document.getElementById('lookupLabel').textContent = col;
+    document.getElementById('lookupInput').value = '';
+    openModalEl('lookupModal');
+}
+
+function editLookupItem(tbl, col, listId, id, val) {
+    lookupTable = tbl; lookupColumn = col; lookupEditId = id; lookupPage = listId;
+    document.getElementById('lookupModalTitle').textContent = 'تعديل القيمة';
+    document.getElementById('lookupLabel').textContent = col;
+    document.getElementById('lookupInput').value = val;
+    openModalEl('lookupModal');
+}
+
+async function submitLookup() {
+    const val = document.getElementById('lookupInput').value.trim();
+    if (!val) return toast('يرجى إدخال قيمة', 'error');
+    try {
+        if (lookupEditId) {
+            // POST /update بدل PUT لتجاوز IIS/WebDAV
+            await apiFetch(`/api/mgmt/lookup/${lookupTable}/${lookupEditId}/update`,
+                { method: 'POST', body: JSON.stringify({ column: lookupColumn, value: val }) });
+            toast('✅ تم التعديل');
+        } else {
+            await apiFetch(`/api/mgmt/lookup/${lookupTable}`,
+                { method: 'POST', body: JSON.stringify({ column: lookupColumn, value: val }) });
+            toast('✅ تمت الإضافة');
+        }
+        closeModal('lookupModal');
+        lookupData[lookupTable] = [];
+        loadLookup(lookupTable, lookupColumn, lookupPage);
+    } catch(e) { toast('❌ ' + e.message, 'error'); }
+}
+
+async function deleteLookupItem(tbl, col, listId, id) {
+    if (!confirm('هل تريد حذف هذا العنصر؟')) return;
+    try {
+        // POST /delete بدل DELETE لتجاوز IIS/WebDAV
+        await apiFetch(`/api/mgmt/lookup/${tbl}/${id}/delete`, { method: 'POST' });
+        toast('✅ تم الحذف');
+        lookupData[tbl] = [];
+        loadLookup(tbl, col, listId);
+    } catch(e) { toast('❌ ' + e.message, 'error'); }
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+
+// Load first tab (auth already checked by inline script above)
+loadTable('area', 'area-fees');
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+});
+</script>
+
+<!-- ════ MODAL: ADD/EDIT USER ════ -->
+<div class="um-modal-bg" id="umUserModal">
+    <div class="um-modal">
+        <div class="um-modal-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            <span id="umUserModalTitle">إضافة مستخدم جديد</span>
+        </div>
+        <div class="um-form-row">
+            <div class="um-form-group">
+                <label class="um-form-label">الاسم الكامل <span class="req">*</span></label>
+                <input class="um-form-control" id="um-name" placeholder="مثال: أحمد محمد عبد الله" oninput="umGenerateUsername()">
+            </div>
+            <div class="um-form-group">
+                <label class="um-form-label">اسم الدخول <span class="req">*</span></label>
+                <input class="um-form-control" id="um-username" placeholder="يتولد تلقائياً" readonly style="background:var(--beige);color:var(--tsoft);cursor:not-allowed;">
+            </div>
+        </div>
+        <div class="um-form-row">
+            <div class="um-form-group">
+                <label class="um-form-label">الدور <span class="req">*</span></label>
+                <select class="um-form-control" id="um-role" onchange="umOnRoleChange()">
+                    <option value="">— اختر الدور —</option>
+                </select>
+            </div>
+            <div class="um-form-group">
+                <label class="um-form-label">المحافظة <span class="req">*</span></label>
+                <select class="um-form-control" id="um-gov" onchange="umGenerateUsername()">
+                    <option value="all">جميع المحافظات</option>
+                    <option>رام الله والبيرة</option><option>نابلس</option><option>الخليل</option>
+                    <option>بيت لحم</option><option>جنين</option><option>طولكرم</option>
+                    <option>قلقيلية</option><option>سلفيت</option><option>أريحا والأغوار</option>
+                    <option>طوباس</option><option>القدس</option><option>غزة</option>
+                    <option>الشمال (غزة)</option><option>خان يونس</option><option>رفح</option>
+                    <option>الوسطى (غزة)</option>
+                </select>
+            </div>
+        </div>
+        <div class="um-form-row">
+            <div class="um-form-group">
+                <label class="um-form-label">كلمة المرور <span class="req" id="umPassReqMark">*</span></label>
+                <input class="um-form-control" id="um-pass" type="password" placeholder="8+ أحرف">
+            </div>
+            <div class="um-form-group">
+                <label class="um-form-label">الحالة</label>
+                <select class="um-form-control" id="um-status">
+                    <option value="active">نشط</option>
+                    <option value="inactive">غير نشط</option>
+                </select>
+            </div>
+        </div>
+        <div class="um-notice-box um-notice-warn" id="umGovNotice">
+            ⚠️ هذا الدور مرتبط بمحافظة محددة. سيُقيَّد وصول المستخدم ببيانات المحافظة المختارة فقط.
+        </div>
+        <div class="um-notice-box um-notice-info" id="umAdminNotice">
+            ℹ️ هذا الدور يمنح وصولاً لجميع المحافظات. سيتم تجاهل حقل المحافظة لأغراض الفلترة.
+        </div>
+        <div class="um-modal-footer">
+            <button class="btn-um-primary" onclick="umSaveUser()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg>
+                حفظ
+            </button>
+            <button class="btn-um-outline" onclick="umCloseModal('umUserModal')">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<!-- ════ MODAL: ADD ROLE ════ -->
+<div class="um-modal-bg" id="umRoleModal">
+    <div class="um-modal">
+        <div class="um-modal-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            إضافة دور جديد
+        </div>
+        <div class="um-form-row">
+            <div class="um-form-group">
+                <label class="um-form-label">اسم الدور <span class="req">*</span></label>
+                <input class="um-form-control" id="um-r-name" placeholder="مثال: مدقق المحافظة">
+            </div>
+            <div class="um-form-group">
+                <label class="um-form-label">اللون التعريفي</label>
+                <input class="um-form-control" id="um-r-color" type="color" value="#C9A84C" style="height:38px;padding:4px 8px;cursor:pointer;">
+            </div>
+        </div>
+        <div class="um-form-group">
+            <label class="um-form-label">نطاق البيانات <span class="req">*</span></label>
+            <select class="um-form-control" id="um-r-scope">
+                <option value="all">كل المحافظات (Admin-level)</option>
+                <option value="gov">محافظة محددة فقط</option>
+            </select>
+        </div>
+        <div class="um-form-group">
+            <label class="um-form-label">صيغة اسم المستخدم (اسم الدخول) <span class="req">*</span></label>
+            <input class="um-form-control" id="um-r-userformat" placeholder="مثال: r2_{gov}_{name} أو Molg_{name}">
+            <div style="font-size:12px;color:var(--tsoft);margin-top:4px;">
+                استخدم <code>{name}</code> ليُستبدل تلقائياً بالاسم المُدخل، و<code>{gov}</code> ليُستبدل تلقائياً برمز إنجليزي مميز للمحافظة المُختارة (مثلاً <code>r</code> لرام الله، <code>n</code> لنابلس) عند إنشاء مستخدم لهذا الدور.<br>
+                مثال: <code>r2_{gov}_{name}</code> ← <code>r2_r_amjad</code> (لمحافظة رام الله والبيرة)
+            </div>
+        </div>
+        <div class="um-form-group">
+            <label class="um-form-label">الصلاحيات لكل وحدة</label>
+            <div class="perm-matrix">
+                <div class="pm-head">
+                    <span>الوحدة / الموديول</span>
+                    <span>عرض</span><span>إضافة</span><span>تعديل</span><span>حذف</span>
+                </div>
+                <div class="pm-row"><span>التراخيص</span>
+                    <span><input type="checkbox" id="ump-lic-v" checked></span>
+                    <span><input type="checkbox" id="ump-lic-a"></span>
+                    <span><input type="checkbox" id="ump-lic-u"></span>
+                    <span><input type="checkbox" id="ump-lic-d"></span>
+                </div>
+                <div class="pm-row"><span>التقارير</span>
+                    <span><input type="checkbox" id="ump-rep-v" checked></span>
+                    <span><input type="checkbox" id="ump-rep-a"></span>
+                    <span><input type="checkbox" id="ump-rep-u"></span>
+                    <span><input type="checkbox" id="ump-rep-d"></span>
+                </div>
+                <div class="pm-row"><span>المستخدمون</span>
+                    <span><input type="checkbox" id="ump-usr-v"></span>
+                    <span><input type="checkbox" id="ump-usr-a"></span>
+                    <span><input type="checkbox" id="ump-usr-u"></span>
+                    <span><input type="checkbox" id="ump-usr-d"></span>
+                </div>
+                <div class="pm-row"><span>سجل المراجعة</span>
+                    <span><input type="checkbox" id="ump-aud-v"></span>
+                    <span><input type="checkbox" id="ump-aud-a" disabled></span>
+                    <span><input type="checkbox" id="ump-aud-u" disabled></span>
+                    <span><input type="checkbox" id="ump-aud-d" disabled></span>
+                </div>
+            </div>
+        </div>
+        <div class="um-modal-footer">
+            <button class="btn-um-primary" onclick="umSaveRole()">حفظ الدور</button>
+            <button class="btn-um-outline" onclick="umCloseModal('umRoleModal')">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST UM -->
+<div id="umToast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// USER MANAGEMENT MODULE
+// ══════════════════════════════════════════════════════════
+let UM_ROLES = [];
+let UM_USERS = [];
+let umEditingUserId = null;
+let umEditingRoleId = null;
+let umLoaded = false;
+
+// Load when page-user-management is activated
+function umLoad() {
+    if (umLoaded) return;
+    umLoaded = true;
+    umShowLoading();
+    fetch('/api/users-management')
+        .then(r => r.ok ? r.json() : Promise.reject('HTTP ' + r.status))
+        .then(data => {
+            const ROLE_RENAME = { admin: 'Admin', molg: 'Molg_' };
+            if (data.roles && data.roles.length) {
+                UM_ROLES = data.roles.map(r => ROLE_RENAME[r.id] ? { ...r, name: ROLE_RENAME[r.id] } : r);
+            } else {
+                UM_ROLES = [
+                    { id:'admin',       name:'Admin',           color:'#3A6B45', scope:'all', usernameFormat:'{name}_Admin', perms:{ lic:{v:true,a:true,u:true,d:true},  rep:{v:true}, usr:{v:true,a:true}, aud:{v:true}  } },
+                    { id:'molg',        name:'Molg_',           color:'#C9A84C', scope:'all', usernameFormat:'Molg_{name}',  perms:{ lic:{v:true,a:true,u:true,d:false}, rep:{v:true}, usr:{v:true,a:true}, aud:{v:true}  } },
+                    { id:'directorate', name:'مديرية المحافظة', color:'#b44d14', scope:'gov', usernameFormat:'{name}_user',  perms:{ lic:{v:true,a:true,u:true,d:false},  rep:{v:true}, usr:{v:false},       aud:{v:false} } },
+                    { id:'auditor',     name:'مدقق',            color:'#2A4682', scope:'gov', usernameFormat:'{name}_user',  perms:{ lic:{v:true,a:false,u:false,d:false}, rep:{v:true}, usr:{v:false},       aud:{v:true}  } },
+                    { id:'viewer',      name:'مُطَّلِع',        color:'#8e44ad', scope:'gov', usernameFormat:'{name}_view',  perms:{ lic:{v:true,a:false,u:false,d:false}, rep:{v:true}, usr:{v:false},       aud:{v:false} } },
+                ];
+            }
+            UM_USERS = data.users || [];
+            umRenderAll();
+        })
+        .catch(e => {
+            document.getElementById('umUsersBody').innerHTML =
+                `<tr><td colspan="7"><div class="um-empty"><p>تعذّر تحميل البيانات — تأكد من تشغيل الخادم</p>
+                <button class="btn-um-outline btn-um-sm" onclick="umLoaded=false;umLoad()" style="margin-top:10px">إعادة المحاولة</button></div></td></tr>`;
+        });
+}
+
+function umShowLoading() {
+    document.getElementById('umUsersBody').innerHTML =
+        `<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--tsoft);">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:.4;animation:spin 1s linear infinite">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                </svg>
+                <span style="font-size:13px">جاري التحميل...</span>
+            </div>
+        </td></tr>`;
+    document.getElementById('umRolesBody').innerHTML =
+        `<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--tsoft);font-size:13px;opacity:.6;">جاري التحميل...</td></tr>`;
+}
+
+function umRenderAll() {
+    umRenderRoles();
+    umRenderUsers();
+    umUpdateCounts();
+    umPopulateRoleSelects();
+}
+
+// TABS
+function umSwitchTab(el) {
+    document.querySelectorAll('.um-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.um-tab-pane').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    const id = el.dataset.umtab;
+    document.getElementById('um-pane-' + id).classList.add('active');
+    document.getElementById('umStatsRow').style.display = (id === 'users') ? 'grid' : 'none';
+}
+
+// ROLES
+function umPiIcon(val, scope) {
+    if (!val) return '<span class="perm-icon pi-no" title="محظور">✗</span>';
+    if (scope === 'all') return '<span class="perm-icon pi-yes" title="كل المحافظات">✓</span>';
+    return '<span class="perm-icon pi-partial" title="محافظة المستخدم فقط">◉</span>';
+}
+
+function umRenderRoles() {
+    const tbody = document.getElementById('umRolesBody');
+    if (!UM_ROLES.length) { tbody.innerHTML = '<tr><td colspan="8"><div class="um-empty"><p>لا توجد أدوار بعد</p></div></td></tr>'; return; }
+    tbody.innerHTML = UM_ROLES.map((r, i) => {
+        const userCount = UM_USERS.filter(u => u.role === r.id).length;
+        const scopeBadge = r.scope === 'all'
+            ? '<span class="um-badge um-badge-green">كل المحافظات</span>'
+            : '<span class="um-badge um-badge-orange">محافظة محددة</span>';
+        return `<tr>
+            <td><div class="role-name-cell"><div class="role-dot" style="background:${r.color}"></div><span>${r.name}</span></div></td>
+            <td class="center">${umPiIcon(r.perms.lic?.v, r.scope)}</td>
+            <td class="center">${umPiIcon(r.perms.lic?.a, r.scope)}</td>
+            <td class="center">${umPiIcon(r.perms.lic?.u, r.scope)}</td>
+            <td class="center">${umPiIcon(r.perms.lic?.d, false)}</td>
+            <td class="center">${scopeBadge}</td>
+            <td class="center"><span class="um-badge um-badge-gold">${userCount} مستخدم</span></td>
+            <td class="center"><div class="um-action-btns">
+                <button class="um-icon-btn" title="تعديل" onclick="umEditRole(${i})">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+                ${i >= 2 ? `<button class="um-icon-btn del" title="حذف" onclick="umDeleteRole('${r.id}')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                </button>` : ''}
+            </div></td>
+        </tr>`;
+    }).join('');
+    document.getElementById('umRolesCount').textContent = UM_ROLES.length;
+}
+
+// USERS
+function umRenderUsers(list) {
+    const tbody = document.getElementById('umUsersBody');
+    const src = list !== undefined ? list : UM_USERS;
+    if (!src.length) {
+        tbody.innerHTML = '<tr><td colspan="7"><div class="um-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><p>لا يوجد مستخدمون</p></div></td></tr>';
+        return;
+    }
+    tbody.innerHTML = src.map(u => {
+        const role  = UM_ROLES.find(r => r.id === u.role);
+        const rName = role ? role.name : (u.role || null);
+        const displayName = (u.name && u.name !== u.username) ? u.name : u.username;
+        const init = displayName.split(/[\s_\-]+/).map(w => w[0]).join('').toUpperCase().slice(0,2) || '?';
+        const statBadge = u.status === 'active'
+            ? '<span class="um-badge um-badge-green">نشط</span>'
+            : '<span class="um-badge um-badge-red">غير نشط</span>';
+        let roleBadge;
+        if (!u.role) {
+            roleBadge = `<span class="um-badge um-badge-gray">⚠ بدون دور</span>`;
+        } else if (role) {
+            roleBadge = `<span class="um-badge" style="background:${role.color}22;color:${role.color};border:1px solid ${role.color}44">${rName}</span>`;
+        } else {
+            roleBadge = `<span class="um-badge um-badge-gold">${rName}</span>`;
+        }
+        const dotColor = role ? role.color : '#aaa';
+        return `<tr>
+            <td><div class="user-cell">
+                <div class="um-avatar" style="background:${dotColor}22;color:${dotColor}">${init}</div>
+                <div><div class="user-fullname">${u.username}</div><div class="user-since">${u.createdAt || '—'}</div></div>
+            </div></td>
+            <td style="font-family:monospace;font-size:12px;color:var(--tsoft)">${u.username}</td>
+            <td>${roleBadge}</td>
+            <td style="font-size:12px">${u.gov || '—'}</td>
+            <td style="font-size:12px;color:var(--tsoft)">${u.createdAt || '—'}</td>
+            <td>${statBadge}</td>
+            <td><div class="um-action-btns">
+                <button class="um-icon-btn" title="تعديل" onclick="umEditUser(${u.id})">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+                <button class="um-icon-btn" title="تغيير الحالة" onclick="umToggleStatus(${u.id})">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+                </button>
+                <button class="um-icon-btn del" title="حذف" onclick="umDeleteUser(${u.id})">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                </button>
+            </div></td>
+        </tr>`;
+    }).join('');
+    document.getElementById('umUsersCount').textContent = UM_USERS.length;
+}
+
+function umFilterUsers() {
+    const q      = (document.getElementById('umSearchInput').value || '').toLowerCase();
+    const role   = document.getElementById('umFilterRole').value;
+    const status = document.getElementById('umFilterStatus').value;
+    const filtered = UM_USERS.filter(u => {
+        const matchQ = !q || (u.name||'').toLowerCase().includes(q) || (u.username||'').toLowerCase().includes(q) || (u.gov||'').includes(q);
+        const matchR = !role   || u.role === role;
+        const matchS = !status || u.status === status;
+        return matchQ && matchR && matchS;
+    });
+    umRenderUsers(filtered);
+}
+
+function umUpdateCounts() {
+    const active   = UM_USERS.filter(u => u.status === 'active').length;
+    const inactive = UM_USERS.filter(u => u.status === 'inactive').length;
+    document.getElementById('umStatTotal').textContent   = UM_USERS.length;
+    document.getElementById('umStatActive').textContent  = active;
+    document.getElementById('umStatInactive').textContent= inactive;
+    document.getElementById('umStatRoles').textContent   = UM_ROLES.length;
+    document.getElementById('umUsersCount').textContent  = UM_USERS.length;
+    document.getElementById('umRolesCount').textContent  = UM_ROLES.length;
+    const mainCnt = document.getElementById('mainTabUsersCount');
+    if (mainCnt) mainCnt.textContent = UM_USERS.length;
+}
+
+function umPopulateRoleSelects() {
+    const opts = UM_ROLES.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+    document.getElementById('um-role').innerHTML = '<option value="">— اختر الدور —</option>' + opts;
+    document.getElementById('umFilterRole').innerHTML = '<option value="">كل الأدوار</option>' + opts;
+}
+
+// CRUD USER
+function umOpenUserModal() {
+    umEditingUserId = null;
+    document.getElementById('umUserModalTitle').textContent = 'إضافة مستخدم جديد';
+    document.getElementById('umPassReqMark').style.display = 'inline';
+    ['um-name','um-username','um-pass'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('um-role').value   = '';
+    document.getElementById('um-gov').value    = 'all';
+    document.getElementById('um-status').value = 'active';
+    document.getElementById('umGovNotice').classList.remove('show');
+    document.getElementById('umAdminNotice').classList.remove('show');
+    document.getElementById('um-gov').disabled = false;
+    document.getElementById('umUserModal').classList.add('open');
+}
+
+function umEditUser(id) {
+    const u = UM_USERS.find(x => x.id === id);
+    if (!u) return;
+    umEditingUserId = id;
+    document.getElementById('umUserModalTitle').textContent = 'تعديل بيانات المستخدم';
+    document.getElementById('umPassReqMark').style.display = 'none';
+    document.getElementById('um-name').value     = u.name || '';
+    document.getElementById('um-username').value = u.username;
+    document.getElementById('um-role').value     = u.role || '';
+    document.getElementById('um-status').value   = u.status || 'active';
+    document.getElementById('um-pass').value     = '';
+    const govSel = document.getElementById('um-gov');
+    govSel.value = u.gov || 'all';
+    document.getElementById('umUserModal').classList.add('open');
+    umOnRoleChange();
+}
+
+function umDeleteUser(id) {
+    const u = UM_USERS.find(x => x.id === id);
+    if (!u || !confirm(`هل أنت متأكد من حذف المستخدم "${u.username}"؟`)) return;
+    fetch(`/api/users-management/user/${encodeURIComponent(u.username)}`, { method: 'DELETE' })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) { umShowToast('تم حذف المستخدم', 'success'); umLoaded = false; umLoad(); }
+            else umShowToast(data.message || 'فشل الحذف', 'error');
+        })
+        .catch(() => umShowToast('خطأ في الاتصال', 'error'));
+}
+
+function umToggleStatus(id) {
+    const u = UM_USERS.find(x => x.id === id);
+    if (!u || !u.role) { umShowToast('عيِّن دوراً للمستخدم أولاً', 'error'); return; }
+    const newStatus = u.status === 'active' ? 'inactive' : 'active';
+    fetch('/api/users-management/user', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: u.username, roleId: u.role, governorate: u.gov === 'جميع المحافظات' ? null : u.gov, fullName: u.name || u.username, status: newStatus })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) { u.status = newStatus; umFilterUsers(); umUpdateCounts(); umShowToast('تم تحديث الحالة', 'success'); }
+        else umShowToast(data.message || 'فشل التحديث', 'error');
+    })
+    .catch(() => umShowToast('خطأ في الاتصال', 'error'));
+}
+
+// كود إنجليزي مميز لكل محافظة يُستخدم بديل {gov} بصيغة اسم المستخدم
+const GOV_CODE = {
+    'رام الله والبيرة': 'r',
+    'نابلس':            'n',
+    'الخليل':           'h',
+    'بيت لحم':          'b',
+    'جنين':             'j',
+    'طولكرم':           't',
+    'قلقيلية':          'q',
+    'سلفيت':            's',
+    'أريحا والأغوار':   'a',
+    'طوباس':            'u',
+    'القدس':            'd',
+    'غزة':              'g',
+    'الشمال (غزة)':     'gn',
+    'خان يونس':         'ky',
+    'رفح':              'rf',
+    'الوسطى (غزة)':     'gw',
+};
+
+function umGenerateUsername() {
+    const name   = (document.getElementById('um-name').value.trim().split(/\s+/)[0] || '').toLowerCase();
+    const roleId = document.getElementById('um-role').value;
+    const govSel   = document.getElementById('um-gov');
+    const govText  = govSel ? (govSel.options[govSel.selectedIndex]?.text || '') : '';
+    const govCode  = (govSel && govSel.value !== 'all' && govText) ? (GOV_CODE[govText.trim()] || '') : '';
+    if (!name || !roleId) { document.getElementById('um-username').value = name || ''; return; }
+    const role = UM_ROLES.find(r => r.id === roleId);
+    let username = '';
+    if (role && role.usernameFormat) {
+        username = role.usernameFormat.replace('{name}', name).replace('{gov}', govCode);
+    } else if (roleId === 'admin')       username = name + '_Admin';
+    else if (roleId === 'molg')        username = 'Molg_' + name;
+    else if (roleId === 'directorate' || roleId === 'auditor') username = name + '_user';
+    else if (roleId === 'viewer')      username = name + '_view';
+    else                               username = name + '_user';
+    document.getElementById('um-username').value = username;
+}
+
+function umOnRoleChange() {
+    const rid  = document.getElementById('um-role').value;
+    const role = UM_ROLES.find(r => r.id === rid);
+    const govSel = document.getElementById('um-gov');
+    document.getElementById('umGovNotice').classList.remove('show');
+    document.getElementById('umAdminNotice').classList.remove('show');
+    if (!role) { govSel.disabled = false; return; }
+    if (role.scope === 'all') { govSel.value = 'all'; govSel.disabled = true; document.getElementById('umAdminNotice').classList.add('show'); }
+    else { govSel.disabled = false; document.getElementById('umGovNotice').classList.add('show'); }
+    umGenerateUsername();
+}
+
+function umSaveUser() {
+    const name     = document.getElementById('um-name').value.trim();
+    const username = document.getElementById('um-username').value.trim();
+    const roleId   = document.getElementById('um-role').value;
+    const govSel   = document.getElementById('um-gov');
+    const gov      = govSel.options[govSel.selectedIndex]?.text || 'جميع المحافظات';
+    const status   = document.getElementById('um-status').value;
+    const pass     = document.getElementById('um-pass').value;
+    if (!username) { umShowToast('اسم الدخول مطلوب', 'error'); return; }
+    if (!roleId)   { umShowToast('يرجى اختيار الدور', 'error'); return; }
+    if (!umEditingUserId && !pass) { umShowToast('كلمة المرور مطلوبة عند إضافة مستخدم جديد', 'error'); return; }
+    if (pass && pass.length < 8) { umShowToast('كلمة المرور يجب أن تكون 8 أحرف على الأقل', 'error'); return; }
+    const duplicate = UM_USERS.find(u => u.username === username && u.id !== umEditingUserId);
+    if (duplicate) { umShowToast('اسم الدخول "' + username + '" مستخدم مسبقاً', 'error'); return; }
+    const govValue = (gov === 'جميع المحافظات' || govSel.value === 'all') ? null : gov;
+    const isEdit = !!umEditingUserId;
+    fetch('/api/users-management/user', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, roleId, governorate: govValue, fullName: name || username, status, password: pass || undefined, createdBy: (JSON.parse(sessionStorage.getItem('currentUser') || '{}')).username })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) { umShowToast(isEdit ? 'تم تحديث المستخدم' : 'تم حفظ المستخدم', 'success'); umCloseModal('umUserModal'); umLoaded = false; umLoad(); }
+        else umShowToast(data.message || 'فشل الحفظ', 'error');
+    })
+    .catch(() => umShowToast('خطأ في الاتصال بالخادم', 'error'));
+}
+
+// CRUD ROLE
+function umOpenRoleModal() {
+    umEditingRoleId = null;
+    document.getElementById('um-r-name').value  = '';
+    document.getElementById('um-r-color').value = '#C9A84C';
+    document.getElementById('um-r-scope').value = 'gov';
+    document.getElementById('um-r-userformat').value = '{name}_user';
+    ['v','a','u','d'].forEach(p => ['lic','rep','usr','aud'].forEach(m => { const el = document.getElementById(`ump-${m}-${p}`); if (el && !el.disabled) el.checked = false; }));
+    document.getElementById('ump-lic-v').checked = true;
+    document.getElementById('ump-rep-v').checked = true;
+    document.getElementById('umRoleModal').classList.add('open');
+}
+
+function umEditRole(idx) {
+    const r = UM_ROLES[idx];
+    if (!r) return;
+    umEditingRoleId = r.id;
+    document.getElementById('um-r-name').value  = r.name;
+    document.getElementById('um-r-color').value = r.color;
+    document.getElementById('um-r-scope').value = r.scope;
+    document.getElementById('um-r-userformat').value = r.usernameFormat || '{name}_user';
+    ['lic','rep','usr','aud'].forEach(m => ['v','a','u','d'].forEach(p => { const el = document.getElementById(`ump-${m}-${p}`); if (el && !el.disabled) el.checked = !!(r.perms[m]?.[p]); }));
+    document.getElementById('umRoleModal').classList.add('open');
+}
+
+function umDeleteRole(id) {
+    if (UM_USERS.find(u => u.role === id)) { umShowToast('لا يمكن حذف دور مرتبط بمستخدمين', 'error'); return; }
+    if (!confirm('هل أنت متأكد من حذف هذا الدور؟')) return;
+    const idx = UM_ROLES.findIndex(r => r.id === id);
+    if (idx > -1) { UM_ROLES.splice(idx, 1); umRenderAll(); umShowToast('تم حذف الدور', 'success'); }
+}
+
+function umSaveRole() {
+    const name  = document.getElementById('um-r-name').value.trim();
+    const color = document.getElementById('um-r-color').value;
+    const scope = document.getElementById('um-r-scope').value;
+    let usernameFormat = document.getElementById('um-r-userformat').value.trim();
+    if (!name) { umShowToast('أدخل اسم الدور', 'error'); return; }
+    if (!usernameFormat) { umShowToast('أدخل صيغة اسم المستخدم', 'error'); return; }
+    if (!usernameFormat.includes('{name}')) { umShowToast('صيغة اسم المستخدم يجب أن تحتوي على {name}', 'error'); return; }
+    const perms = {
+        lic:{ v: document.getElementById('ump-lic-v').checked, a: document.getElementById('ump-lic-a').checked, u: document.getElementById('ump-lic-u').checked, d: document.getElementById('ump-lic-d').checked },
+        rep:{ v: document.getElementById('ump-rep-v').checked },
+        usr:{ v: document.getElementById('ump-usr-v').checked, a: document.getElementById('ump-usr-a').checked, u: document.getElementById('ump-usr-u').checked, d: document.getElementById('ump-usr-d').checked },
+        aud:{ v: document.getElementById('ump-aud-v').checked }
+    };
+    if (umEditingRoleId) {
+        const idx = UM_ROLES.findIndex(r => r.id === umEditingRoleId);
+        if (idx > -1) {
+            UM_ROLES[idx] = { ...UM_ROLES[idx], name, color, scope, usernameFormat, perms };
+        }
+        umEditingRoleId = null;
+    } else {
+        UM_ROLES.push({ id: 'role_' + Date.now(), name, color, scope, usernameFormat, perms });
+    }
+    umRenderAll();
+    umCloseModal('umRoleModal');
+    umShowToast('تم حفظ الدور بنجاح', 'success');
+}
+
+// HELPERS
+function umCloseModal(id) { document.getElementById(id).classList.remove('open'); if (id === 'umRoleModal') umEditingRoleId = null; }
+function umShowToast(msg, type='success') {
+    const t = document.getElementById('umToast');
+    t.textContent = msg; t.className = `show ${type}`;
+    setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// Close on overlay click
+document.querySelectorAll('.um-modal-bg').forEach(bg => {
+    bg.addEventListener('click', e => { if (e.target === bg) { bg.classList.remove('open'); if (bg.id === 'umRoleModal') umEditingRoleId = null; } });
+});
+
+// umLoad is now triggered directly from switchMainTab
+
+// ══════════════════════════════════════════════════════════
+// STICKY SCROLLBAR — يضيف scrollbar ثابت في أسفل كل جدول
+// يشتغل كل مرة يتغير المحتوى
+// ══════════════════════════════════════════════════════════
+function initStickyScrollbars() {
+    document.querySelectorAll('.table-wrap').forEach(wrap => {
+        // شيل القديم لو موجود
+        const old = wrap.nextElementSibling;
+        if (old && old.classList.contains('sticky-scroll-outer')) old.remove();
+
+        const outer = document.createElement('div');
+        outer.className = 'sticky-scroll-outer';
+        const inner = document.createElement('div');
+        inner.className = 'sticky-scroll-inner';
+        outer.appendChild(inner);
+        wrap.after(outer);
+
+        // مزامنة العرض
+        function syncWidth() {
+            const tbl = wrap.querySelector('table');
+            inner.style.width = (tbl ? tbl.offsetWidth : wrap.scrollWidth) + 'px';
+            outer.style.width = wrap.clientWidth + 'px';
+        }
+        syncWidth();
+
+        // مزامنة الـ scroll في الاتجاهين
+        outer.addEventListener('scroll', () => { wrap.scrollLeft = outer.scrollLeft; });
+        wrap.addEventListener('scroll',  () => { outer.scrollLeft = wrap.scrollLeft; });
+
+        // إخفاء الـ sticky bar لو الجدول مش أعرض من الـ wrap
+        function checkVisibility() {
+            const tbl = wrap.querySelector('table');
+            outer.style.display = (tbl && tbl.offsetWidth > wrap.clientWidth) ? 'block' : 'none';
+            syncWidth();
+        }
+        checkVisibility();
+
+        // مراقبة تغييرات الجدول (إضافة صفوف / تغيير أعمدة)
+        const ro = new ResizeObserver(checkVisibility);
+        ro.observe(wrap);
+        const tblEl = wrap.querySelector('table');
+        if (tblEl) ro.observe(tblEl);
+    });
+}
+
+// شغّل بعد أي تحميل جدول
+const _origRenderTable = typeof renderTable !== 'undefined' ? renderTable : null;
+if (_origRenderTable) {
+    window.renderTable = function(...args) {
+        const result = _origRenderTable.apply(this, args);
+        setTimeout(initStickyScrollbars, 50);
+        return result;
+    };
+}
+// شغّل عند بداية التحميل
+document.addEventListener('DOMContentLoaded', () => setTimeout(initStickyScrollbars, 300));
+window.addEventListener('resize', initStickyScrollbars);
+
+</script>
+
+<!-- ══ Building Element Modal ══ -->
+<div class="modal-overlay" id="beModal">
+    <div class="modal" style="max-width:600px;">
+        <div class="modal-header">
+            <h3 id="beModalTitle">إضافة عنصر بناء</h3>
+            <button class="modal-close" onclick="closeModal('beModal')">✕</button>
+        </div>
+        <div class="form-grid">
+            <div class="form-group full">
+                <label>اسم العنصر (displayName) <span style="color:var(--danger)">*</span></label>
+                <input type="text" id="be-f-name" placeholder="مثال: طابق أرضي">
+            </div>
+            <div class="form-group full">
+                <label>عمود السعر (dbColumn) <span style="color:var(--danger)">*</span></label>
+                <select id="be-f-dbcol" onchange="beOnDbColChange()">
+                    <option value="">— اختر العمود —</option>
+                    <option value="ترخيص الطابق الأرضي والسدد">ترخيص الطابق الأرضي والسدد</option>
+                    <option value="ترخيص الطوابق الأخرى">ترخيص الطوابق الأخرى</option>
+                    <option value="ترخيص القبو">ترخيص القبو</option>
+                    <option value="ترخيص برك السباحة">ترخيص برك السباحة</option>
+                    <option value="ترخيص مواقف السيارات المسقوفة">ترخيص مواقف السيارات المسقوفة</option>
+                    <option value="ترخيص الأسوار">ترخيص الأسوار</option>
+                    <option value="شرفات على الارتداد الأمامي">شرفات على الارتداد الأمامي</option>
+                    <option value="شرفات على حرم الشارع">شرفات على حرم الشارع</option>
+                    <option value="بروزات على الارتداد الأمامي">بروزات على الارتداد الأمامي</option>
+                    <option value="بروزات على حرم الشارع">بروزات على حرم الشارع</option>
+                    <option value="__custom">✏️ تخصيص يدوي...</option>
+                </select>
+                <input type="text" id="be-f-dbcol-custom" placeholder="اكتب اسم العمود..." style="margin-top:6px;display:none;">
+            </div>
+            <div class="form-group">
+                <label>طريقة الحساب (calcField)</label>
+                <select id="be-f-calc">
+                    <option value="">— null — مساحة مدخلة مباشرة —</option>
+                    <option value="groundFloor">groundFloor — طابق أرضي</option>
+                    <option value="otherFloors">otherFloors — طوابق أخرى</option>
+                    <option value="basement">basement — قبو</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>الوحدة</label>
+                <select id="be-f-unit">
+                    <option value="م²">م² — متر مربع</option>
+                    <option value="م">م — متر طولي</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>نوع خاص (note)</label>
+                <select id="be-f-note">
+                    <option value="">— لا شيء —</option>
+                    <option value="isBalcony">isBalcony — شرفة</option>
+                    <option value="isProtrusion">isProtrusion — بروز</option>
+                    <option value="isUnlicensedAddition">isUnlicensedAddition — زيادة غير مرخصة</option>
+                    <option value="isParking">isParking — موقف سيارات</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>ترتيب العرض (SortOrder)</label>
+                <input type="number" id="be-f-sort" placeholder="تلقائي" min="0" step="10">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" onclick="closeModal('beModal')">إلغاء</button>
+            <button class="btn btn-primary" onclick="beSave()">💾 حفظ في قاعدة البيانات</button>
+        </div>
+    </div>
+</div>
+<script>
+// ══════════════════════════════════════════════════════════
+// BUILDING ELEMENTS — قراءة وكتابة مباشرة من/إلى DB
+// ══════════════════════════════════════════════════════════
+let BE_DATA = [];
+let BE_EDIT_ID = null;
+let BE_LOADED = false;
+
+const BE_CALC_LABELS = {
+    'groundFloor': '🟡 groundFloor',
+    'otherFloors': '🔵 otherFloors',
+    'basement':    '🟤 basement',
+    '':             '⚪ null',
+    null:           '⚪ null',
+};
+const BE_DB_COLORS = {
+    'ترخيص الطابق الأرضي والسدد':       '#3A6B45',
+    'ترخيص الطوابق الأخرى':             '#1A5EB8',
+    'ترخيص القبو':                       '#8a5c00',
+    'ترخيص برك السباحة':                '#006680',
+    'ترخيص مواقف السيارات المسقوفة':    '#8e44ad',
+    'ترخيص الأسوار':                     '#b44d14',
+};
+const BE_NOTE_LABELS = {
+    'isBalcony':            'شرفة',
+    'isProtrusion':         'بروز',
+    'isUnlicensedAddition': 'غير مرخصة',
+    'isParking':            'موقف',
+};
+
+async function beLoad() {
+    document.getElementById('be-tbody').innerHTML =
+        '<tr class="loading-row"><td colspan="7"><span class="spinner"></span> جاري التحميل...</td></tr>';
+    try {
+        const data = await apiFetch('/api/mgmt/building-elements');
+        BE_DATA = data.rows || [];
+        BE_LOADED = true;
+        beRender(BE_DATA);
+    } catch(e) {
+        document.getElementById('be-tbody').innerHTML =
+            `<tr class="loading-row"><td colspan="7">❌ ${escHtml(e.message)}</td></tr>`;
+    }
+}
+
+function beRender(list) {
+    const tbody = document.getElementById('be-tbody');
+    if (!list.length) {
+        tbody.innerHTML = '<tr class="loading-row"><td colspan="7"><div class="empty-state"><div class="empty-icon">📭</div>لا توجد عناصر</div></td></tr>';
+        return;
+    }
+    tbody.innerHTML = list.map((el, i) => {
+        const dbColor = BE_DB_COLORS[el.DbColumn] || 'var(--tmid)';
+        const cfLabel = BE_CALC_LABELS[el.CalcField ?? ''] ?? el.CalcField ?? '⚪ null';
+        const noteLabel = BE_NOTE_LABELS[el.Note] || '';
+        return `<tr>
+            <td style="color:var(--muted);font-size:0.78rem;">${i + 1}</td>
+            <td style="font-weight:600;color:var(--br);">${escHtml(el.DisplayName)}</td>
+            <td><code style="font-size:0.8rem;background:${dbColor}18;color:${dbColor};padding:2px 8px;border-radius:4px;">${escHtml(el.DbColumn)}</code></td>
+            <td><code style="font-size:0.8rem;background:rgba(0,0,0,0.04);padding:2px 8px;border-radius:4px;">${escHtml(cfLabel)}</code></td>
+            <td style="text-align:center;font-family:monospace;font-size:0.85rem;">${escHtml(el.Unit || 'م²')}</td>
+            <td>${noteLabel ? `<span class="badge badge-blue" style="font-size:0.72rem;">${noteLabel}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
+            <td class="td-actions">
+                <button class="btn btn-ghost btn-sm" onclick="beEditOpen(${el.ElementID})">✏️ تعديل</button>
+                <button class="btn btn-danger btn-sm" onclick="beDelete(${el.ElementID},'${escHtml(el.DisplayName)}')">🗑️</button>
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+function beFilter() {
+    const q = (document.getElementById('be-search').value || '').toLowerCase();
+    const cf = document.getElementById('be-filter-calc').value;
+    const filtered = BE_DATA.filter(el => {
+        const matchQ = !q || el.DisplayName.toLowerCase().includes(q) || el.DbColumn.toLowerCase().includes(q);
+        const matchCf = !cf || (cf === '__null' ? !el.CalcField : el.CalcField === cf);
+        return matchQ && matchCf;
+    });
+    beRender(filtered);
+}
+
+function beOnDbColChange() {
+    const sel = document.getElementById('be-f-dbcol');
+    const custom = document.getElementById('be-f-dbcol-custom');
+    custom.style.display = sel.value === '__custom' ? 'block' : 'none';
+}
+
+function beOpenAddModal() {
+    BE_EDIT_ID = null;
+    document.getElementById('beModalTitle').textContent = '➕ إضافة عنصر بناء جديد';
+    document.getElementById('be-f-name').value = '';
+    document.getElementById('be-f-dbcol').value = '';
+    document.getElementById('be-f-dbcol-custom').value = '';
+    document.getElementById('be-f-dbcol-custom').style.display = 'none';
+    document.getElementById('be-f-calc').value = '';
+    document.getElementById('be-f-unit').value = 'م²';
+    document.getElementById('be-f-note').value = '';
+    document.getElementById('be-f-sort').value = '';
+    openModalEl('beModal');
+}
+
+function beEditOpen(id) {
+    const el = BE_DATA.find(r => r.ElementID === id);
+    if (!el) return;
+    BE_EDIT_ID = id;
+    document.getElementById('beModalTitle').textContent = '✏️ تعديل عنصر البناء';
+    document.getElementById('be-f-name').value = el.DisplayName || '';
+    document.getElementById('be-f-calc').value = el.CalcField || '';
+    document.getElementById('be-f-unit').value = el.Unit || 'م²';
+    document.getElementById('be-f-note').value = el.Note || '';
+    document.getElementById('be-f-sort').value = el.SortOrder || '';
+    // dbColumn
+    const sel = document.getElementById('be-f-dbcol');
+    const exists = Array.from(sel.options).some(o => o.value === el.DbColumn);
+    const custom = document.getElementById('be-f-dbcol-custom');
+    if (exists) {
+        sel.value = el.DbColumn;
+        custom.style.display = 'none';
+    } else {
+        sel.value = '__custom';
+        custom.value = el.DbColumn;
+        custom.style.display = 'block';
+    }
+    openModalEl('beModal');
+}
+
+async function beSave() {
+    const displayName = document.getElementById('be-f-name').value.trim();
+    const selVal      = document.getElementById('be-f-dbcol').value;
+    const dbColumn    = selVal === '__custom'
+        ? document.getElementById('be-f-dbcol-custom').value.trim()
+        : selVal;
+    const calcField   = document.getElementById('be-f-calc').value || null;
+    const unit        = document.getElementById('be-f-unit').value;
+    const note        = document.getElementById('be-f-note').value || null;
+    const sortOrder   = parseInt(document.getElementById('be-f-sort').value) || null;
+
+    if (!displayName) { toast('أدخل اسم العنصر', 'error'); return; }
+    if (!dbColumn)    { toast('اختر أو أدخل عمود السعر', 'error'); return; }
+
+    const payload = { displayName, dbColumn, calcField, unit, note, sortOrder };
+
+    try {
+        if (BE_EDIT_ID) {
+            await apiFetch(`/api/mgmt/building-elements/${BE_EDIT_ID}/update`,
+                { method: 'POST', body: JSON.stringify(payload) });
+            toast('✅ تم التعديل بنجاح');
+        } else {
+            await apiFetch('/api/mgmt/building-elements',
+                { method: 'POST', body: JSON.stringify(payload) });
+            toast('✅ تمت الإضافة بنجاح');
+        }
+        closeModal('beModal');
+        await beLoad();
+    } catch(e) { toast('❌ ' + e.message, 'error'); }
+}
+
+async function beDelete(id, name) {
+    if (!confirm(`هل تريد حذف العنصر "${name}"؟`)) return;
+    try {
+        await apiFetch(`/api/mgmt/building-elements/${id}/delete`, { method: 'POST' });
+        toast('✅ تم الحذف');
+        await beLoad();
+    } catch(e) { toast('❌ ' + e.message, 'error'); }
+}
+
+// تهيئة القسم عند أول دخول
+const _origSwitchPage = window.switchPage || switchPage;
+window.switchPage = function(navEl) {
+    _origSwitchPage(navEl);
+    if (navEl.dataset.page === 'building-elements' && !BE_LOADED) beLoad();
+};
+</script>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// تخصيص النموذج (Field Customization Tab)
+// يعتمد على field-registry.js لمعرفة كل الحقول القابلة للتحكم،
+// ويقرأ/يكتب التخصيصات الفعلية عبر /api/field-config و /api/mgmt/*
+// ══════════════════════════════════════════════════════════════
+const FC = { catalog: [], overrides: {}, customFields: [], zoneKey: null, loaded: false };
+let FC_OPT_STATE = { key: null, isCustom: false, items: [] };
+let FC_NEW_ZONE = null;
+
+async function fcLoad(force) {
+    if (FC.loaded && !force) { fcRenderZones(); return; }
+    const body = document.getElementById('fcZoneBody');
+    body.innerHTML = '<div class="empty-state"><span class="spinner"></span> جاري التحميل...</div>';
+    try {
+        const [html, cfg] = await Promise.all([
+            fetch('/index.html').then(r => r.text()),
+            apiFetch('/api/field-config')
+        ]);
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        FC.catalog      = window.FieldRegistry.buildCatalog(doc);
+        FC.overrides    = cfg.overrides || {};
+        FC.customFields = cfg.customFields || [];
+        FC.loaded = true;
+        if (!FC.zoneKey) FC.zoneKey = Object.keys(window.FieldRegistry.ZONES)[0];
+        fcRenderZones();
+    } catch (e) {
+        body.innerHTML = `<div class="empty-state">⚠️ تعذر تحميل بيانات النموذج: ${escHtml(e.message)}</div>`;
+    }
+}
+
+function fcZoneCount(zoneKey) {
+    return FC.catalog.filter(c => c.zone === zoneKey).length
+         + FC.customFields.filter(c => c.zone === zoneKey).length;
+}
+
+function fcRenderZones() {
+    const zones = window.FieldRegistry.ZONES;
+    const nav = document.getElementById('fcZonesNav');
+    nav.innerHTML = Object.keys(zones).map(z => `
+        <button class="fc-zone-pill ${z === FC.zoneKey ? 'active' : ''}" onclick="fcSelectZone('${z}')">
+            ${escHtml(zones[z].label)} <span class="fc-zone-count">${fcZoneCount(z)}</span>
+        </button>`).join('');
+    fcRenderZoneBody();
+}
+
+function fcSelectZone(z) { FC.zoneKey = z; fcRenderZones(); }
+
+function fcEffectiveExisting(cat) {
+    const ov = FC.overrides[cat.key] || null;
+    return {
+        key: cat.key, isCustom: false, kind: cat.kind, type: cat.type,
+        label: (ov && ov.label !== undefined && ov.label !== null) ? ov.label : cat.defaultLabel,
+        visible: (ov && ov.visible !== undefined && ov.visible !== null) ? ov.visible : cat.defaultVisible,
+        sortOrder: (ov && ov.sortOrder !== undefined && ov.sortOrder !== null) ? ov.sortOrder : null,
+        optionsEditable: cat.optionsEditable, valuesLocked: cat.valuesLocked,
+        options: (ov && ov.options) ? ov.options : cat.defaultOptions,
+        dynamicNote: cat.dynamicNote, hasOverride: !!ov
+    };
+}
+
+function fcEffectiveCustom(cf) {
+    return {
+        key: cf.fieldKey, isCustom: true, kind: 'row', type: cf.fieldType,
+        label: cf.label, visible: cf.visible !== false, sortOrder: cf.sortOrder,
+        optionsEditable: cf.fieldType === 'select', valuesLocked: false,
+        options: cf.options, dynamicNote: null, hasOverride: true
+    };
+}
+
+function fcRenderZoneBody() {
+    const z = FC.zoneKey;
+    const zoneMeta = window.FieldRegistry.ZONES[z];
+    const existing = FC.catalog.filter(c => c.zone === z).map(fcEffectiveExisting);
+    const customs  = FC.customFields.filter(c => c.zone === z).map(fcEffectiveCustom);
+    const merged = existing.concat(customs);
+    merged.sort((a, b) => {
+        const ia = FC.catalog.findIndex(c => c.key === a.key);
+        const ib = FC.catalog.findIndex(c => c.key === b.key);
+        const sa = (a.sortOrder !== null && a.sortOrder !== undefined) ? a.sortOrder : (a.isCustom ? 99999 : ia);
+        const sb = (b.sortOrder !== null && b.sortOrder !== undefined) ? b.sortOrder : (b.isCustom ? 99999 : ib);
+        return sa - sb;
+    });
+
+    let html = '';
+    if (!zoneMeta.reorderable) {
+        html += `<p class="fc-zone-note">ℹ️ ترتيب حقول هذا القسم غير قابل للتغيير لأنه مرتبط مباشرة بتسلسل حساب الرسوم. التسمية والإظهار/الإخفاء وخيارات القوائم تبقى متاحة بالكامل.</p>`;
+    }
+    if (!merged.length) {
+        html += `<div class="empty-state" style="padding:30px 0;">لا توجد حقول مسجّلة في هذا القسم بعد</div>`;
+    } else {
+        html += merged.map((item, idx) => fcRowHtml(item, idx, merged.length)).join('');
+    }
+    if (zoneMeta.insertable) {
+        html += `<button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="fcOpenAddField('${z}')">+ إضافة حقل جديد بهذا القسم</button>`;
+    }
+    document.getElementById('fcZoneBody').innerHTML = html;
+    if (zoneMeta.reorderable) fcAttachDragHandlers();
+}
+
+function fcRowHtml(item, idx, total) {
+    const badges = [];
+    if (item.isCustom) badges.push('<span class="badge badge-green">مخصّص</span>');
+    if (item.dynamicNote) badges.push(`<span class="badge badge-blue" title="${escHtml(item.dynamicNote)}">قائمة مرتبطة</span>`);
+    if (item.valuesLocked) badges.push(`<span class="badge badge-gold" title="القيمة الأساسية لهذا الحقل محمية لأنها مرتبطة بحساب الرسوم — يمكنك تعديل النص الظاهر فقط">قيم محمية</span>`);
+    if (item.kind === 'group') badges.push('<span class="badge badge-blue">قسم كامل</span>');
+
+    const zoneMeta = window.FieldRegistry.ZONES[FC.zoneKey];
+    const dragHandle = zoneMeta.reorderable ? '<span class="fc-drag">⠿</span>' : '';
+
+    // ── كتلة الأندكس مع أزرار ↑↓ ──
+    let sortBlock = '';
+    if (zoneMeta.reorderable) {
+        const displayNum = (idx !== undefined ? idx + 1 : '—');
+        const isFirst = (idx === 0);
+        const isLast  = (idx === total - 1);
+        sortBlock = `
+        <div class="fc-sort-block">
+            <span class="fc-sort-idx">${displayNum}</span>
+            <div class="fc-sort-btns">
+                <button class="fc-sort-btn" title="تحريك للأعلى" onclick="fcMoveRow('${escHtml(item.key)}', -1)" ${isFirst ? 'disabled' : ''}>▲</button>
+                <button class="fc-sort-btn" title="تحريك للأسفل" onclick="fcMoveRow('${escHtml(item.key)}', 1)" ${isLast ? 'disabled' : ''}>▼</button>
+            </div>
+        </div>`;
+    }
+
+    const actions = [];
+    actions.push(`<button class="btn btn-ghost btn-sm" title="${item.visible ? 'إخفاء الحقل' : 'إظهار الحقل'}" onclick="fcToggleVisible('${item.key}', ${item.isCustom})">${item.visible ? '👁️' : '🚫'}</button>`);
+    if (item.optionsEditable) {
+        actions.push(`<button class="btn btn-ghost btn-sm" onclick="fcOpenOptions('${item.key}', ${item.isCustom})">⚙️ خيارات</button>`);
+    }
+    if (item.isCustom) {
+        actions.push(`<button class="btn btn-danger btn-sm" onclick="fcDeleteCustom('${item.key}')">🗑️</button>`);
+    } else if (item.hasOverride) {
+        actions.push(`<button class="btn btn-ghost btn-sm" onclick="fcResetField('${item.key}')">↺ استعادة</button>`);
+    }
+
+    return `
+    <div class="fc-row ${item.visible ? '' : 'fc-row-hidden'}" data-key="${escHtml(item.key)}" data-custom="${item.isCustom ? 1 : 0}" ${zoneMeta.reorderable ? 'draggable="true"' : ''}>
+        ${sortBlock}
+        ${dragHandle}
+        <input class="fc-label-input" value="${escHtml(item.label)}" onchange="fcSaveLabel('${item.key}', ${item.isCustom}, this.value)">
+        <div class="fc-row-badges">${badges.join('')}</div>
+        <div class="fc-row-actions">${actions.join('')}</div>
+    </div>`;
+}
+
+function fcUpdateLocal(key, isCustom, patch) {
+    if (isCustom) {
+        const c = FC.customFields.find(x => x.fieldKey === key);
+        if (c) Object.assign(c, patch);
+    } else {
+        FC.overrides[key] = Object.assign({}, FC.overrides[key] || {}, patch);
+    }
+}
+
+async function fcSaveLabel(key, isCustom, value) {
+    const label = (value || '').trim();
+    try {
+        if (isCustom) {
+            await apiFetch(`/api/mgmt/custom-fields/${encodeURIComponent(key)}/update`, { method: 'POST', body: JSON.stringify({ label }) });
+        } else {
+            await apiFetch('/api/mgmt/field-config', { method: 'POST', body: JSON.stringify({ fieldKey: key, label }) });
+        }
+        fcUpdateLocal(key, isCustom, { label });
+        toast('✅ تم حفظ التسمية');
+        fcRenderZones();
+    } catch (e) { toast('❌ ' + e.message, 'error'); }
+}
+
+async function fcToggleVisible(key, isCustom) {
+    const cur = isCustom
+        ? FC.customFields.find(c => c.fieldKey === key)
+        : fcEffectiveExisting(FC.catalog.find(c => c.key === key));
+    const newVal = !cur.visible;
+    try {
+        if (isCustom) {
+            await apiFetch(`/api/mgmt/custom-fields/${encodeURIComponent(key)}/update`, { method: 'POST', body: JSON.stringify({ visible: newVal }) });
+        } else {
+            await apiFetch('/api/mgmt/field-config', { method: 'POST', body: JSON.stringify({ fieldKey: key, visible: newVal }) });
+        }
+        fcUpdateLocal(key, isCustom, { visible: newVal });
+        toast(newVal ? '✅ تم الإظهار' : '✅ تم الإخفاء');
+        fcRenderZones();
+    } catch (e) { toast('❌ ' + e.message, 'error'); }
+}
+
+async function fcResetField(key) {
+    try {
+        await apiFetch('/api/mgmt/field-config/reset', { method: 'POST', body: JSON.stringify({ fieldKey: key }) });
+        delete FC.overrides[key];
+        toast('✅ تمت الاستعادة للوضع الافتراضي');
+        fcRenderZones();
+    } catch (e) { toast('❌ ' + e.message, 'error'); }
+}
+
+function fcDeleteCustom(key) {
+    document.getElementById('confirmMsg').textContent = 'سيتم حذف هذا الحقل الإضافي نهائياً من النموذج، ولن يعود استرجاعه. هل تريد المتابعة؟';
+    document.getElementById('confirmBtn').onclick = async function () {
+        closeModal('confirmModal');
+        try {
+            await apiFetch(`/api/mgmt/custom-fields/${encodeURIComponent(key)}/delete`, { method: 'POST' });
+            FC.customFields = FC.customFields.filter(c => c.fieldKey !== key);
+            toast('✅ تم حذف الحقل');
+            fcRenderZones();
+        } catch (e) { toast('❌ ' + e.message, 'error'); }
+    };
+    openModalEl('confirmModal');
+}
+
+// ── محرر الخيارات (Options Editor) ──
+function fcOpenOptions(key, isCustom) {
+    let options, note, title;
+    if (isCustom) {
+        const cf = FC.customFields.find(c => c.fieldKey === key);
+        options = (cf.options || []).map(o => ({ value: o.value, label: o.label, hidden: !!o.hidden, locked: false }));
+        note = 'هذا حقل مخصّص أنشأته بنفسك — يمكنك تعديل كل القيم بحرية كاملة.';
+        title = 'خيارات: ' + cf.label;
+    } else {
+        const cat = FC.catalog.find(c => c.key === key);
+        const eff = fcEffectiveExisting(cat);
+        options = (eff.options || []).map(o => ({ value: o.value, label: o.label, hidden: !!o.hidden, locked: !!cat.valuesLocked }));
+        note = cat.valuesLocked
+            ? 'قيمة كل عنصر هنا مرتبطة بحساب الرسوم لذلك هي محمية — يمكنك تعديل النص الظاهر، إخفاء عنصر، أو إضافة عناصر جديدة بقيم جديدة بأمان.'
+            : 'يمكنك تعديل النص أو الترتيب أو إخفاء أي عنصر.';
+        title = 'خيارات: ' + eff.label;
+    }
+    FC_OPT_STATE = { key, isCustom, items: options };
+    document.getElementById('fcOptionsModalTitle').textContent = title;
+    document.getElementById('fcOptionsNote').textContent = note;
+    fcRenderOptionsList();
+    openModalEl('fcOptionsModal');
+}
+
+function fcRenderOptionsList() {
+    const wrap = document.getElementById('fcOptionsList');
+    if (!FC_OPT_STATE.items.length) {
+        wrap.innerHTML = '<p style="color:var(--muted);font-size:.85rem;margin:6px 0;">لا توجد عناصر — أضف عنصراً جديداً</p>';
+        return;
+    }
+    wrap.innerHTML = FC_OPT_STATE.items.map((o, i) => `
+        <div class="fc-option-row">
+            <input class="fc-opt-label" value="${escHtml(o.label)}" placeholder="النص الظاهر" oninput="FC_OPT_STATE.items[${i}].label=this.value">
+            <input class="fc-opt-value" value="${escHtml(o.value)}" placeholder="القيمة" ${o.locked ? 'disabled title="قيمة محمية لا يمكن تعديلها"' : ''} oninput="FC_OPT_STATE.items[${i}].value=this.value">
+            <label class="fc-opt-hidden"><input type="checkbox" ${o.hidden ? 'checked' : ''} onchange="FC_OPT_STATE.items[${i}].hidden=this.checked"> إخفاء</label>
+            <button class="btn btn-ghost btn-sm" onclick="fcMoveOption(${i},-1)" title="تحريك للأعلى">↑</button>
+            <button class="btn btn-ghost btn-sm" onclick="fcMoveOption(${i},1)" title="تحريك للأسفل">↓</button>
+            ${o.locked ? '' : `<button class="btn btn-danger btn-sm" onclick="fcRemoveOption(${i})" title="حذف العنصر">🗑️</button>`}
+        </div>`).join('');
+}
+
+function fcMoveOption(i, dir) {
+    const arr = FC_OPT_STATE.items, j = i + dir;
+    if (j < 0 || j >= arr.length) return;
+    const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    fcRenderOptionsList();
+}
+function fcRemoveOption(i) { FC_OPT_STATE.items.splice(i, 1); fcRenderOptionsList(); }
+function fcAddOptionRow() { FC_OPT_STATE.items.push({ value: '', label: '', hidden: false, locked: false }); fcRenderOptionsList(); }
+
+async function fcSaveOptions() {
+    const items = FC_OPT_STATE.items;
+    for (const o of items) {
+        if (!String(o.value || '').trim() || !String(o.label || '').trim()) {
+            toast('يرجى تعبئة القيمة والنص لكل عنصر', 'error');
+            return;
+        }
+    }
+    const payload = items.map(o => ({ value: o.value, label: o.label, hidden: !!o.hidden }));
+    try {
+        if (FC_OPT_STATE.isCustom) {
+            await apiFetch(`/api/mgmt/custom-fields/${encodeURIComponent(FC_OPT_STATE.key)}/update`, { method: 'POST', body: JSON.stringify({ options: payload }) });
+            fcUpdateLocal(FC_OPT_STATE.key, true, { options: payload });
+        } else {
+            await apiFetch('/api/mgmt/field-config', { method: 'POST', body: JSON.stringify({ fieldKey: FC_OPT_STATE.key, options: payload }) });
+            fcUpdateLocal(FC_OPT_STATE.key, false, { options: payload });
+        }
+        toast('✅ تم حفظ الخيارات');
+        closeModal('fcOptionsModal');
+        fcRenderZones();
+    } catch (e) { toast('❌ ' + e.message, 'error'); }
+}
+
+// ── إضافة حقل جديد ──
+function fcOpenAddField(zone) {
+    FC_NEW_ZONE = zone;
+    document.getElementById('fc-new-label').value = '';
+    document.getElementById('fc-new-type').value = 'text';
+    document.getElementById('fc-new-options').value = '';
+    document.getElementById('fc-new-options-wrap').style.display = 'none';
+    document.getElementById('fc-new-placeholder').value = '';
+    document.getElementById('fc-new-required').checked = false;
+    document.getElementById('fcAddFieldModalTitle').textContent = 'إضافة حقل جديد — ' + window.FieldRegistry.ZONES[zone].label;
+    openModalEl('fcAddFieldModal');
+}
+
+function fcOnNewTypeChange() {
+    document.getElementById('fc-new-options-wrap').style.display =
+        (document.getElementById('fc-new-type').value === 'select') ? '' : 'none';
+}
+
+async function fcSaveNewField() {
+    const label = document.getElementById('fc-new-label').value.trim();
+    if (!label) { toast('يرجى كتابة اسم الحقل', 'error'); return; }
+    const fieldType = document.getElementById('fc-new-type').value;
+    let options = null;
+    if (fieldType === 'select') {
+        const lines = document.getElementById('fc-new-options').value.split('\n').map(s => s.trim()).filter(Boolean);
+        if (!lines.length) { toast('يرجى كتابة عناصر القائمة (عنصر بكل سطر)', 'error'); return; }
+        options = lines.map(l => ({ value: l, label: l }));
+    }
+    const payload = {
+        label, fieldType, options,
+        placeholder: document.getElementById('fc-new-placeholder').value.trim(),
+        required: document.getElementById('fc-new-required').checked,
+        zone: FC_NEW_ZONE,
+        sortOrder: (fcZoneCount(FC_NEW_ZONE) + 1) * 10
+    };
+    try {
+        const res = await apiFetch('/api/mgmt/custom-fields', { method: 'POST', body: JSON.stringify(payload) });
+        FC.customFields.push(Object.assign({ fieldKey: res.fieldKey, visible: true }, payload));
+        toast('✅ تمت إضافة الحقل');
+        closeModal('fcAddFieldModal');
+        fcRenderZones();
+    } catch (e) { toast('❌ ' + e.message, 'error'); }
+}
+
+// ── تحريك الحقل للأعلى أو الأسفل بالأزرار ──
+async function fcMoveRow(key, dir) {
+    // اقرأ الترتيب الحالي من الـ DOM
+    const rows = Array.from(document.querySelectorAll('#fcZoneBody .fc-row'));
+    const idx  = rows.findIndex(r => r.dataset.key === key);
+    if (idx < 0) return;
+    const newIdx = idx + dir;
+    if (newIdx < 0 || newIdx >= rows.length) return;
+
+    // بدّل العناصر في الـ DOM
+    const parent = rows[idx].parentElement;
+    if (dir === -1) {
+        parent.insertBefore(rows[idx], rows[newIdx]);
+    } else {
+        parent.insertBefore(rows[newIdx], rows[idx]);
+    }
+
+    // احفظ الترتيب الجديد
+    await fcPersistOrderFromDom();
+}
+
+// ── السحب وإعادة الترتيب (Drag & Drop) ──
+function fcAttachDragHandlers() {
+    const body = document.getElementById('fcZoneBody');
+    let dragKey = null;
+    body.querySelectorAll('.fc-row[draggable="true"]').forEach(row => {
+        row.addEventListener('dragstart', () => { dragKey = row.dataset.key; row.classList.add('fc-dragging'); });
+        row.addEventListener('dragend',   () => { row.classList.remove('fc-dragging'); });
+        row.addEventListener('dragover',  e => e.preventDefault());
+        row.addEventListener('drop', e => {
+            e.preventDefault();
+            if (!dragKey || dragKey === row.dataset.key) return;
+            const dragEl = body.querySelector(`.fc-row[data-key="${dragKey.replace(/"/g, '')}"]`);
+            if (!dragEl) return;
+            const rect = row.getBoundingClientRect();
+            const before = (e.clientY - rect.top) < rect.height / 2;
+            row.parentElement.insertBefore(dragEl, before ? row : row.nextSibling);
+            fcPersistOrderFromDom();
+        });
+    });
+}
+
+async function fcPersistOrderFromDom() {
+    const rows = Array.from(document.querySelectorAll('#fcZoneBody .fc-row'));
+    const items = rows.map((r, i) => ({ key: r.dataset.key, isCustom: r.dataset.custom === '1', sortOrder: (i + 1) * 10 }));
+    const existingItems = items.filter(it => !it.isCustom).map(it => ({ fieldKey: it.key, sortOrder: it.sortOrder }));
+    const customItems = items.filter(it => it.isCustom);
+    try {
+        if (existingItems.length) {
+            await apiFetch('/api/mgmt/field-config/reorder', { method: 'POST', body: JSON.stringify({ items: existingItems }) });
+            existingItems.forEach(it => fcUpdateLocal(it.fieldKey, false, { sortOrder: it.sortOrder }));
+        }
+        for (const it of customItems) {
+            await apiFetch(`/api/mgmt/custom-fields/${encodeURIComponent(it.key)}/update`, { method: 'POST', body: JSON.stringify({ sortOrder: it.sortOrder }) });
+            fcUpdateLocal(it.key, true, { sortOrder: it.sortOrder });
+        }
+        toast('✅ تم حفظ الترتيب');
+        // تحديث أرقام الأندكس وأزرار ↑↓ بعد الحفظ
+        const updatedRows = Array.from(document.querySelectorAll('#fcZoneBody .fc-row'));
+        const total = updatedRows.length;
+        updatedRows.forEach((row, i) => {
+            const idxEl = row.querySelector('.fc-sort-idx');
+            if (idxEl) idxEl.textContent = i + 1;
+            const btns = row.querySelectorAll('.fc-sort-btn');
+            if (btns.length === 2) {
+                btns[0].disabled = (i === 0);
+                btns[1].disabled = (i === total - 1);
+            }
+        });
+    } catch (e) { toast('❌ ' + e.message, 'error'); }
+}
+</script>
+
+</body>
+</html>

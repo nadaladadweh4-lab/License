@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البحث عن رخصة سابقة</title>
+    <style>
+        @font-face {
+            font-family: 'Cairo';
+            src: local('Cairo'), url('/fonts/Cairo/Cairo-Regular.ttf') format('truetype');
+            font-weight: 400; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Cairo';
+            src: local('Cairo Bold'), url('/fonts/Cairo/Cairo-Bold.ttf') format('truetype');
+            font-weight: 600 700 800 900; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Tajawal';
+            src: local('Tajawal'), url('/fonts/Tajawal/Tajawal-Regular.ttf') format('truetype');
+            font-weight: 400 500; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Tajawal';
+            src: local('Tajawal Bold'), url('/fonts/Tajawal/Tajawal-Bold.ttf') format('truetype');
+            font-weight: 700; font-style: normal;
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --br:    #3D1F1A;
+            --br2:   #5C2E26;
+            --gold:  #C9A84C;
+            --goldf: #E8C97A;
+            --ivory: #FAF7F0;
+            --beige: #F0E6D3;
+            --bdr:   #DDD0B8;
+            --stone: #C4B49A;
+            --tmid:  #6B4A3A;
+            --tsoft: #9A7060;
+            --white: #FFFFFF;
+            --green: #6B9E7A;
+            --greenf:#A8C8B0;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--ivory); font-family: 'Tajawal', sans-serif; min-height: 100vh; }
+
+        /* ── تصغير الهيدر ── */
+        .main-header { padding: 0.55rem 1.5rem !important; }
+        .header-logo  { width: 72px !important; height: 72px !important; }
+        .main-title   { font-size: 1.05rem !important; }
+        .main-header .subtitle,
+        .main-header p { font-size: 0.68rem !important; }
+
+        /* ─── MAIN WRAP ─── */
+        .page-body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.8rem 1.2rem 2rem;
+        }
+
+        /* ─── USERNAME STRIP ─── */
+        .username-strip {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 14px;
+            background: rgba(201,168,76,0.10);
+            border: 1px solid rgba(201,168,76,0.28);
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #C9A84C;
+            font-family: 'Cairo', sans-serif;
+            min-width: 0;
+            width: 100%;
+            justify-content: center;
+        }
+        .username-strip .user-name-display {
+            max-width: 130px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* ── أزرار أيقونة ── */
+        .btn-icon-only {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px; height: 34px;
+            background: transparent;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            text-decoration: none;
+        }
+        .btn-icon-only:hover { background: rgba(201,168,76,0.18); color: #C9A84C; }
+        .btn-icon-only svg { pointer-events: none; }
+
+        .btn-tooltip {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(40,25,15,0.92);
+            color: #F5EFE6;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+            padding: 4px 10px;
+            border-radius: 6px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.18s, transform 0.18s;
+            transform: translateX(-50%) translateY(4px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+            z-index: 9999;
+        }
+        .btn-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%; left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: rgba(40,25,15,0.92);
+        }
+        .btn-icon-only:hover .btn-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+
+        /* ─── HEADER ACTION PILL ─── */
+        .header-action-pill {
+            display: inline-flex;
+            align-items: center;
+            background: var(--white);
+            border: 1.5px solid var(--bdr);
+            border-radius: 50px;
+            padding: 5px 10px;
+            gap: 2px;
+        }
+        .hap-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px; height: 30px;
+            border: none;
+            background: transparent;
+            color: var(--tmid);
+            cursor: pointer;
+            border-radius: 50%;
+            transition: color .18s, background .18s;
+            text-decoration: none;
+            padding: 0;
+        }
+        .hap-btn:hover { color: var(--br); background: var(--beige); }
+        .hap-btn svg { pointer-events: none; }
+
+        /* Tooltip for hap-btn using title */
+        .hap-btn[title] { position: relative; }
+        .hap-btn[title]::after {
+            content: attr(title);
+            position: absolute;
+            bottom: calc(100% + 7px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            background: rgba(40,25,15,0.92);
+            color: #F5EFE6;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            white-space: nowrap;
+            padding: 4px 10px;
+            border-radius: 6px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.18s, transform 0.18s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+            z-index: 9999;
+        }
+        .hap-btn[title]::before {
+            content: '';
+            position: absolute;
+            bottom: calc(100% + 2px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            border: 5px solid transparent;
+            border-top-color: rgba(40,25,15,0.92);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.18s, transform 0.18s;
+            z-index: 9999;
+        }
+        .hap-btn[title]:hover::after,
+        .hap-btn[title]:hover::before {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .hap-divider {
+            display: block;
+            width: 1px;
+            height: 18px;
+            background: var(--bdr);
+            margin: 0 4px;
+            flex-shrink: 0;
+        }
+
+        /* ─── INLINE SEARCH BAR ─── */
+        .inline-search-bar {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .7rem 1.2rem;
+            background: var(--beige);
+            border-bottom: 1.5px solid var(--bdr);
+            flex-shrink: 0;
+        }
+        .isb-global-wrap {
+            position: relative;
+            flex: 1;
+            max-width: 340px;
+        }
+        .isb-global-ico {
+            position: absolute;
+            right: .75rem; top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            display: flex; align-items: center;
+        }
+        .isb-global-ico svg {
+            width: 14px; height: 14px;
+            fill: none; stroke: var(--stone);
+            stroke-width: 2; stroke-linecap: round;
+            transition: stroke .18s;
+        }
+        .isb-global-wrap:focus-within .isb-global-ico svg { stroke: var(--gold); }
+        .isb-global {
+            width: 100%;
+            padding: .5rem 2.2rem .5rem .9rem;
+            border: 1.5px solid var(--bdr);
+            border-radius: 9px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: .85rem;
+            color: #2A1510;
+            background: var(--white);
+            outline: none;
+            transition: border-color .18s, box-shadow .18s;
+            direction: rtl;
+        }
+        .isb-global:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,.12); }
+        .isb-global::placeholder { color: var(--stone); font-size: .8rem; }
+        .isb-clear-btn {
+            background: transparent; border: none;
+            font-family: 'Cairo', sans-serif; font-size: .75rem; font-weight: 700;
+            color: var(--stone); cursor: pointer; transition: color .18s;
+            padding: .3rem .4rem; white-space: nowrap;
+        }
+        .isb-clear-btn:hover { color: var(--br); }
+
+        /* حقول البحث داخل الـ thead */
+        .col-search-row th {
+            padding: .3rem .3rem !important;
+            cursor: default !important;
+            background: #F4EEE0 !important;
+        }
+        .col-search-row th:hover { background: #F4EEE0 !important; }
+        .col-search-inp {
+            width: 100%;
+            padding: .28rem .5rem;
+            border: 1px solid var(--bdr);
+            border-radius: 6px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: .73rem;
+            color: #2A1510;
+            background: var(--white);
+            outline: none;
+            text-align: center;
+            direction: rtl;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        .col-search-inp:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201,168,76,.12); }
+        .col-search-inp::placeholder { color: var(--stone); font-size: .68rem; }
+
+        /* ── قديم (فلاتر) — نبقي بعض التعريفات للـ flt-select/flt-input لو في مكان تاني ── */
+        .flt-select {
+            flex-shrink: 0;
+            min-width: 130px;
+            padding: .42rem .7rem;
+            border: 1.5px solid var(--bdr);
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--tmid);
+            background: var(--white);
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%239A7060' stroke-width='2.5' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left .6rem center;
+            padding-left: 1.8rem;
+            transition: border-color .18s;
+        }
+        .flt-select:focus { border-color: var(--gold); }
+        .flt-input {
+            flex: 1;
+            padding: .42rem 1rem;
+            border: 1.5px solid var(--bdr);
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: .85rem;
+            color: #2A1510;
+            background: var(--white);
+            outline: none;
+            transition: border-color .18s, box-shadow .18s;
+            direction: rtl;
+            text-align: right;
+        }
+        .flt-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,.12); }
+        .flt-input::placeholder { color: var(--stone); font-size: .8rem; }
+
+        /* ─── PAGE HEADER ─── */
+        .search-page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.8rem;
+            gap: 1rem;
+        }
+        .search-page-header-left {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            background: var(--white);
+            border: 1.5px solid var(--bdr);
+            border-radius: 10px;
+            padding: .45rem 1rem;
+            font-family: 'Cairo', sans-serif;
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--br);
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color .2s, box-shadow .2s, transform .2s;
+        }
+        .back-btn:hover {
+            border-color: var(--gold);
+            box-shadow: 0 4px 14px rgba(61,31,26,.1);
+            transform: translateY(-1px);
+        }
+        .back-btn svg { width: 14px; height: 14px; fill: none; stroke: var(--tmid); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+        .page-title-block h2 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--br);
+            line-height: 1.2;
+        }
+        .page-title-block p {
+            font-size: .76rem;
+            color: var(--tsoft);
+            margin-top: .2rem;
+        }
+
+        /* ─── SEARCH BOX ─── */
+        .sp-box {
+            background: var(--white);
+            border: 1.5px solid var(--bdr);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(61,31,26,.09);
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 155px);
+        }
+
+        .sp-head {
+            background: var(--beige);
+            border-bottom: 1.5px solid var(--bdr);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: .9rem;
+        }
+        .sp-hico {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            background: var(--white);
+            border: 1.5px solid var(--bdr);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .sp-hico svg {
+            width: 15px; height: 15px;
+            fill: none; stroke: var(--green);
+            stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+        }
+        .sp-htxt h3 {
+            font-family: 'Cairo', sans-serif;
+            font-size: .95rem; font-weight: 800;
+            color: var(--br);
+        }
+        .sp-htxt p { font-size: .7rem; color: var(--tsoft); margin-top: 2px; }
+
+        /* حقل البحث */
+        .sp-qzone {
+            padding: 0.6rem 1.2rem 0.6rem;
+            background: var(--beige);
+            border-bottom: 1px solid var(--bdr);
+        }
+        .q-wrap { position: relative; }
+        .q-ico {
+            position: absolute; right: .95rem; top: 50%;
+            transform: translateY(-50%); pointer-events: none;
+        }
+        .q-ico svg {
+            width: 15px; height: 15px;
+            fill: none; stroke: var(--stone);
+            stroke-width: 2; stroke-linecap: round;
+            transition: stroke .2s;
+        }
+        .q-wrap:focus-within .q-ico svg { stroke: var(--gold); }
+        .q-input {
+            width: 100%;
+            padding: .85rem 2.6rem .85rem 1rem;
+            border: 1.5px solid var(--bdr);
+            border-radius: 10px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: .95rem;
+            color: #2A1510;
+            background: var(--white);
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .q-input::placeholder { color: var(--stone); }
+        .q-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,168,76,.13);
+        }
+
+        /* النتائج */
+        .sp-results {
+            flex: 1;
+            overflow: hidden;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* رأس الجدول الثابت */
+        .table-head-fixed {
+            flex-shrink: 0;
+            background: #F8F3EA;
+            border-bottom: 1px solid var(--bdr);
+            padding-left: 8px; /* تعويض عرض الـ scrollbar */
+        }
+        .table-head-fixed table {
+            width: 100%; border-collapse: collapse;
+            font-family: 'Tajawal', sans-serif; font-size: .78rem;
+            table-layout: fixed;
+        }
+
+        /* جسم الجدول القابل للتمرير */
+        .table-body-scroll {
+            flex: 1;
+            direction: ltr;       /* الـ scrollbar على اليمين */
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        .table-body-scroll::-webkit-scrollbar { width: 8px; }
+        .table-body-scroll::-webkit-scrollbar-track { background: var(--beige); }
+        .table-body-scroll::-webkit-scrollbar-thumb { background: var(--stone); border-radius: 10px; border: 2px solid var(--beige); }
+        .table-body-scroll::-webkit-scrollbar-thumb:hover { background: var(--tmid); }
+        .table-body-scroll table {
+            direction: rtl;       /* النص والأعمدة RTL */
+            width: 100%; border-collapse: collapse;
+            font-family: 'Tajawal', sans-serif; font-size: .78rem;
+            table-layout: fixed;
+        }
+        /* إعادة direction لكل خلية حتى لا تتأثر المحاذاة */
+        .table-body-scroll td { direction: rtl; }
+
+        .results-header {
+            position: sticky; top: 0; z-index: 2;
+            background: var(--white);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: .8rem 0 .45rem;
+            font-size: .74rem; color: var(--tsoft); font-weight: 600;
+            border-bottom: 1px solid var(--beige);
+            margin-bottom: .4rem;
+        }
+        .results-header strong {
+            background: var(--br); color: var(--white);
+            font-size: .67rem; padding: .12rem .52rem;
+            border-radius: 5px; font-weight: 700;
+        }
+
+        .results-table-wrap {
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid var(--beige);
+        }
+        .results-table {
+            width: 100%; border-collapse: collapse;
+            font-family: 'Tajawal', sans-serif; font-size: .78rem;
+            table-layout: fixed;
+        }
+        .results-table thead tr { background: #F8F3EA; }
+        .results-table th {
+            color: var(--tmid);
+            font-family: 'Cairo', sans-serif; font-weight: 700;
+            font-size: .65rem; padding: .55rem .4rem;
+            text-align: center; white-space: nowrap;
+            cursor: pointer;
+            border-bottom: 1px solid var(--bdr);
+            transition: background .12s; user-select: none;
+            vertical-align: middle;
+        }
+        .results-table th:last-child { cursor: default; }
+        .results-table th:hover { background: #F0E8D8; }
+        .results-table th.sort-asc .sort-icon,
+        .results-table th.sort-desc .sort-icon { opacity: 1; color: var(--gold); }
+        .sort-icon { display: inline-block; margin-right: 3px; opacity: .22; font-size: .6rem; }
+
+        .results-table tbody tr {
+            border-bottom: 1px solid #F5F0E8;
+            transition: background .1s; cursor: pointer;
+        }
+        .results-table tbody tr:last-child { border-bottom: none; }
+        .results-table tbody tr:nth-child(even) { background: #FDFBF7; }
+        .results-table tbody tr:hover { background: var(--beige) !important; }
+        .results-table tbody tr.selected {
+            background: #FDF8EE !important;
+            border-right: 2.5px solid var(--gold);
+        }
+        .results-table td {
+            padding: .5rem .55rem; color: var(--tmid);
+            text-align: center;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .td-id { font-family: 'Cairo', sans-serif; font-weight: 800; color: var(--br); }
+        mark {
+            background: rgba(201,168,76,.2); color: var(--br2);
+            border-radius: 3px; padding: 0 2px; font-weight: 700;
+        }
+
+        .td-actions { white-space: nowrap; text-align: center; overflow: visible; position: relative; z-index: 1; }
+        .row-actions { display: flex; align-items: center; justify-content: center; gap: .2rem; overflow: visible; }
+        .ric {
+            position: relative;
+            width: 24px; height: 24px;
+            border-radius: 6px;
+            border: 1px solid var(--bdr);
+            background: var(--white);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: all .16s;
+        }
+        .ric svg {
+            width: 12px; height: 12px;
+            fill: none; stroke: var(--tmid);
+            stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+            transition: stroke .16s;
+        }
+        .ric:hover             { background: var(--br);   border-color: var(--br); }
+        .ric:hover svg         { stroke: var(--goldf); }
+        .ric.ric-print:hover   { background: #4A7A55; border-color: #4A7A55; }
+        .ric.ric-lic:hover     { background: var(--br2); border-color: var(--br2); }
+
+        /* حالات فراغ / تحميل */
+        .res-empty { text-align: center; padding: 3rem 1rem; color: var(--stone); }
+        .re-icon { font-size: 2rem; margin-bottom: .6rem; opacity: .5; }
+        .res-empty p { font-size: .88rem; }
+        .res-dots { display: flex; justify-content: center; align-items: center; gap: .4rem; padding: 3rem; }
+        .res-dots span {
+            width: 8px; height: 8px; border-radius: 50%; background: var(--stone);
+            animation: pulse 1.2s ease-in-out infinite;
+        }
+        .res-dots span:nth-child(2) { animation-delay: .18s; }
+        .res-dots span:nth-child(3) { animation-delay: .36s; }
+        @keyframes pulse {
+            0%,100% { opacity: .25; transform: scale(.75); }
+            50%      { opacity: 1;  transform: scale(1.2); }
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 600px) {
+            .page-body { padding: 1.4rem 1rem 4rem; }
+            .search-page-header { flex-direction: column; align-items: flex-start; }
+        }
+
+        /* ─── TABS ─── */
+        .page-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--bdr);
+        }
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .7rem 1.6rem;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--tsoft);
+            background: transparent;
+            border: none;
+            border-bottom: 2.5px solid transparent;
+            margin-bottom: -2px;
+            cursor: pointer;
+            transition: color .18s, border-color .18s;
+        }
+        .tab-btn:hover { color: var(--br); }
+        .tab-btn.active { color: var(--br); border-bottom-color: var(--gold); }
+        .tab-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* ─── DASHBOARD ─── */
+        #dashboardPane { display: none; }
+        #searchPane    { display: block; }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.4rem;
+        }
+        @media (max-width: 700px) { .dash-grid { grid-template-columns: 1fr; } }
+
+        .stat-card {
+            background: var(--white);
+            border: 1.5px solid var(--bdr);
+            border-radius: 16px;
+            padding: 1.2rem 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 4px 16px rgba(61,31,26,.06);
+            transition: box-shadow .2s, transform .2s;
+        }
+        .stat-card:hover { box-shadow: 0 8px 28px rgba(61,31,26,.11); transform: translateY(-2px); }
+        .stat-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .stat-icon svg { width: 22px; height: 22px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .stat-icon.gold  { background: rgba(201,168,76,.13); }
+        .stat-icon.gold svg { stroke: var(--gold); }
+        .stat-icon.green { background: rgba(107,158,122,.13); }
+        .stat-icon.green svg { stroke: var(--green); }
+        .stat-icon.red   { background: rgba(200,80,60,.1); }
+        .stat-icon.red svg { stroke: #C8503C; }
+        .stat-val {
+            font-family: 'Cairo', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--br);
+            line-height: 1;
+        }
+        .stat-lbl {
+            font-size: .76rem;
+            color: var(--tsoft);
+            margin-top: .22rem;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .dash-charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        @media (max-width: 800px) { .dash-charts { grid-template-columns: 1fr; } }
+
+        .chart-card {
+            background: var(--white);
+            border: 1.5px solid var(--bdr);
+            border-radius: 16px;
+            padding: 1.2rem 1.4rem;
+            box-shadow: 0 4px 16px rgba(61,31,26,.06);
+        }
+        .chart-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: .9rem;
+            font-weight: 800;
+            color: var(--br);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+        .chart-title svg { width: 15px; height: 15px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* Bar chart */
+        .bar-list { display: flex; flex-direction: column; gap: .55rem; }
+        .bar-row { display: flex; align-items: center; gap: .6rem; font-size: .76rem; font-family: 'Tajawal', sans-serif; }
+        .bar-lbl { min-width: 80px; text-align: right; color: var(--tmid); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .bar-track { flex: 1; height: 10px; background: var(--beige); border-radius: 99px; overflow: hidden; }
+        .bar-fill  { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--br2), var(--gold)); transition: width .6s cubic-bezier(.4,0,.2,1); }
+        .bar-num { min-width: 28px; text-align: left; color: var(--br); font-weight: 800; font-family: 'Cairo', sans-serif; font-size: .75rem; }
+
+        /* Pie chart */
+        .pie-wrap {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+        .pie-legend { flex: 1; display: flex; flex-direction: column; gap: .45rem; }
+        .pie-leg-row { display: flex; align-items: center; gap: .5rem; font-size: .75rem; font-family: 'Tajawal', sans-serif; color: var(--tmid); }
+        .pie-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+        .dash-loading { text-align: center; padding: 3rem; color: var(--stone); font-family: 'Cairo', sans-serif; font-size: .9rem; }
+
+        /* ─── Chart Type Switcher ─── */
+        .chart-type-switcher {
+            display: flex;
+            gap: .3rem;
+            margin-bottom: .8rem;
+            flex-wrap: wrap;
+        }
+        .cts-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            padding: .28rem .65rem;
+            border: 1.5px solid var(--bdr);
+            border-radius: 8px;
+            background: var(--ivory);
+            font-family: 'Cairo', sans-serif;
+            font-size: .72rem;
+            font-weight: 700;
+            color: var(--tsoft);
+            cursor: pointer;
+            transition: all .18s;
+        }
+        .cts-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .cts-btn:hover { border-color: var(--gold); color: var(--br); background: var(--beige); }
+        .cts-btn.active { border-color: var(--gold); background: rgba(201,168,76,.13); color: var(--br); }
+
+        /* Treemap */
+        .treemap-wrap { width: 100%; position: relative; }
+        .tm-cell { cursor: default; transition: opacity .15s; }
+        .tm-cell:hover { opacity: .82; }
+        .tm-label { font-family: 'Cairo', sans-serif; font-weight: 800; fill: #fff; dominant-baseline: middle; text-anchor: middle; pointer-events: none; }
+        .tm-sub   { font-family: 'Tajawal', sans-serif; fill: rgba(255,255,255,.85); dominant-baseline: middle; text-anchor: middle; pointer-events: none; }
+
+        .tab-btn.tab-admin { color: var(--tsoft); }
+        .tab-btn.tab-admin:hover { color: var(--br2); }
+        .tab-btn.tab-admin svg { stroke: var(--stone); }
+        .tab-btn.tab-admin:hover svg { stroke: var(--br2); }
+
+        /* ─── AUDIT LOG PANE ─── */
+        #auditLogPane { display: none; }
+
+        .al-stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (max-width:900px) { .al-stats-row { grid-template-columns: repeat(2,1fr); } }
+
+        .al-stat-card {
+            background: var(--white);
+            border: 1.5px solid var(--bdr);
+            border-radius: 14px;
+            padding: 1rem 1.3rem;
+            display: flex; flex-direction: column; gap: .2rem;
+            transition: box-shadow .2s, border-color .2s;
+        }
+        .al-stat-card:hover { border-color: var(--gold); box-shadow: 0 4px 18px rgba(61,31,26,.10); }
+        .al-stat-label { font-size: .7rem; font-weight: 700; color: var(--tsoft); }
+        .al-stat-val { font-family: 'Cairo', sans-serif; font-size: 1.6rem; font-weight: 900; color: var(--br); line-height: 1; }
+        .al-stat-val.gold { color: var(--gold); }
+        .al-stat-val.sm { font-size: .95rem; padding-top: .3rem; font-weight: 700; }
+
+        .al-filters-wrap {
+            background: var(--white);
+            border: 1.5px solid var(--bdr);
+            border-radius: 14px;
+            padding: 1.2rem 1.4rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 2px 12px rgba(61,31,26,.07);
+        }
+        .al-filters-title {
+            font-family: 'Cairo', sans-serif; font-size: .78rem; font-weight: 800;
+            color: var(--tsoft); margin-bottom: .9rem;
+            display: flex; align-items: center; gap: .5rem;
+        }
+        .al-filter-rows { display: flex; flex-direction: column; gap: .6rem; }
+        .al-filter-row { display: flex; align-items: center; gap: .6rem; }
+        .al-filter-type-select {
+            background: var(--ivory); border: 1.5px solid var(--bdr); border-radius: 8px;
+            padding: .55rem .8rem; font-family: 'Tajawal', sans-serif; font-size: .82rem;
+            color: var(--br); outline: none; cursor: pointer; min-width: 150px;
+            transition: border-color .2s;
+        }
+        .al-filter-type-select:focus { border-color: var(--gold); background: var(--white); }
+        .al-filter-value-wrap { flex: 1; display: flex; gap: .5rem; }
+        .al-filter-input {
+            background: var(--ivory); border: 1.5px solid var(--bdr); border-radius: 8px;
+            padding: .55rem .8rem; font-family: 'Tajawal', sans-serif; font-size: .84rem;
+            color: var(--br); outline: none; width: 100%;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .al-filter-input::placeholder { color: var(--stone); }
+        .al-filter-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,.12); background: var(--white); }
+        .al-btn-remove-row {
+            width: 28px; height: 28px; border-radius: 7px; border: 1.5px solid var(--bdr);
+            background: var(--white); color: var(--tsoft); font-size: 1.1rem; line-height: 1;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; transition: all .15s;
+        }
+        .al-btn-remove-row:hover { border-color: #C62828; color: #C62828; }
+        .al-filters-bar { display: flex; align-items: center; gap: .6rem; margin-top: .8rem; }
+        .al-btn-add-filter {
+            display: flex; align-items: center; gap: .4rem; padding: .48rem .9rem;
+            background: var(--white); border: 1.5px dashed var(--bdr); border-radius: 8px;
+            font-family: 'Cairo', sans-serif; font-size: .78rem; font-weight: 700;
+            color: var(--tsoft); cursor: pointer; transition: all .2s;
+        }
+        .al-btn-add-filter:hover { border-color: var(--gold); color: var(--br); }
+        .al-btn-search {
+            display: flex; align-items: center; gap: .4rem; padding: .48rem .85rem;
+            background: transparent; border: none; border-radius: 8px;
+            font-family: 'Cairo', sans-serif; font-size: .76rem; font-weight: 700;
+            color: var(--stone); cursor: pointer; transition: color .15s;
+        }
+        .al-btn-search:hover { color: var(--br); }
+        .al-btn-clear-all {
+            margin-right: auto; padding: .48rem .85rem; background: transparent; border: none;
+            font-family: 'Cairo', sans-serif; font-size: .76rem; font-weight: 700;
+            color: var(--stone); cursor: pointer; transition: color .15s;
+        }
+        .al-btn-clear-all:hover { color: #C62828; }
+
+        .al-table-wrap {
+            background: var(--white);
+            border: 1.5px solid var(--bdr);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(61,31,26,.07);
+        }
+        .al-table-topbar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: .85rem 1.3rem; border-bottom: 1.5px solid var(--bdr);
+            background: var(--beige);
+        }
+        .al-table-top-title {
+            font-family: 'Cairo', sans-serif; font-size: .88rem; font-weight: 800; color: var(--br);
+            display: flex; align-items: center; gap: .5rem;
+        }
+        .al-count-badge {
+            background: var(--br); color: var(--white);
+            font-size: .67rem; padding: .1rem .45rem; border-radius: 5px; font-weight: 700;
+        }
+        .al-btn-export {
+            display: flex; align-items: center; gap: .4rem; padding: .42rem .9rem;
+            background: var(--white); border: 1.5px solid var(--bdr); border-radius: 8px;
+            font-family: 'Cairo', sans-serif; font-size: .76rem; font-weight: 700;
+            color: var(--tsoft); cursor: pointer; transition: all .2s;
+        }
+        .al-btn-export:hover { border-color: #3A6B45; color: #3A6B45; }
+
+        .audit-table { width: 100%; border-collapse: collapse; font-size: .81rem; }
+        .audit-table thead tr { background: #F8F3EA; }
+        .audit-table th {
+            padding: .65rem .9rem; text-align: right;
+            font-family: 'Cairo', sans-serif; font-size: .66rem; font-weight: 800;
+            color: var(--tsoft); border-bottom: 1.5px solid var(--bdr);
+            white-space: nowrap; cursor: pointer; user-select: none; transition: color .15s;
+        }
+        .audit-table th:hover { color: var(--br); }
+        .audit-table th.al-sort-active { color: var(--gold); }
+        .audit-table tbody tr { border-bottom: 1px solid #F5F0E8; transition: background .1s; cursor: pointer; }
+        .audit-table tbody tr:last-child { border-bottom: none; }
+        .audit-table tbody tr:nth-child(even):not(.al-row-detail) { background: #FDFBF7; }
+        .audit-table tbody tr:hover:not(.al-row-detail) { background: var(--beige) !important; }
+        .audit-table td { padding: .6rem .9rem; color: var(--tmid); vertical-align: middle; }
+        .al-cell-id    { font-family:'Cairo',sans-serif; font-weight:800; color:var(--tsoft); font-size:.77rem; }
+        .al-cell-lic   { font-family:'Cairo',sans-serif; font-weight:900; color:var(--br); font-size:.9rem; }
+        .al-cell-user  { display:flex; align-items:center; gap:.5rem; }
+        .al-cell-uname { font-size:.82rem; font-weight:700; color:var(--br); }
+        .al-cell-date  { font-size:.75rem; color:var(--tsoft); white-space:nowrap; }
+        .al-cell-field {
+            background:rgba(43,82,130,.07); color:#2B5282;
+            padding:.15rem .5rem; border-radius:5px;
+            font-family:'Cairo',sans-serif; font-size:.73rem; font-weight:700;
+            display:inline-block; white-space:nowrap; max-width:160px; overflow:hidden; text-overflow:ellipsis;
+        }
+        .al-cell-old   { color:#C62828; font-size:.77rem; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .al-cell-new   { color:#3A6B45; font-size:.77rem; font-weight:700; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .al-cell-highlight { background:rgba(201,168,76,.22); border-radius:3px; padding:0 2px; font-weight:800; color:var(--br); }
+
+        .al-row-detail { display:none; }
+        .al-row-detail.open { display:table-row; }
+        .al-detail-inner {
+            padding: 1rem 1.4rem 1.1rem; background: #FDFAF5;
+            border-top: 1px dashed var(--bdr);
+            display: flex; flex-wrap: wrap; gap: 1.4rem;
+        }
+        .al-detail-block { flex:1; min-width:150px; }
+        .al-detail-lbl { font-size:.63rem; font-weight:800; color:var(--stone); letter-spacing:.5px; margin-bottom:.25rem; }
+        .al-detail-val { font-size:.84rem; color:var(--br); word-break:break-all; font-weight:600; }
+        .al-detail-val.old { color:#C62828; }
+        .al-detail-val.new { color:#3A6B45; }
+
+        .al-pagination {
+            display:flex; align-items:center; justify-content:center;
+            gap:.4rem; padding:.9rem 1.3rem;
+            border-top:1.5px solid #F5F0E8; background:#FDFBF7;
+        }
+        .al-pg-btn {
+            width:30px; height:30px; border-radius:7px;
+            border:1.5px solid var(--bdr); background:var(--white);
+            font-family:'Cairo',sans-serif; font-size:.8rem; font-weight:700;
+            color:var(--tmid); cursor:pointer;
+            display:flex; align-items:center; justify-content:center; transition:all .15s;
+        }
+        .al-pg-btn:hover { border-color:var(--gold); color:var(--br); }
+        .al-pg-btn.al-pg-active { background:var(--br); color:#F5E9C0; border-color:var(--br); }
+        .al-pg-btn.al-pg-dis { opacity:.3; cursor:not-allowed; pointer-events:none; }
+        .al-pg-info { font-size:.71rem; color:var(--stone); padding:0 .4rem; }
+
+        .al-no-results-box { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:3rem 2rem; gap:.6rem; }
+        .al-no-results-icon { font-size:2rem; opacity:.3; }
+        .al-no-results-title { font-family:'Cairo',sans-serif; font-size:.95rem; font-weight:800; color:var(--br); }
+        .al-no-results-sub { font-size:.8rem; color:var(--tsoft); text-align:center; }
+
+        .al-loading { display:flex; align-items:center; gap:.4rem; padding:3.5rem; justify-content:center; }
+        .al-loading span { width:8px; height:8px; border-radius:50%; background:var(--gold); animation:aldot 1.2s ease-in-out infinite; }
+        .al-loading span:nth-child(2) { animation-delay:.18s; }
+        .al-loading span:nth-child(3) { animation-delay:.36s; }
+        @keyframes aldot { 0%,100%{opacity:.2;transform:scale(.7)} 50%{opacity:1;transform:scale(1.2)} }
+
+    </style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="main-header">
+    <div class="header-content">
+        <div class="header-flex" style="position: relative;">
+
+            <!-- يمين: اسم المستخدم + زر الخروج -->
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                <div class="username-strip">
+                    <div>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <span class="user-name-display" id="displayUsername">...</span>
+                </div>
+                <div class="header-action-pill">
+                    <button class="hap-btn" id="btnLogout" type="button" aria-label="الخروج">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                    </button>
+                    <button onclick="goNewLicense()" class="hap-btn" title="إدخال رخصة" aria-label="إدخال رخصة جديدة" style="position:relative; width:34px; height:34px; padding:0; color:var(--gold); background:none; border:none; cursor:pointer;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="12" y1="18" x2="12" y2="12"/>
+                            <line x1="9" y1="15" x2="15" y2="15"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- وسط: العنوان -->
+            <div class="header-text-center" style="position: absolute; left: 50%; transform: translateX(-50%); text-align: center; pointer-events: none;">
+                <h1 class="main-title" style="font-family:'Cairo',sans-serif;font-weight:900;">النظام الإلكتروني لإصدار رخص الأبنية</h1>
+                <p class="subtitle" style="color: rgb(69, 26, 18); font-size:0.82rem; font-weight:800; margin-bottom:2px; font-family:'Cairo',sans-serif;">جيوبورتال جيومولج</p>
+                <p class="subtitle" style="color: rgb(69, 26, 18); font-size:0.75rem; font-family:'Cairo',sans-serif; font-weight:600;">  تمَّت البرمجة وفق نظام الأبنية رقم (6) لعام 2011 ورقم (1) لعام 2016 وقانون (79) لعام 1966 وتعديلاتهم  </p>
+            </div>
+
+            <div class="header-brand" style="display:flex; flex-direction:row; align-items:center; gap:10px;">
+                <img src="geomolg-logo.png" alt="جيومولج" class="header-logo">
+                <div style="width:1px; height:50px; background:rgba(201,168,76,0.35); flex-shrink:0;"></div>
+                <img src="logo.png" alt="شعار الوزارة" class="header-logo">
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<!-- ══════════ PAGE BODY ══════════ -->
+<div class="page-body">
+
+    <!-- Page Header -->
+
+
+    <!-- TABS -->
+    <div class="page-tabs">
+        <button class="tab-btn active" id="tabSearch" onclick="switchTab('search')">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            الرخص المدخلة
+        </button>
+        <button class="tab-btn" id="tabDash" onclick="switchTab('dashboard')">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            داشبورد
+        </button>
+        <!-- تابات الأدمن — مخفية للمستخدم العادي -->
+        <button class="tab-btn tab-admin" id="tabAuditLog" style="display:none" onclick="switchTab('auditLog')">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            سجل التعديلات
+        </button>
+
+    </div>
+
+    <!-- DASHBOARD PANE -->
+    <div id="dashboardPane">
+        <div id="dashContent">
+            <div class="dash-loading">⏳ جاري تحميل الإحصاءات...</div>
+        </div>
+    </div>
+
+    <!-- SEARCH BOX -->
+    <div id="searchPane">
+    <div class="sp-box">
+
+        <!-- شريط البحث الشامل -->
+        <div class="inline-search-bar">
+            <div class="isb-global-wrap">
+                <div class="isb-global-ico">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </div>
+                <input class="isb-global" id="globalSearchInp" type="text"
+                    placeholder="بحث في كل الأعمدة…" autocomplete="off"
+                    oninput="onGlobalSearch(this.value)">
+            </div>
+            <span id="globalResultCount" style="font-family:'Cairo',sans-serif; font-size:.82rem; font-weight:700; color:var(--tmid); white-space:nowrap; flex-shrink:0; margin-right:auto;"></span>
+        </div>
+
+        <!-- النتائج -->
+        <div class="sp-results" id="resultsList">
+            <div class="res-dots"><span></span><span></span><span></span></div>
+        </div>
+
+    </div>
+    </div><!-- /searchPane -->
+
+    <!-- AUDIT LOG PANE -->
+    <div id="auditLogPane">
+        <!-- Table -->
+        <div class="al-table-wrap">
+            <!-- شريط موحّد: بحث يمين — عنوان + تصدير يسار -->
+            <div class="inline-search-bar" style="border-bottom:1.5px solid var(--bdr);">
+                <div class="isb-global-wrap">
+                    <div class="isb-global-ico">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </div>
+                    <input class="isb-global" id="alGlobalSearchInp" type="text"
+                        placeholder="بحث في كل الأعمدة…" autocomplete="off"
+                        oninput="alOnGlobalSearch(this.value)">
+                </div>
+                <button class="isb-clear-btn" onclick="alClearAllSearch()">مسح الكل</button>
+                <div style="flex:1;"></div>
+                <div class="al-table-top-title" style="white-space:nowrap;">
+                    نتائج السجل
+                    <span class="al-count-badge" id="alCountBadge">0</span>
+                </div>
+                <button class="al-btn-export" onclick="alExportCSV()">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    تصدير CSV
+                </button>
+            </div>
+            <div id="alTableBody">
+                <div class="al-loading"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </div><!-- /auditLogPane -->
+
+</div><!-- /page-body -->
+
+
+
+<script>
+/* ─── AUTH ─── */
+(function(){
+    const raw = sessionStorage.getItem('currentUser');
+    if (!raw) { window.location.href = 'login.html'; return; }
+    try {
+        const u = JSON.parse(raw);
+        const name = u.username || u.name || u.Username || u.Name || '';
+        const el = document.getElementById('displayUsername');
+        if (el) el.textContent = name || 'مستخدم';
+        window.__currentUserPerms = u;
+
+        // إظهار تابات الأدمن
+        const isAdmin = u.scope === 'all' || u.role === 'admin' || u.isAdmin === true
+                     || name.startsWith('Molg_') || name.endsWith('_admin');
+        if (isAdmin) {
+            ['tabAuditLog'].forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el) el.style.display = 'inline-flex';
+            });
+        }
+    } catch(e){}
+})();
+
+document.getElementById('btnLogout').addEventListener('click', () => {
+    sessionStorage.clear();
+    window.location.href = 'login.html';
+});
+
+/* ─── FILTER SEARCH LOGIC ─── */
+const FILTER_FIELDS = [
+    { value: 'licenseId',   label: 'رقم الرخصة',   placeholder: 'مثال: 42' },
+    { value: 'ownerName',   label: 'صاحب الرخصة',  placeholder: 'مثال: محمد أحمد' },
+    { value: 'nationalId',  label: 'رقم الهوية',    placeholder: 'مثال: 900123456' },
+    { value: 'parcel',      label: 'رقم القطعة',    placeholder: 'مثال: 15' },
+    { value: 'basin',       label: 'الحوض',         placeholder: 'مثال: 3' },
+    { value: 'city',        label: 'البلدة',        placeholder: 'مثال: نابلس' },
+];
+
+let filterCount = 0;
+
+function addFilter(fieldVal) {
+    const container = document.getElementById('fltRows');
+    const id = ++filterCount;
+    const opts = FILTER_FIELDS.map(f =>
+        `<option value="${f.value}" ${f.value === (fieldVal||'licenseId') ? 'selected' : ''}>${f.label}</option>`
+    ).join('');
+    const def = FILTER_FIELDS.find(f => f.value === (fieldVal||'licenseId')) || FILTER_FIELDS[0];
+    const row = document.createElement('div');
+    row.className = 'flt-row';
+    row.id = 'flt-row-' + id;
+    row.innerHTML = `
+        <button class="flt-remove" onclick="removeFilter(${id})" title="حذف">×</button>
+        <select class="flt-select" id="flt-field-${id}" onchange="updatePlaceholder(${id})">
+            ${opts}
+        </select>
+        <input class="flt-input" id="flt-val-${id}" type="text"
+            placeholder="${def.placeholder}" autocomplete="off">
+    `;
+    container.appendChild(row);
+    document.getElementById('flt-val-' + id).focus();
+}
+
+function removeFilter(id) {
+    const el = document.getElementById('flt-row-' + id);
+    if (el) el.remove();
+}
+
+function updatePlaceholder(id) {
+    const sel = document.getElementById('flt-field-' + id);
+    const inp = document.getElementById('flt-val-' + id);
+    const def = FILTER_FIELDS.find(f => f.value === sel.value);
+    if (def && inp) inp.placeholder = def.placeholder;
+}
+
+function clearFilters() {
+    document.getElementById('fltRows').innerHTML = '';
+    filterCount = 0;
+    loadAllLicenses();
+}
+
+function getActiveFilters() {
+    const rows = document.querySelectorAll('.flt-row');
+    const filters = [];
+    rows.forEach(row => {
+        const id = row.id.replace('flt-row-', '');
+        const field = document.getElementById('flt-field-' + id);
+        const val   = document.getElementById('flt-val-'   + id);
+        if (field && val && val.value.trim()) {
+            filters.push({ field: field.value, value: val.value.trim() });
+        }
+    });
+    return filters;
+}
+
+async function loadAllLicenses() {
+    showLoading();
+    try {
+        let url = '/api/licenses/search?_all=1';
+        const u = window.__currentUserPerms;
+        if (u && u.scope !== 'all' && u.governorate && u.governorate !== 'all') {
+            url += '&governorate=' + encodeURIComponent(u.governorate);
+        }
+        const r = await fetch(url);
+        if (!r.ok) throw new Error();
+        renderResults(await r.json(), '');
+    } catch(e) { showEmpty('تعذّر تحميل البيانات'); }
+}
+
+async function doFilterSearch() {
+    const filters = getActiveFilters();
+    if (!filters.length) { loadAllLicenses(); return; }
+    showLoading();
+    try {
+        const u = window.__currentUserPerms;
+        const govParam = (u && u.scope !== 'all' && u.governorate && u.governorate !== 'all')
+            ? '&governorate=' + encodeURIComponent(u.governorate) : '';
+
+        // كل فلتر يصير request مستقل، وبعدين نتقاطع النتائج
+        const resultSets = await Promise.all(filters.map(async f => {
+            // لو الفلتر مش ownerName أو nationalId — ابعت الـ field عشان السيرفر يبحث بالعمود الصح
+            // لو ownerName أو nationalId — السيرفر عنده EXISTS على applications_owners
+            const fieldParam = `&field=${encodeURIComponent(f.field)}`;
+            const url = `/api/licenses/search?q=${encodeURIComponent(f.value)}${fieldParam}${govParam}`;
+            const r = await fetch(url);
+            if (!r.ok) throw new Error();
+            return await r.json();
+        }));
+
+        // تقاطع النتائج — الرخصة لازم تظهر في كل الفلاتر
+        let merged = resultSets[0] || [];
+        for (let i = 1; i < resultSets.length; i++) {
+            const ids = new Set(resultSets[i].map(r => r.LicenseID || r.licenseId || r.licenseNumber));
+            merged = merged.filter(r => ids.has(r.LicenseID || r.licenseId || r.licenseNumber));
+        }
+
+        renderResults(merged, filters.map(f => f.value).join(' '));
+    } catch(e) {
+        document.getElementById('resultsList').innerHTML =
+            `<div class="res-empty"><div class="re-icon">⚠</div><p>حدث خطأ في الاتصال بالخادم</p></div>`;
+    }
+}
+
+function hl(text, q) {
+    if (!text || !q) return text || '';
+    const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return String(text).replace(new RegExp(`(${esc})`, 'gi'), '<mark>$1</mark>');
+}
+
+let sortState = { col: null, dir: 'asc' };
+let lastResults = [], lastQ = '';
+
+const COLS = [
+    { key: 'lid',      label: 'رقم الرخصة',                    sortable: true },
+    { key: 'name',     label: 'صاحب الرخصة',                   sortable: true },
+    { key: 'idNum',    label: 'رقم الهوية',                    sortable: true },
+    { key: 'par2',     label: 'رقم القطعة',                    sortable: true },
+    { key: 'bas2',     label: 'الحوض',                         sortable: true },
+    { key: 'city2',    label: 'البلدة',                        sortable: true },
+    { key: 'feeDate',  label: 'تاريخ دفع الرسوم',  sortable: true },
+    { key: 'date2',    label: 'تاريخ الإصدار',    sortable: true },
+];
+
+function extractRow(rec) {
+    return {
+        lid:   String(rec.LicenseID || rec.licenseId || rec.licenseNumber || ''),
+        name:  rec.ownerName  || rec.ApplicantName || rec.applicantName || '',
+        idNum: rec.ownerId    || rec.ApplicantID   || rec.nationalId    || '',
+        par2:  String(rec.parcelNumber || rec.Parcel || rec.parcel || ''),
+        bas2:  String(rec.basinNumber  || rec.Basin  || rec.basin  || ''),
+        city2: rec.community  || rec.Community || rec.city || '',
+        date2:   rec.licenseIssueDate || rec.LicenseDate || rec.issueDate || '',
+        feeDate: rec.remainingFeeDate || rec.RemainingFeeDate || '',
+    };
+}
+
+function renderResults(list, q) {
+    lastResults = list || []; lastQ = q || '';
+    sortState = { col: null, dir: 'asc' };
+    renderTable();
+}
+
+/* ─── SEARCH STATE ─── */
+let globalQ = '';
+let colFilters = {}; // { lid:'', name:'', ... }
+
+function onGlobalSearch(val) {
+    globalQ = val.trim();
+    renderTable();
+}
+
+function clearAllSearch() {
+    globalQ = '';
+    colFilters = {};
+    document.getElementById('globalSearchInp').value = '';
+    document.querySelectorAll('.col-search-inp').forEach(i => i.value = '');
+    renderTable();
+}
+
+function onColSearch(key, val) {
+    colFilters[key] = val.trim();
+    renderTable();
+}
+
+function applyFilters(rows) {
+    return rows.filter(r => {
+        // البحث الشامل
+        if (globalQ) {
+            const allText = Object.values(r).join(' ').toLowerCase();
+            if (!allText.includes(globalQ.toLowerCase())) return false;
+        }
+        // بحث الأعمدة
+        for (const [key, val] of Object.entries(colFilters)) {
+            if (!val) continue;
+            const cellVal = String(r[key] || '').toLowerCase();
+            if (!cellVal.includes(val.toLowerCase())) return false;
+        }
+        return true;
+    });
+}
+
+function buildTableShell() {
+    const el = document.getElementById('resultsList');
+    const cg = `<colgroup><col style="width:6%"><col style="width:18%"><col style="width:12%"><col style="width:9%"><col style="width:7%"><col style="width:12%"><col style="width:20%"><col style="width:16%"></colgroup>`;
+
+    // رأس الجدول
+    const th = COLS.map(c => {
+        if (!c.sortable) return `<th>${c.label}</th>`;
+        return `<th onclick="onSort('${c.key}')"><span class="sort-icon">⇅</span>${c.label}</th>`;
+    }).join('');
+
+    // صف حقول البحث — يُبنى مرة واحدة فقط
+    const colSearchRow = '<tr class="col-search-row">' + COLS.map(c => {
+        if (!c.sortable) return '<th></th>';
+        return `<th><input class="col-search-inp" data-col="${c.key}" type="text"
+            placeholder="🔍" autocomplete="off"
+            onclick="event.stopPropagation()"></th>`;
+    }).join('') + '</tr>';
+
+    el.innerHTML = `
+        <div class="table-head-fixed">
+            <table class="results-table" id="headTable">${cg}<thead><tr id="sortRow">${th}</tr>${colSearchRow}</thead></table>
+        </div>
+        <div class="table-body-scroll">
+            <table class="results-table">${cg}<tbody id="resultsTbody"></tbody></table>
+        </div>`;
+
+    // ربط أحداث البحث بالعمود على الـ inputs مباشرةً
+    el.querySelectorAll('.col-search-inp').forEach(inp => {
+        inp.addEventListener('input', function() {
+            onColSearch(this.dataset.col, this.value);
+        });
+    });
+}
+
+function updateSortHeaders() {
+    const sortRow = document.getElementById('sortRow');
+    if (!sortRow) return;
+    COLS.forEach((c, i) => {
+        if (!c.sortable) return;
+        const th = sortRow.children[i];
+        if (!th) return;
+        const active = sortState.col === c.key;
+        th.className = active ? (sortState.dir === 'asc' ? 'sort-asc' : 'sort-desc') : '';
+        const icon = th.querySelector('.sort-icon');
+        if (icon) icon.textContent = active ? (sortState.dir === 'asc' ? '▲' : '▼') : '⇅';
+    });
+}
+
+function renderTable() {
+    const el = document.getElementById('resultsList');
+    if (!lastResults.length) { showEmpty('لا توجد نتائج مطابقة لبحثك'); return; }
+
+    // بناء الهيكل مرة واحدة فقط إذا لم يكن موجوداً
+    if (!document.getElementById('resultsTbody')) {
+        buildTableShell();
+    }
+
+    let rows = lastResults.map(extractRow);
+
+    // ترتيب
+    if (sortState.col) {
+        rows.sort((a, b) => {
+            let av = a[sortState.col]||'', bv = b[sortState.col]||'';
+            const an = parseFloat(av), bn = parseFloat(bv);
+            if (!isNaN(an)&&!isNaN(bn)) return sortState.dir==='asc' ? an-bn : bn-an;
+            return sortState.dir==='asc'
+                ? String(av).localeCompare(String(bv),'ar')
+                : String(bv).localeCompare(String(av),'ar');
+        });
+    }
+
+    // تطبيق الفلاتر
+    const filtered = applyFilters(rows);
+
+    // تحديث العداد
+    const countEl = document.getElementById('globalResultCount');
+    if (countEl) countEl.textContent = 'عدد الرخص: ' + filtered.length;
+
+    // تحديث أيقونات الترتيب فقط
+    updateSortHeaders();
+
+    const tbody = document.getElementById('resultsTbody');
+
+    if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="${COLS.length}" style="text-align:center;padding:2rem;color:var(--tsoft);">لا توجد نتائج مطابقة</td></tr>`;
+        return;
+    }
+
+    const hlQ = (text) => {
+        let t = String(text || '');
+        if (globalQ) {
+            const esc = globalQ.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            t = t.replace(new RegExp(`(${esc})`, 'gi'), '<mark>$1</mark>');
+        }
+        return t;
+    };
+
+    // تحديث tbody فقط — دون المساس بـ inputs
+    tbody.innerHTML = filtered.map(r => {
+        const lid = r.lid || '—';
+        const eid = encodeURIComponent(lid);
+        const clickable = lid && lid !== '—';
+        return `<tr class="res-row" ${clickable ? `onclick="window.location.href='index.html?edit=${eid}'"` : ''} title="${clickable ? 'اضغط للفتح والتعديل' : 'لا يوجد رقم ID لهذا السجل'}" style="cursor:${clickable ? 'pointer' : 'default'};">
+            <td class="td-id">${hlQ(lid)}</td>
+            <td title="${r.name}">${hlQ(r.name||'—')}</td>
+            <td>${hlQ(r.idNum||'—')}</td>
+            <td>${hlQ(r.par2||'—')}</td>
+            <td>${hlQ(r.bas2||'—')}</td>
+            <td title="${r.city2}">${hlQ(r.city2||'—')}</td>
+            <td>${r.feeDate||'—'}</td>
+            <td>${r.date2||'—'}</td>
+        </tr>`;
+    }).join('');
+}
+
+function onSort(col) {
+    sortState.dir = sortState.col===col ? (sortState.dir==='asc'?'desc':'asc') : 'asc';
+    sortState.col = col;
+    renderTable();
+}
+
+function showLoading() {
+    document.getElementById('resultsList').innerHTML =
+        `<div class="res-dots"><span></span><span></span><span></span></div>`;
+}
+function showEmpty(msg) {
+    const tbody = document.getElementById('resultsTbody');
+    if (tbody) {
+        tbody.innerHTML = `<tr><td colspan="${COLS.length}" style="text-align:center;padding:2rem;color:var(--tsoft);">${msg}</td></tr>`;
+    } else {
+        document.getElementById('resultsList').innerHTML =
+            `<div class="res-empty"><div class="re-icon">🔍</div><p>${msg}</p></div>`;
+    }
+}
+
+async function openLicensePage(id, print) {
+    try {
+        const r = await fetch(`/api/applications/${encodeURIComponent(id)}`);
+        if (!r.ok) throw new Error();
+        sessionStorage.setItem('currentApplication', JSON.stringify(await r.json()));
+    } catch(e){}
+    window.open(print
+        ? `license.html?id=${encodeURIComponent(id)}&print=1`
+        : `license.html?id=${encodeURIComponent(id)}`, '_blank');
+}
+
+function goPrint(id)   { openLicensePage(id, true);  }
+function goLicense(id) { openLicensePage(id, false); }
+
+async function goNewLicense() {
+    const keysToClear = [
+        'building_license_form_draft_v1',
+        'currentApplication',
+        'currentLicenseId',
+        'editMode',
+        'viewMode',
+        '__viewOnlyMode',
+        'pendingNewLicenseId',
+    ];
+    keysToClear.forEach(k => sessionStorage.removeItem(k));
+
+    try {
+        const r = await fetch('/api/next-license-id');
+        if (r.ok) {
+            const d = await r.json();
+            const nid = d.nextId || d.next_id || d.LicenseID || '';
+            if (nid) sessionStorage.setItem('pendingNewLicenseId', String(nid));
+        }
+    } catch(e) {}
+
+    window.location.href = 'index.html?new=1&_t=' + Date.now();
+}
+
+/* ─── TABS ─── */
+function switchTab(tab) {
+    const isSearch    = tab === 'search';
+    const isDash      = tab === 'dashboard';
+    const isAuditLog  = tab === 'auditLog';
+
+    document.getElementById('searchPane').style.display    = isSearch   ? 'block' : 'none';
+    document.getElementById('dashboardPane').style.display = isDash     ? 'block' : 'none';
+    document.getElementById('auditLogPane').style.display  = isAuditLog ? 'block' : 'none';
+
+    document.getElementById('tabSearch').classList.toggle('active', isSearch);
+    document.getElementById('tabDash').classList.toggle('active', isDash);
+    document.getElementById('tabAuditLog').classList.toggle('active', isAuditLog);
+
+    if (isDash && !window.__dashLoaded) buildDashboard();
+    if (isAuditLog && !window.__alLoaded) alLoadAllHistory();
+}
+
+/* ─── DASHBOARD ─── */
+const PIE_COLORS = [
+    '#C9A84C','#5C2E26','#6B9E7A','#9A7060','#C4B49A',
+    '#A0522D','#3D7A8A','#8B6914','#4A7A55','#7A3E2E',
+    '#D4A76A','#6B4A3A','#4A8A6A','#B8860B','#556B8A'
+];
+
+function buildDashboard() {
+    window.__dashLoaded = true;
+    const rows = lastResults.map(extractRow);
+
+    if (!rows.length) {
+        document.getElementById('dashContent').innerHTML =
+            '<div class="dash-loading">لا توجد بيانات متاحة — يرجى تحميل الرخص أولاً من تبويب "الرخص المدخلة"</div>';
+        return;
+    }
+
+    // ── إحصاءات ──
+    const currentYear = new Date().getFullYear();
+    const thisYearCount = rows.filter(r => {
+        if (!r.date2) return false;
+        const yr = parseInt((r.date2 || '').replace(/[^0-9\/\-]/g,'').split(/[\/\-]/)[2] || (r.date2||'').slice(-4) || '0');
+        // دعم yyyy أو dd/mm/yyyy
+        const m = r.date2.match(/(\d{4})/g);
+        return m && m.some(y => parseInt(y) === currentYear);
+    }).length;
+
+    const unpaidCount = rows.filter(r => !r.feeDate || r.feeDate === '—' || r.feeDate.trim() === '').length;
+
+    // توزيع البلدات
+    const cityMap = {};
+    rows.forEach(r => {
+        const c = r.city2 || 'غير محدد';
+        cityMap[c] = (cityMap[c] || 0) + 1;
+    });
+    const citySorted = Object.entries(cityMap).sort((a,b) => b[1]-a[1]);
+    const maxCity = citySorted[0]?.[1] || 1;
+
+    // ── HTML ──
+    document.getElementById('dashContent').innerHTML = `
+        <div class="dash-grid">
+            <div class="stat-card">
+                <div class="stat-icon gold">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <div>
+                    <div class="stat-val">${rows.length.toLocaleString('ar')}</div>
+                    <div class="stat-lbl">إجمالي الرخص المدخلة</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div>
+                    <div class="stat-val">${thisYearCount.toLocaleString('ar')}</div>
+                    <div class="stat-lbl">رخصة صادرة هذه السنة (${currentYear})</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </div>
+                <div>
+                    <div class="stat-val">${unpaidCount.toLocaleString('ar')}</div>
+                    <div class="stat-lbl">رخصة موافق عليها ولم تُدفع رسومها</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-charts">
+            <!-- Bar chart: رخص لكل بلدة -->
+            <div class="chart-card">
+                <div class="chart-title">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg>
+                    عدد الرخص حسب البلدة
+                </div>
+                <div class="bar-list" id="cityBarList"></div>
+            </div>
+
+            <!-- Pie chart: نسب البلدات -->
+            <div class="chart-card">
+                <div class="chart-title">
+                    <svg viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                    التوزيع النسبي للبلدات
+                </div>
+                <!-- أزرار تبديل الشكل -->
+                <div class="chart-type-switcher">
+                    <button class="cts-btn active" onclick="switchChartType('pie')" id="cts-pie">
+                        <svg viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                        دائرة
+                    </button>
+                    <button class="cts-btn" onclick="switchChartType('donut')" id="cts-donut">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+                        دونات
+                    </button>
+                    <button class="cts-btn" onclick="switchChartType('treemap')" id="cts-treemap">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="11" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="16" width="8" height="5" rx="1"/></svg>
+                        مربعات
+                    </button>
+                </div>
+                <div id="pieChartWrap">
+                    <div class="pie-wrap">
+                        <svg id="pieChart" width="130" height="130" viewBox="0 0 130 130" style="flex-shrink:0;"></svg>
+                        <div class="pie-legend" id="pieLegend"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    // بناء Bar chart
+    const barList = document.getElementById('cityBarList');
+    citySorted.slice(0, 15).forEach(([city, count]) => {
+        const pct = Math.round(count / maxCity * 100);
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.innerHTML = `
+            <span class="bar-lbl" title="${city}">${city}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <span class="bar-num">${count}</span>
+        `;
+        barList.appendChild(row);
+    });
+
+    // حفظ البيانات للتبديل لاحقاً
+    const total = rows.length || 1;
+    const pieData = citySorted.slice(0, 8);
+    const otherCount = citySorted.slice(8).reduce((s, [,n]) => s + n, 0);
+    if (otherCount > 0) pieData.push(['أخرى', otherCount]);
+    window.__chartData = { pieData, total };
+
+    renderPieOrDonut('pie');
+}
+
+/* ─── ألوان قابلة للتعديل ─── */
+window.__userColors = [...PIE_COLORS];
+
+function getUserColor(i) {
+    return window.__userColors[i % window.__userColors.length];
+}
+
+function onColorChange(i, newColor) {
+    window.__userColors[i] = newColor;
+    // أعد رسم الشارت الحالي
+    const activeBtn = document.querySelector('.cts-btn.active');
+    if (activeBtn) {
+        const type = activeBtn.id.replace('cts-', '');
+        redrawCurrentChart(type);
+    }
+}
+
+function redrawCurrentChart(type) {
+    if (type === 'pie' || type === 'donut') {
+        renderPieOrDonut(type);
+    } else if (type === 'treemap') {
+        renderTreemap();
+    }
+}
+
+/* ─── رسم Pie / Donut ─── */
+function renderPieOrDonut(type) {
+    const { pieData, total } = window.__chartData || { pieData: [], total: 1 };
+    const cx = 65, cy = 65, outerR = 55, innerR = type === 'donut' ? 25 : 0, gap = 0.012;
+    let angle = -Math.PI / 2;
+
+    const svgEl = document.getElementById('pieChart');
+    const legEl = document.getElementById('pieLegend');
+    if (!svgEl || !legEl) return;
+    svgEl.innerHTML = '';
+    legEl.innerHTML = '';
+
+    pieData.forEach(([label, count], i) => {
+        const frac  = count / total;
+        const sweep = frac * 2 * Math.PI - gap;
+        const color = getUserColor(i);
+
+        if (type === 'donut') {
+            const x1o = cx + outerR * Math.cos(angle);
+            const y1o = cy + outerR * Math.sin(angle);
+            const x2o = cx + outerR * Math.cos(angle + sweep);
+            const y2o = cy + outerR * Math.sin(angle + sweep);
+            const x1i = cx + innerR * Math.cos(angle + sweep);
+            const y1i = cy + innerR * Math.sin(angle + sweep);
+            const x2i = cx + innerR * Math.cos(angle);
+            const y2i = cy + innerR * Math.sin(angle);
+            const large = sweep > Math.PI ? 1 : 0;
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d',
+                `M${x1o.toFixed(2)},${y1o.toFixed(2)} A${outerR},${outerR} 0 ${large},1 ${x2o.toFixed(2)},${y2o.toFixed(2)} L${x1i.toFixed(2)},${y1i.toFixed(2)} A${innerR},${innerR} 0 ${large},0 ${x2i.toFixed(2)},${y2i.toFixed(2)} Z`
+            );
+            path.setAttribute('fill', color);
+            path.setAttribute('stroke', '#fff');
+            path.setAttribute('stroke-width', '1.5');
+            svgEl.appendChild(path);
+        } else {
+            const x1 = cx + outerR * Math.cos(angle);
+            const y1 = cy + outerR * Math.sin(angle);
+            const x2 = cx + outerR * Math.cos(angle + sweep);
+            const y2 = cy + outerR * Math.sin(angle + sweep);
+            const large = sweep > Math.PI ? 1 : 0;
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', `M${cx},${cy} L${x1.toFixed(2)},${y1.toFixed(2)} A${outerR},${outerR} 0 ${large},1 ${x2.toFixed(2)},${y2.toFixed(2)} Z`);
+            path.setAttribute('fill', color);
+            path.setAttribute('stroke', '#fff');
+            path.setAttribute('stroke-width', '1.5');
+            svgEl.appendChild(path);
+        }
+
+        const leg = document.createElement('div');
+        leg.className = 'pie-leg-row';
+        leg.innerHTML = `
+            <input type="color" value="${color}" title="غيّر اللون"
+                style="width:16px;height:16px;border:none;border-radius:50%;padding:0;cursor:pointer;background:none;flex-shrink:0;"
+                onchange="onColorChange(${i}, this.value)">
+            <span>${label} — <b style="color:var(--br);font-family:'Cairo',sans-serif">${count}</b></span>`;
+        legEl.appendChild(leg);
+
+        angle += sweep + gap;
+    });
+}
+
+/* ─── رسم Treemap ─── */
+function renderTreemap() {
+    const { pieData, total } = window.__chartData || { pieData: [], total: 1 };
+    const wrap = document.getElementById('pieChartWrap');
+    if (!wrap) return;
+
+    const W = 340, H = 230;
+
+    // رتّب تنازلياً وخصص مساحة لكل عنصر بشكل عادل (square root scaling)
+    const sorted = pieData.map(([label, count], i) => ({
+        label, count, idx: i,
+        color: getUserColor(i),
+        // نستخدم جذر تربيعي عشان ما يسيطر العنصر الكبير
+        weight: Math.sqrt(count)
+    })).sort((a, b) => b.weight - a.weight);
+
+    const totalWeight = sorted.reduce((s, d) => s + d.weight, 0);
+    sorted.forEach(d => d.norm = d.weight / totalWeight);
+
+    // خوارزمية Squarified الصحيحة
+    function squarify(items, x, y, w, h, result) {
+        if (!items.length) return;
+        if (items.length === 1) {
+            result.push({ ...items[0], x, y, w: Math.max(0, w-2), h: Math.max(0, h-2) });
+            return;
+        }
+
+        // اختر الاتجاه بناءً على نسبة الأبعاد
+        const horiz = w >= h;
+        let best = Infinity, row = [], remaining = [...items];
+
+        for (let i = 0; i < items.length; i++) {
+            const candidate = remaining.slice(0, i + 1);
+            const candSum = candidate.reduce((s, d) => s + d.norm, 0);
+            const fixedDim = horiz ? w : h;
+            const varDim = horiz ? h : w;
+            const rowLen = fixedDim * candSum;
+            let worst = 0;
+            candidate.forEach(d => {
+                const cellFixed = rowLen;
+                const cellVar = varDim * (d.norm / candSum);
+                const ratio = Math.max(cellFixed/cellVar, cellVar/cellFixed);
+                worst = Math.max(worst, ratio);
+            });
+
+            if (worst < best) {
+                best = worst;
+                row = candidate;
+            } else {
+                break;
+            }
+        }
+
+        // ارسم الصف
+        const rowSum = row.reduce((s, d) => s + d.norm, 0);
+        if (horiz) {
+            const rowW = w * rowSum;
+            let cy = y;
+            row.forEach(d => {
+                const cellH = h * (d.norm / rowSum);
+                result.push({ ...d, x, y: cy, w: Math.max(0, rowW-2), h: Math.max(0, cellH-2) });
+                cy += cellH;
+            });
+            squarify(remaining.slice(row.length), x + rowW, y, w - rowW, h, result);
+        } else {
+            const rowH = h * rowSum;
+            let cx = x;
+            row.forEach(d => {
+                const cellW = w * (d.norm / rowSum);
+                result.push({ ...d, x: cx, y, w: Math.max(0, cellW-2), h: Math.max(0, rowH-2) });
+                cx += cellW;
+            });
+            squarify(remaining.slice(row.length), x, y + rowH, w, h - rowH, result);
+        }
+    }
+
+    const rects = [];
+    squarify(sorted, 0, 0, W, H, rects);
+
+    let cells = '';
+    rects.forEach(r => {
+        const rw = r.w, rh = r.h;
+        const fontSize = Math.min(12, Math.max(7, Math.min(rw, rh) / 4));
+        const showLabel = rw > 35 && rh > 20;
+        const showCount = rw > 30 && rh > 36;
+        const mx = (r.x + rw/2).toFixed(1), myL = (r.y + rh/2 - (showCount ? 7 : 0)).toFixed(1), myC = (r.y + rh/2 + 9).toFixed(1);
+        cells += `<rect class="tm-cell" x="${r.x.toFixed(1)}" y="${r.y.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="6" fill="${r.color}"/>`;
+        if (showLabel) cells += `<text class="tm-label" x="${mx}" y="${myL}" font-size="${fontSize}">${r.label}</text>`;
+        if (showCount) cells += `<text class="tm-sub" x="${mx}" y="${myC}" font-size="${Math.max(7, fontSize-1)}">${r.count}</text>`;
+    });
+
+    // legend مع color pickers
+    const legendRows = pieData.map(([label, count], i) => {
+        const color = getUserColor(i);
+        return `<div class="pie-leg-row">
+            <input type="color" value="${color}" title="غيّر اللون"
+                style="width:16px;height:16px;border:none;border-radius:50%;padding:0;cursor:pointer;background:none;flex-shrink:0;"
+                onchange="onColorChange(${i}, this.value)">
+            <span>${label} — <b style="color:var(--br);font-family:'Cairo',sans-serif">${count}</b></span>
+        </div>`;
+    }).join('');
+
+    wrap.innerHTML = `
+        <div class="treemap-wrap">
+            <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;">${cells}</svg>
+        </div>
+        <div class="pie-legend" style="margin-top:.7rem;">${legendRows}</div>`;
+}
+
+/* ─── تبديل نوع الشارت ─── */
+function switchChartType(type) {
+    ['pie','donut','treemap'].forEach(t => {
+        const btn = document.getElementById('cts-' + t);
+        if (btn) btn.classList.toggle('active', t === type);
+    });
+
+    const wrap = document.getElementById('pieChartWrap');
+    if (!wrap) return;
+
+    if (type === 'pie' || type === 'donut') {
+        wrap.innerHTML = `
+            <div class="pie-wrap">
+                <svg id="pieChart" width="130" height="130" viewBox="0 0 130 130" style="flex-shrink:0;"></svg>
+                <div class="pie-legend" id="pieLegend"></div>
+            </div>`;
+        renderPieOrDonut(type);
+    } else if (type === 'treemap') {
+        renderTreemap();
+    }
+}
+
+
+/* ════════════════════════════════════════════
+   AUDIT LOG — inline logic
+   ════════════════════════════════════════════ */
+let alAllData = [], alFiltered = [], alPageNum = 1;
+const AL_PG = 30;
+let alSortCol = 'EditDate', alSortDir = 'desc', alExpanded = null;
+let alActiveSearchTerms = [];
+let alFilterRowCount = 0;
+
+const AL_FILTER_TYPES = [
+    { key: 'LicenseID', label: 'رقم الرخصة',    type: 'text', placeholder: 'مثال: 42' },
+    { key: 'EditedBy',  label: 'اسم المستخدم',   type: 'text', placeholder: 'Molg_...' },
+    { key: 'FieldLabel',label: 'الحقل المعدّل',  type: 'text', placeholder: 'اسم الحقل' },
+    { key: 'dateFrom',  label: 'من تاريخ',        type: 'date', placeholder: '' },
+    { key: 'dateTo',    label: 'إلى تاريخ',       type: 'date', placeholder: '' },
+    { key: 'OldValue',  label: 'القيمة القديمة',  type: 'text', placeholder: '' },
+    { key: 'NewValue',  label: 'القيمة الجديدة',  type: 'text', placeholder: '' },
+];
+
+async function alLoadAllHistory() {
+    window.__alLoaded = true;
+    document.getElementById('alTableBody').innerHTML = '<div class="al-loading"><span></span><span></span><span></span></div>';
+    alGlobalQ = '';
+    alColFilters = {};
+    try {
+        const r = await fetch('/api/edit/history');
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const d = await r.json();
+        if (!d.success) throw new Error(d.error || 'فشل في جلب البيانات');
+        alAllData = d.history || [];
+        alFiltered = [...alAllData];
+        alUpdateStats();
+        alRenderTable();
+    } catch(e) {
+        document.getElementById('alTableBody').innerHTML =
+            '<div class="al-no-results-box"><div class="al-no-results-icon">⚠️</div><div class="al-no-results-title">تعذّر الاتصال بالخادم</div></div>';
+    }
+}
+
+function alUpdateStats() {
+    // Stats cards removed — no-op
+}
+
+function alApplyFilters() {
+    const rows = document.querySelectorAll('.al-filter-row');
+    alActiveSearchTerms = [];
+    alFiltered = alAllData.filter(r => {
+        for (const row of rows) {
+            const key = row.querySelector('.al-filter-type-select').value;
+            const val = row.querySelector('.al-filter-input').value.trim();
+            if (!val) continue;
+            if (key==='LicenseID')  { if (String(r.LicenseID) !== val) return false; }
+            else if (key==='EditedBy')  { if (!(r.EditedBy||'').toLowerCase().includes(val.toLowerCase())) return false; }
+            else if (key==='FieldLabel'){ if (!(r.FieldLabel||r.FieldName||'').toLowerCase().includes(val.toLowerCase())) return false; }
+            else if (key==='dateFrom')  { const d=new Date(r.EditDate); if(isNaN(d)||d<new Date(val)) return false; }
+            else if (key==='dateTo')    { const d=new Date(r.EditDate); if(isNaN(d)||d>new Date(val+'T23:59:59')) return false; }
+            else if (key==='OldValue')  { if (!(r.OldValue!=null?String(r.OldValue):'').toLowerCase().includes(val.toLowerCase())) return false; }
+            else if (key==='NewValue')  { if (!(r.NewValue!=null?String(r.NewValue):'').toLowerCase().includes(val.toLowerCase())) return false; }
+        }
+        return true;
+    });
+    rows.forEach(row => {
+        const key = row.querySelector('.al-filter-type-select').value;
+        const val = row.querySelector('.al-filter-input').value.trim();
+        if (val && key!=='dateFrom' && key!=='dateTo') alActiveSearchTerms.push({key, val});
+    });
+    alPageNum = 1; alRenderTable();
+}
+
+function alResetFilters() {
+    alActiveSearchTerms = [];
+    alFiltered = [...alAllData]; alPageNum = 1; alRenderTable();
+}
+
+function alSetSort(col) {
+    alSortDir = alSortCol===col ? (alSortDir==='asc'?'desc':'asc') : 'desc';
+    alSortCol = col;
+    // إعادة بناء الهيكل لتحديث أيقونات الترتيب في الهيدر
+    const tbody = document.getElementById('alResultsTbody');
+    if (tbody) { alUpdateSortHeaders(); }
+    alApplyAndRender();
+}
+
+function alHl(text, key) {
+    if (!alActiveSearchTerms.length) return text;
+    const term = alActiveSearchTerms.find(t => t.key === key);
+    if (!term || !text || text==='—') return text;
+    const esc = term.val.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    return text.replace(new RegExp(`(${esc})`,'gi'),'<span class="al-cell-highlight">$1</span>');
+}
+
+function alFmtDate(d) {
+    if (!d) return '—';
+    const dt = new Date(d);
+    if (isNaN(dt)) return String(d);
+    return dt.toLocaleDateString('ar-PS',{day:'2-digit',month:'2-digit',year:'numeric'})
+           +' '+dt.toLocaleTimeString('ar-PS',{hour:'2-digit',minute:'2-digit'});
+}
+
+function alTrunc(s, max) { if(!s||s==='—')return'—'; return s.length<=max?s:s.substring(0,max)+'…'; }
+
+/* ── حالة البحث في Audit Log ── */
+let alGlobalQ = '';
+let alColFilters = {};
+
+function alOnGlobalSearch(val) {
+    alGlobalQ = val.trim();
+    alPageNum = 1;
+    alApplyAndRender();
+}
+
+function alOnColSearch(key, val) {
+    alColFilters[key] = val.trim();
+    alPageNum = 1;
+    alApplyAndRender();
+}
+
+function alClearAllSearch() {
+    alGlobalQ = '';
+    alColFilters = {};
+    const inp = document.getElementById('alGlobalSearchInp');
+    if (inp) inp.value = '';
+    document.querySelectorAll('.al-col-search-inp').forEach(i => i.value = '');
+    alPageNum = 1;
+    alApplyAndRender();
+}
+
+function alApplyColFilters(rows) {
+    return rows.filter(r => {
+        if (alGlobalQ) {
+            const allText = Object.values(r).join(' ').toLowerCase();
+            if (!allText.includes(alGlobalQ.toLowerCase())) return false;
+        }
+        for (const [key, val] of Object.entries(alColFilters)) {
+            if (!val) continue;
+            let cellVal = '';
+            if (key === 'EditDate') cellVal = alFmtDate(r[key]);
+            else if (key === 'FieldLabel') cellVal = String(r.FieldLabel || r.FieldName || '');
+            else cellVal = String(r[key] != null ? r[key] : '');
+            if (!cellVal.toLowerCase().includes(val.toLowerCase())) return false;
+        }
+        return true;
+    });
+}
+
+function alApplyAndRender() {
+    const sorted = [...alAllData].sort((a,b) => {
+        let av=a[alSortCol]||'', bv=b[alSortCol]||'';
+        if (alSortCol==='LicenseID') return alSortDir==='asc'?Number(av)-Number(bv):Number(bv)-Number(av);
+        if (alSortCol==='EditDate')  return alSortDir==='asc'?new Date(av)-new Date(bv):new Date(bv)-new Date(av);
+        return alSortDir==='asc'?String(av).localeCompare(String(bv),'ar'):String(bv).localeCompare(String(av),'ar');
+    });
+    alFiltered = alApplyColFilters(sorted);
+    alRenderTable();
+}
+
+const AL_COLS = [
+    {key:'HistoryID',  label:'#'},
+    {key:'LicenseID',  label:'رقم الرخصة'},
+    {key:'EditedBy',   label:'المستخدم'},
+    {key:'EditDate',   label:'التاريخ والوقت'},
+    {key:'FieldLabel', label:'الحقل المعدّل'},
+    {key:'OldValue',   label:'القيمة القديمة'},
+    {key:'NewValue',   label:'القيمة الجديدة'},
+];
+
+function alBuildTableShell() {
+    const thHtml = AL_COLS.map(c => {
+        const act = alSortCol===c.key;
+        const icon = act?(alSortDir==='asc'?'▲':'▼'):'⇅';
+        return `<th class="${act?'al-sort-active':''}" onclick="alSetSort('${c.key}')"><span class="sort-icon">${icon}</span>${c.label}</th>`;
+    }).join('');
+
+    const colSearchRow = '<tr class="col-search-row">' + AL_COLS.map(c =>
+        `<th><input class="col-search-inp al-col-search-inp" data-col="${c.key}" type="text"
+            placeholder="🔍" autocomplete="off" onclick="event.stopPropagation()"></th>`
+    ).join('') + '</tr>';
+
+    const tableEl = document.getElementById('alTableBody');
+    tableEl.innerHTML = `
+        <div class="table-head-fixed">
+            <table class="audit-table" id="alHeadTable">
+                <thead>
+                    <tr id="alSortRow">${thHtml}</tr>
+                    ${colSearchRow}
+                </thead>
+            </table>
+        </div>
+        <div class="table-body-scroll">
+            <table class="audit-table"><tbody id="alResultsTbody"></tbody></table>
+        </div>`;
+
+    tableEl.querySelectorAll('.al-col-search-inp').forEach(inp => {
+        inp.addEventListener('input', function() {
+            alOnColSearch(this.dataset.col, this.value);
+        });
+    });
+}
+
+function alUpdateSortHeaders() {
+    const sortRow = document.getElementById('alSortRow');
+    if (!sortRow) return;
+    AL_COLS.forEach((c, i) => {
+        const th = sortRow.children[i];
+        if (!th) return;
+        const active = alSortCol === c.key;
+        th.className = active ? (alSortDir === 'asc' ? 'sort-asc' : 'sort-desc') : '';
+        const icon = th.querySelector('.sort-icon');
+        if (icon) icon.textContent = active ? (alSortDir==='asc'?'▲':'▼') : '⇅';
+    });
+}
+
+function alHlText(text, key) {
+    let t = String(text || '');
+    // highlight بحث عمود
+    const colVal = alColFilters[key];
+    if (colVal) {
+        const esc = colVal.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+        t = t.replace(new RegExp(`(${esc})`,'gi'),'<span class="al-cell-highlight">$1</span>');
+    }
+    // highlight بحث شامل
+    if (alGlobalQ && !colVal) {
+        const esc = alGlobalQ.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+        t = t.replace(new RegExp(`(${esc})`,'gi'),'<span class="al-cell-highlight">$1</span>');
+    }
+    return t;
+}
+
+function alRenderTable() {
+    const sorted = [...alAllData].sort((a,b) => {
+        let av=a[alSortCol]||'', bv=b[alSortCol]||'';
+        if (alSortCol==='LicenseID') return alSortDir==='asc'?Number(av)-Number(bv):Number(bv)-Number(av);
+        if (alSortCol==='EditDate')  return alSortDir==='asc'?new Date(av)-new Date(bv):new Date(bv)-new Date(av);
+        return alSortDir==='asc'?String(av).localeCompare(String(bv),'ar'):String(bv).localeCompare(String(av),'ar');
+    });
+    alFiltered = alApplyColFilters(sorted);
+    const total = alFiltered.length;
+    document.getElementById('alCountBadge').textContent = total.toLocaleString('ar');
+
+    if (!total && !document.getElementById('alResultsTbody')) {
+        document.getElementById('alTableBody').innerHTML =
+            '<div class="al-no-results-box"><div class="al-no-results-icon">🔍</div><div class="al-no-results-title">لا توجد نتائج مطابقة</div></div>';
+        return;
+    }
+
+    // بناء الهيكل مرة واحدة فقط
+    if (!document.getElementById('alResultsTbody')) {
+        alBuildTableShell();
+    }
+    alUpdateSortHeaders();
+
+    const tbody = document.getElementById('alResultsTbody');
+    if (!total) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--tsoft);">لا توجد نتائج مطابقة</td></tr>`;
+        // update pagination
+        const pg = document.getElementById('alPaginationWrap');
+        if (pg) pg.innerHTML = '';
+        return;
+    }
+
+    const page = alFiltered.slice((alPageNum-1)*AL_PG, alPageNum*AL_PG);
+    const tbHtml = page.map((row,i) => {
+        const idx = (alPageNum-1)*AL_PG+i;
+        const oldVal = row.OldValue!=null?String(row.OldValue):'—';
+        const newVal = row.NewValue!=null?String(row.NewValue):'—';
+        const fieldLbl = row.FieldLabel||row.FieldName||'—';
+        const licId = String(row.LicenseID||'—');
+        const dateStr = alFmtDate(row.EditDate);
+        return `
+        <tr onclick="alToggleDetail(${idx})" data-idx="${idx}">
+            <td class="al-cell-id">${row.HistoryID||idx+1}</td>
+            <td class="al-cell-lic">${alHlText(licId,'LicenseID')}</td>
+            <td><div class="al-cell-user"><span class="al-cell-uname">${alHlText(row.EditedBy||'—','EditedBy')}</span></div></td>
+            <td class="al-cell-date">${alHlText(dateStr,'EditDate')}</td>
+            <td><span class="al-cell-field" title="${fieldLbl}">${alHlText(alTrunc(fieldLbl,22),'FieldLabel')}</span></td>
+            <td class="al-cell-old" title="${oldVal}">${alHlText(alTrunc(oldVal,20),'OldValue')}</td>
+            <td class="al-cell-new" title="${newVal}">${alHlText(alTrunc(newVal,20),'NewValue')}</td>
+        </tr>
+        <tr class="al-row-detail" id="aldet-${idx}">
+            <td colspan="7">
+                <div class="al-detail-inner">
+                    <div class="al-detail-block"><div class="al-detail-lbl">رقم الرخصة</div><div class="al-detail-val">${row.LicenseID||'—'}</div></div>
+                    <div class="al-detail-block"><div class="al-detail-lbl">المستخدم المحرر</div><div class="al-detail-val">${row.EditedBy||'—'}</div></div>
+                    <div class="al-detail-block"><div class="al-detail-lbl">التاريخ والوقت</div><div class="al-detail-val">${dateStr}</div></div>
+                    <div class="al-detail-block"><div class="al-detail-lbl">الحقل المعدّل</div><div class="al-detail-val">${fieldLbl}</div></div>
+                    <div class="al-detail-block"><div class="al-detail-lbl">القيمة القديمة</div><div class="al-detail-val old">${oldVal}</div></div>
+                    <div class="al-detail-block"><div class="al-detail-lbl">القيمة الجديدة</div><div class="al-detail-val new">${newVal}</div></div>
+                </div>
+            </td>
+        </tr>`;
+    }).join('');
+    tbody.innerHTML = tbHtml;
+
+    // pagination
+    const totalPages = Math.ceil(total/AL_PG);
+    let pgWrap = document.getElementById('alPaginationWrap');
+    if (!pgWrap) {
+        pgWrap = document.createElement('div');
+        pgWrap.id = 'alPaginationWrap';
+        document.getElementById('alTableBody').appendChild(pgWrap);
+    }
+    pgWrap.innerHTML = totalPages > 1 ? `<div class="al-pagination">${alBuildPg(totalPages)}</div>` : '';
+}
+
+function alBuildPg(total) {
+    let h = `<button class="al-pg-btn ${alPageNum===1?'al-pg-dis':''}" onclick="alGoPage(${alPageNum-1})">‹</button>`;
+    let pages = [];
+    if(total<=7){for(let i=1;i<=total;i++)pages.push(i);}
+    else{
+        pages=[1,2];
+        if(alPageNum>4)pages.push('…');
+        for(let i=Math.max(3,alPageNum-1);i<=Math.min(total-2,alPageNum+1);i++)pages.push(i);
+        if(alPageNum<total-3)pages.push('…');
+        pages.push(total-1,total);
+    }
+    pages.forEach(p=>{
+        if(p==='…')h+=`<span class="al-pg-info">…</span>`;
+        else h+=`<button class="al-pg-btn ${p===alPageNum?'al-pg-active':''}" onclick="alGoPage(${p})">${p}</button>`;
+    });
+    h+=`<button class="al-pg-btn ${alPageNum===total?'al-pg-dis':''}" onclick="alGoPage(${alPageNum+1})">›</button>`;
+    h+=`<span class="al-pg-info">${alPageNum}/${total}</span>`;
+    return h;
+}
+
+function alGoPage(n) { alPageNum=n; alExpanded=null; alApplyAndRender(); }
+
+function alToggleDetail(idx) {
+    const det = document.getElementById(`aldet-${idx}`);
+    if (!det) return;
+    if (alExpanded!==null && alExpanded!==idx) {
+        const prev = document.getElementById(`aldet-${alExpanded}`);
+        if (prev) prev.classList.remove('open');
+    }
+    det.classList.toggle('open');
+    alExpanded = det.classList.contains('open') ? idx : null;
+}
+
+function alExportCSV() {
+    if (!alFiltered.length) return;
+    const hdrs = ['رقم السجل','رقم الرخصة','المستخدم','التاريخ','الحقل','القيمة القديمة','القيمة الجديدة'];
+    const rows = alFiltered.map(r=>
+        [r.HistoryID,r.LicenseID,r.EditedBy,r.EditDate,r.FieldLabel||r.FieldName,r.OldValue,r.NewValue]
+        .map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(','));
+    const a = Object.assign(document.createElement('a'),{
+        href: URL.createObjectURL(new Blob(['\uFEFF'+[hdrs.join(','),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'})),
+        download: `audit-${new Date().toISOString().slice(0,10)}.csv`
+    });
+    a.click();
+}
+
+function alBuildTypeOptions(selectedKey) {
+    return AL_FILTER_TYPES.map(ft =>
+        `<option value="${ft.key}" ${ft.key===selectedKey?'selected':''}>${ft.label}</option>`
+    ).join('');
+}
+
+function alAddFilterRow(selectedKey) {
+    selectedKey = selectedKey || AL_FILTER_TYPES[0].key;
+    const id = ++alFilterRowCount;
+    const ft = AL_FILTER_TYPES.find(f=>f.key===selectedKey) || AL_FILTER_TYPES[0];
+    const inputType = ft.type==='date'?'date':'text';
+    const row = document.createElement('div');
+    row.className = 'al-filter-row';
+    row.dataset.rid = id;
+    row.innerHTML = `
+        <select class="al-filter-type-select" onchange="alOnTypeChange(${id}, this)">
+            ${alBuildTypeOptions(selectedKey)}
+        </select>
+        <div class="al-filter-value-wrap">
+            <input type="${inputType}" class="al-filter-input" id="alfv-${id}" placeholder="${ft.placeholder||''}"
+                   onkeydown="if(event.key==='Enter')alApplyFilters()">
+        </div>
+        <button class="al-btn-remove-row" onclick="alRemoveFilterRow(${id})" title="حذف">×</button>`;
+    document.getElementById('alFilterRows').appendChild(row);
+}
+
+function alOnTypeChange(id, sel) {
+    const key = sel.value;
+    const ft = AL_FILTER_TYPES.find(f=>f.key===key) || AL_FILTER_TYPES[0];
+    const wrap = sel.parentElement.querySelector('.al-filter-value-wrap');
+    const inputType = ft.type==='date'?'date':'text';
+    wrap.innerHTML = `<input type="${inputType}" class="al-filter-input" id="alfv-${id}"
+        placeholder="${ft.placeholder||''}" onkeydown="if(event.key==='Enter')alApplyFilters()">`;
+}
+
+function alRemoveFilterRow(id) {
+    const row = document.querySelector(`.al-filter-row[data-rid="${id}"]`);
+    if (row) row.remove();
+    if (document.querySelectorAll('.al-filter-row').length===0) alAddFilterRow();
+}
+
+
+
+/* ══════════════════════════════════════════ */
+
+window.addEventListener('DOMContentLoaded', () => {
+    loadAllLicenses();
+
+    // زر البحث في الهيدر — scroll للبحث
+    const fab = document.getElementById('srchFab');
+    if (fab) fab.addEventListener('click', () => {
+        document.getElementById('globalSearchInp').focus();
+        document.querySelector('.inline-search-bar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+});
+
+
+</script>
+
+<!-- Tooltip -->
+<div id="ricTooltip" style="
+    position: fixed;
+    background: #3D1F1A;
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-size: .72rem;
+    font-weight: 700;
+    padding: .25rem .6rem;
+    border-radius: 5px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 99999;
+    display: none;
+    transform: translateX(-50%);
+"></div>
+<script>
+(function(){
+    const tip = document.getElementById('ricTooltip');
+    document.addEventListener('mouseover', function(e){
+        const btn = e.target.closest('.ric[data-tip]');
+        if(!btn) return;
+        const rect = btn.getBoundingClientRect();
+        tip.textContent = btn.getAttribute('data-tip');
+        tip.style.display = 'block';
+        tip.style.left = (rect.left + rect.width/2) + 'px';
+        tip.style.top  = (rect.top - 30) + 'px';
+    });
+    document.addEventListener('mouseout', function(e){
+        if(!e.target.closest('.ric[data-tip]')) return;
+        tip.style.display = 'none';
+    });
+})();
+</script>
+</body>
+</html>

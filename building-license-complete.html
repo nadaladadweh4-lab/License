@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام رخص البناء الإلكتروني</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* CSS Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --bg-gray: #f9fafb;
+            --bg-white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .main-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            padding: 25px 0;
+            box-shadow: var(--shadow-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header-brand {
+            flex-shrink: 0;
+        }
+
+        .header-logo {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .header-text-center {
+            flex: 1;
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 40px;
+        }
+
+        /* Section Styles */
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .section-icon {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .subsection-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            background: var(--bg-gray);
+            border-right: 4px solid var(--primary-color);
+            border-radius: var(--radius-sm);
+        }
+
+        .section-divider {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to left, transparent, var(--border-color), transparent);
+            margin: 40px 0;
+        }
+
+        /* Form Grids */
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .form-label.required::after {
+            content: ' *';
+            color: var(--danger-color);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: var(--bg-white);
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Community Info Box */
+        .community-info-box {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 2px solid #10b981;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .community-details h3 {
+            color: #065f46;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #047857;
+        }
+
+        .info-value {
+            font-weight: 700;
+            color: #065f46;
+        }
+
+        /* Elements List */
+        .elements-list {
+            margin-top: 20px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--bg-gray);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            border: 2px dashed var(--border-color);
+        }
+
+        .element-card {
+            background: var(--bg-white);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .element-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .element-info {
+            flex: 1;
+        }
+
+        .element-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .element-details {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .element-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-delete {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        /* Calculated Ratios */
+        .calculated-ratios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .ratio-card {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border: 2px solid var(--primary-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .ratio-label {
+            display: block;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        .ratio-value {
+            display: block;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e3a8a;
+        }
+
+        /* Data Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: var(--bg-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .data-table thead {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table th {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .data-table tbody tr:hover {
+            background: var(--bg-gray);
+        }
+
+        /* Checkbox Grid */
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: var(--bg-gray);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .checkbox-item:hover {
+            border-color: var(--primary-color);
+            background: #eff6ff;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            flex: 1;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--bg-gray);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+            border-color: #d1d5db;
+        }
+
+        .btn-add-element,
+        .btn-add-violation {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-add-element:hover,
+        .btn-add-violation:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            max-width: 500px;
+            width: 100%;
+            box-shadow: var(--shadow-lg);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 25px;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--danger-color);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-footer {
+            padding: 25px;
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background: #fef2f2;
+            border: 2px solid #fca5a5;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .alert-box.hidden {
+            display: none;
+        }
+
+        .alert-icon {
+            font-size: 2rem;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #991b1b;
+            margin-bottom: 10px;
+        }
+
+        .alert-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .alert-box li {
+            padding: 8px 0;
+            color: #7f1d1d;
+            font-weight: 500;
+        }
+
+        /* Status Message */
+        .status-message {
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-top: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .status-message.hidden {
+            display: none;
+        }
+
+        .status-message.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid #10b981;
+        }
+
+        .status-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #ef4444;
+        }
+
+        /* Fees Section */
+        .fees-section {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px solid #f59e0b;
+            border-radius: var(--radius-lg);
+            padding: 30px;
+        }
+
+        .fees-input-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .fee-row {
+            display: grid;
+            grid-template-columns: auto 1fr auto 1fr;
+            gap: 15px;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: var(--radius-md);
+        }
+
+        .fee-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .fee-date,
+        .fee-receipt {
+            padding: 10px 14px;
+        }
+
+        /* Violation Section */
+        .violation-section {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 2px solid var(--danger-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+        }
+
+        /* Setback Hints */
+        .setback-hint {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 1.5rem;
+            }
+
+            .main-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .form-grid-2,
+            .form-grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .header-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .fee-row {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        .input-hint {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .status-placeholder {
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 20px;
+        }
+        
+        /* رسوم ثابتة - تصميم جديد */
+        .fee-item {
+            flex: 1;
+            min-width: 150px;
+            max-width: 200px;
+            margin: 0 5px;
+        }
+        
+        .fee-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .fee-card:hover {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #eef2ff 0%, #bfdbfe 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(102, 126, 234, 0.1);
+        }
+        
+        .fee-card input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+        
+        .fee-card label {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            width: 100%;
+        }
+        
+        .fee-name {
+            font-weight: 700;
+            color: #1f2937;
+            font-size: 0.9rem;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .fee-amount {
+            font-weight: 800;
+            color: #800020;
+            font-size: 1.1rem;
+            background: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #fecaca;
+        }
+        
+        .fee-card input[type="checkbox"]:checked + label .fee-card {
+            border-color: #10b981;
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        }
+        
+        .fee-card input[type="checkbox"]:checked + label {
+            color: #065f46;
+        }
+        
+        /* ترتيب في صف واحد */
+        .fees-row {
+            display: flex !important;
+            flex-direction: row;
+            align-items: stretch;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        /* للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .fee-item {
+                min-width: 120px;
+                max-width: 140px;
+                margin: 5px;
+            }
+            
+            .fee-card {
+                padding: 12px;
+            }
+            
+            .fee-name {
+                font-size: 0.85rem;
+            }
+            
+            .fee-amount {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .fee-item {
+                min-width: 100px;
+                max-width: 120px;
+            }
+            
+            .fee-card {
+                padding: 10px;
+            }
+            
+            .fee-name {
+                font-size: 0.8rem;
+            }
+            
+            .fee-amount {
+                font-size: 0.9rem;
+                padding: 3px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="header-flex">
+                <div class="header-brand">
+                    <img src="logo.png" alt="شعار الوزارة" class="header-logo" onerror="this.style.display='none'">
+                </div>
+                <div class="header-text-center">
+                    <h1 class="main-title">نظام رخص البناء الإلكتروني</h1>
+                </div>
+                <button class="btn-logout" id="btnLogout" type="button">
+                    <span>🚪</span> تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="form-card">
+
+            <!-- القسم الأول: معلومات حساب الرخصة -->
+            <section class="form-section">
+                <div class="section-header">
+                    <span class="section-icon"><i data-lucide="calculator"></i></span>
+                    <h2 class="section-title">القسم الأول: معلومات حساب الرخصة</h2>
+                </div>
+
+                <!-- تصنيف الهيئة المحلية -->
+                <div class="subsection-title">تصنيف الهيئة المحلية</div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label required">البلدة</label>
+                        <select id="community" class="form-select" required>
+                            <option value="">-- اختر البلدة --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">المحافظة</label>
+                        <select id="governorate" class="form-select" required>
+                            <option value="">-- اختر المحافظة --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="communityInfo" class="community-info-box" style="display: none;">
+                    <div class="community-details">
+                        <h3>معلومات البلدة</h3>
+                        <div class="info-row">
+                            <span class="info-label">التصنيف:</span>
+                            <span class="info-value" id="communityClassification">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">النسبة المطبقة:</span>
+                            <span class="info-value" id="communityRate">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محددات الواجهة -->
+                <div class="subsection-title" style="margin-top: 25px;">محددات الواجهة</div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label required">نوع الاستعمال</label>
+                        <select id="usageType" class="form-select" required>
+                            <option value="">-- جاري تحميل الأنواع... --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">نوع الإجراء</label>
+                        <select id="procedureType" class="form-select" required>
+                            <option value="">-- اختر نوع الإجراء --</option>
+                            <option value="ترخيص بناء جديد">ترخيص بناء جديد</option>
+                            <option value="إضافة بناء">إضافة بناء</option>
+                            <option value="ترخيص سور">ترخيص سور</option>
+                            <option value="ترخيص بركة سباحة">ترخيص بركة سباحة</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- عناصر البناء -->
+                <div class="subsection-title" style="margin-top: 25px; display: flex; justify-content: space-between; align-items: center;">
+                    <span>🏗️ عناصر البناء</span>
+                    <button class="btn-add-element" id="btnAddElement" type="button">
+                        <span>➕</span> إضافة عنصر
+                    </button>
+                </div>
+                <div id="elementsContainer" class="elements-list">
+                    <div class="empty-state">
+                        <p>لم يتم إضافة أي عناصر بعد. اضغط على "إضافة عنصر" لإضافة عناصر البناء.</p>
+                    </div>
+                </div>
+                <div class="calculated-ratios" id="ratiosDisplay" style="display: none;">
+                    <div class="ratio-card">
+                        <span class="ratio-label">النسبة المئوية السطحية:</span>
+                        <span class="ratio-value" id="buildingCoverageRatio">0%</span>
+                    </div>
+                    <div class="ratio-card">
+                        <span class="ratio-label">النسبة الطابقية المنفذة:</span>
+                        <span class="ratio-value" id="floorAreaRatio">0%</span>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- القسم الثاني: معلومات طباعة الرخصة -->
+            <section class="form-section">
+                <div class="section-header">
+                    <span class="section-icon"><i data-lucide="printer"></i></span>
+                    <h2 class="section-title">القسم الثاني: معلومات طباعة الرخصة</h2>
+                </div>
+                <div class="form-grid-4">
+                    <div class="form-group">
+                        <label class="form-label required">تاريخ إصدار الترخيص</label>
+                        <input type="date" id="licenseIssueDate" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">صدق بجلسة رقم</label>
+                        <input type="number" id="sessionNumber" class="form-input" placeholder="رقم الجلسة" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">بتاريخ</label>
+                        <input type="date" id="sessionDate" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">رقم الملف</label>
+                        <input type="text" id="fileNumber" class="form-input" placeholder="رقم الملف" required>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- القسم الثالث: بيانات الموقع -->
+            <section class="form-section">
+                <div class="section-header">
+                    <span class="section-icon"><i data-lucide="map-pin"></i></span>
+                    <h2 class="section-title">القسم الثالث: بيانات الموقع</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>المحافظة</th>
+                            <th>المدينة / القرية</th>
+                            <th>الحي</th>
+                            <th>رقم القطعة</th>
+                            <th>رقم الحوض</th>
+                            <th>مساحة القطعة (م²)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="text" id="location_governorate" class="form-input"></td>
+                            <td><input type="text" id="location_city" class="form-input"></td>
+                            <td><input type="text" id="location_district" class="form-input"></td>
+                            <td><input type="text" id="location_parcel" class="form-input"></td>
+                            <td><input type="text" id="location_basin" class="form-input"></td>
+                            <td><input type="number" id="location_area" class="form-input" step="0.01"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- القسم الرابع: بيانات صاحب الطلب -->
+            <section class="form-section">
+                <div class="section-header">
+                    <span class="section-icon"><i data-lucide="user"></i></span>
+                    <h2 class="section-title">القسم الرابع: بيانات صاحب الطلب</h2>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label required">الاسم</label>
+                        <input type="text" id="applicant_name" class="form-input" placeholder="الاسم الكامل" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">رقم الهوية</label>
+                        <input type="text" id="applicant_id" class="form-input" placeholder="رقم الهوية" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم الهاتف</label>
+                        <input type="tel" id="applicant_phone" class="form-input" placeholder="رقم الهاتف">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">العنوان</label>
+                        <input type="text" id="applicant_address" class="form-input" placeholder="العنوان">
+                    </div>
+                </div>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- القسم الخامس: الشروط -->
+            <section class="form-section">
+                <div class="section-header">
+                    <span class="section-icon"><i data-lucide="file-text"></i></span>
+                    <h2 class="section-title">القسم الخامس: الشروط</h2>
+                </div>
+                <div class="subsection-title">الشروط العامة</div>
+                <div class="checkbox-grid">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="condition_plans" checked>
+                        <label for="condition_plans">التقيد بالمخططات المصدقة</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="condition_supervision" checked>
+                        <label for="condition_supervision">وجود مهندس مشرف على الموقع</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="condition_safety" checked>
+                        <label for="condition_safety">توفير وسائل السلامة</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="condition_inspection" checked>
+                        <label for="condition_inspection">السماح بالتفتيش على أعمال البناء</label>
+                    </div>
+                </div>
+
+                <div class="subsection-title" style="margin-top: 25px;">شروط إضافية حسب نوع الاستعمال</div>
+                <div id="usageConditions" style="margin-top: 15px;">
+                    <div class="empty-state">
+                        <p>
+                            سيتم عرض الشروط الإضافية عند اختيار نوع الاستعمال
+                        </p>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label class="form-label">الشروط الخاصة</label>
+                        <textarea id="specialConditionsText" class="form-textarea" rows="4" placeholder="اكتب الشروط الخاصة بموجب القرار"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- قسم الارتدادات -->
+            <section class="form-section" id="setbacksSection" style="display: none;">
+                <div class="section-header">
+                    <span class="section-icon"><i data-lucide="ruler"></i></span>
+                    <h2 class="section-title">الارتدادات المنفذة فعلياً</h2>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">الارتداد الأمامي (م)</label>
+                        <input type="number" id="frontSetback" class="form-input" step="0.01" value="0">
+                        <span class="setback-hint" id="frontSetbackHint"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الارتداد الجانبي الأول (م)</label>
+                        <input type="number" id="sideSetback1" class="form-input" step="0.01" value="0">
+                        <span class="setback-hint" id="sideSetback1Hint"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الارتداد الجانبي الثاني (م)</label>
+                        <input type="number" id="sideSetback2" class="form-input" step="0.01" value="0">
+                        <span class="setback-hint" id="sideSetback2Hint"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الارتداد الخلفي (م)</label>
+                        <input type="number" id="rearSetback" class="form-input" step="0.01" value="0">
+                        <span class="setback-hint" id="rearSetbackHint"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الرسوم الثابتة -->
+            <section class="form-section">
+                <div class="section-header">
+                    <span class="section-icon"><i data-lucide="scale"></i></span>
+                    <h2 class="section-title">الرسوم الثابتة المقررة</h2>
+                </div>
+                <div id="fixedFeesContainer" class="fees-row">
+                    <p id="feesPlaceholder" class="status-placeholder">يرجى اختيار نوع الاستعمال أولاً لعرض الرسوم...</p>
+                </div>
+            </section>
+
+            <!-- قسم التجاوزات -->
+            <section class="form-section violation-section" id="violationFeesSection" style="display: none;">
+                <div class="section-header">
+                    <span class="section-icon"><i data-lucide="alert-triangle"></i></span>
+                    <h2 class="section-title">رسوم التجاوزات والمخالفات</h2>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">نوع التجاوز</label>
+                        <select id="violationType" class="form-select">
+                            <option value="">-- جاري تحميل أنواع التجاوزات... --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الكمية المستحقة</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="number" id="violationQty" class="form-input" placeholder="0.00">
+                            <button type="button" id="btnAddViolation" class="btn-add-violation">إضافة +</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="violationsDisplayList" class="elements-list" style="margin-top: 20px;"></div>
+            </section>
+
+            <!-- القسم السادس: الرسوم المالية -->
+            <section class="form-section fees-section">
+                <div class="section-header">
+                    <span class="section-icon"><i data-lucide="credit-card"></i></span>
+                    <h2 class="section-title">القسم السادس: الرسوم المالية</h2>
+                </div>
+                <div class="fees-input-grid">
+                    <div class="fee-row">
+                        <label class="fee-label">رسوم (غير مستردة) بتاريخ:</label>
+                        <input type="date" id="nonRefundableFeeDate" class="form-input fee-date">
+                        <label class="fee-label">بموجب وصل رقم:</label>
+                        <input type="text" id="nonRefundableReceiptNumber" class="form-input fee-receipt" placeholder="رقم الوصل">
+                    </div>
+                    <div class="fee-row">
+                        <label class="fee-label">دفعت بقية رسوم البناء بتاريخ:</label>
+                        <input type="date" id="remainingFeeDate" class="form-input fee-date">
+                        <label class="fee-label">بموجب وصل رقم:</label>
+                        <input type="text" id="remainingReceiptNumber" class="form-input fee-receipt" placeholder="رقم الوصل">
+                    </div>
+                </div>
+            </section>
+
+            <div id="violationsAlert" class="alert-box hidden">
+                <div class="alert-icon">⚠️</div>
+                <div class="alert-content">
+                    <h3 class="alert-title">تنبيهات المخالفات</h3>
+                    <ul id="violationsList"></ul>
+                </div>
+            </div>
+
+            <!-- أزرار الإجراءات -->
+            <div class="action-buttons">
+                <button class="btn btn-secondary" id="btnReset" type="button">
+                    <span>🔄</span> إعادة تعيين
+                </button>
+                <button class="btn btn-primary" id="btnSave" type="button">
+                    <span>💾</span> حفظ البيانات
+                </button>
+                <button class="btn btn-primary" id="btnCalculate" type="button">
+                    <span>📊</span> معالجة البيانات وتوليد الرخصة
+                </button>
+            </div>
+
+            <div id="statusMessage" class="status-message hidden"></div>
+        </div>
+    </main>
+
+    <!-- Modal إضافة عنصر بناء -->
+    <div id="addElementModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة عنصر بناء</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label required">اختر نوع العنصر</label>
+                    <select id="elementType" class="form-select">
+                        <option value="">-- اختر العنصر --</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-top: 20px;">
+                    <label class="form-label required">المساحة / الطول</label>
+                    <input type="number" id="elementValue" class="form-input" placeholder="أدخل القيمة" step="0.01">
+                    <small class="input-hint" id="elementUnit" style="display: block; margin-top: 5px;">م²</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelAdd" type="button">إلغاء</button>
+                <button class="btn btn-primary" id="confirmAdd" type="button">إضافة</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        // ====== إدارة الرسوم الثابتة ======
+        function initializeFixedFees() {
+            const usageTypeSelect = document.getElementById('usageType');
+            const fixedFeesContainer = document.getElementById('fixedFeesContainer');
+            const feesPlaceholder = document.getElementById('feesPlaceholder');
+            
+            if (!usageTypeSelect || !fixedFeesContainer) return;
+            
+            // خيارات الرسوم الثابتة
+            const fixedFees = [
+                { id: 'fee_registration', label: 'رسم تسجيل', amount: '50' },
+                { id: 'fee_site_plan', label: 'مخطط موقع', amount: '100' },
+                { id: 'fee_subdivision', label: 'رسم إفراز', amount: '75' },
+                { id: 'fee_inspection', label: 'رسم كشف', amount: '25' }
+            ];
+            
+            // إخفاء النص الإرشادي عند اختيار نوع الاستعمال
+            usageTypeSelect.addEventListener('change', function() {
+                if (this.value && this.value !== '') {
+                    if (feesPlaceholder) {
+                        feesPlaceholder.style.display = 'none';
+                    }
+                    // إظهار خيارات الرسوم إذا لم تكن موجودة
+                    if (fixedFeesContainer.children.length === 1 && fixedFeesContainer.children[0].id === 'feesPlaceholder') {
+                        renderFixedFees(fixedFees);
+                    }
+                } else {
+                    if (feesPlaceholder) {
+                        feesPlaceholder.style.display = 'block';
+                    }
+                    // إخفاء خيارات الرسوم
+                    const feeItems = fixedFeesContainer.querySelectorAll('.fee-item');
+                    feeItems.forEach(item => item.style.display = 'none');
+                }
+            });
+            
+            // دالة لعرض خيارات الرسوم
+            function renderFixedFees(fees) {
+                // مسح المحتوى القديم (ما عدا الـ placeholder)
+                const existingItems = fixedFeesContainer.querySelectorAll('.fee-item');
+                existingItems.forEach(item => item.remove());
+                
+                // إنشاء عناصر الرسوم
+                fees.forEach(fee => {
+                    const feeItem = document.createElement('div');
+                    feeItem.className = 'fee-item';
+                    feeItem.innerHTML = `
+                        <div class="fee-card">
+                            <input type="checkbox" id="${fee.id}" name="fixedFee" value="${fee.amount}">
+                            <label for="${fee.id}">
+                                <span class="fee-name">${fee.label}</span>
+                                <span class="fee-amount">${fee.amount} دينار</span>
+                            </label>
+                        </div>
+                    `;
+                    fixedFeesContainer.appendChild(feeItem);
+                });
+            }
+            
+            // إضافة مستمع للاختيار لأي من خيارات الرسوم
+            fixedFeesContainer.addEventListener('change', function(e) {
+                if (e.target.type === 'checkbox') {
+                    // التأكد من إخفاء النص الإرشادي عند اختيار أي رسوم
+                    if (feesPlaceholder && feesPlaceholder.style.display !== 'none') {
+                        feesPlaceholder.style.display = 'none';
+                    }
+                }
+            });
+        }
+        
+        // ====== إدارة الارتدادات ======
+        function initializeSetbacks() {
+            const usageTypeSelect = document.getElementById('usageType');
+            const setbacksSection = document.getElementById('setbacksSection');
+            const frontSetback = document.getElementById('frontSetback');
+            const sideSetback1 = document.getElementById('sideSetback1');
+            const sideSetback2 = document.getElementById('sideSetback2');
+            const rearSetback = document.getElementById('rearSetback');
+            
+            if (!usageTypeSelect || !setbacksSection) return;
+            
+            usageTypeSelect.addEventListener('change', function() {
+                if (this.value && this.value !== '') {
+                    setbacksSection.style.display = 'block';
+                    updateSetbackHints(this.value);
+                } else {
+                    setbacksSection.style.display = 'none';
+                }
+            });
+            
+            function updateSetbackHints(usageType) {
+                const hints = {
+                    'سكني': { front: '3 م', side: '2 م', rear: '3 م' },
+                    'تجاري': { front: '5 م', side: '3 م', rear: '4 م' },
+                    'صناعي': { front: '6 م', side: '4 م', rear: '5 م' },
+                    'زراعي': { front: '2 م', side: '1.5 م', rear: '2 م' }
+                };
+                
+                const hint = hints[usageType] || { front: 'متغير', side: 'متغير', rear: 'متغير' };
+                
+                document.getElementById('frontSetbackHint').textContent = `الحد الأدنى: ${hint.front}`;
+                document.getElementById('sideSetback1Hint').textContent = `الحد الأدنى: ${hint.side}`;
+                document.getElementById('sideSetback2Hint').textContent = `الحد الأدنى: ${hint.side}`;
+                document.getElementById('rearSetbackHint').textContent = `الحد الأدنى: ${hint.rear}`;
+            }
+        }
+        
+        // ====== إدارة الشروط الإضافية ======
+        function initializeUsageConditions() {
+            const usageTypeSelect = document.getElementById('usageType');
+            const usageConditions = document.getElementById('usageConditions');
+            
+            if (!usageTypeSelect || !usageConditions) return;
+            
+            usageTypeSelect.addEventListener('change', function() {
+                if (this.value && this.value !== '') {
+                    renderUsageConditions(this.value);
+                } else {
+                    usageConditions.innerHTML = `
+                        <div class="empty-state">
+                            <p>سيتم عرض الشروط الإضافية عند اختيار نوع الاستعمال</p>
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label class="form-label">الشروط الخاصة</label>
+                            <textarea id="specialConditionsText" class="form-textarea" rows="4" placeholder="اكتب الشروط الخاصة بموجب القرار"></textarea>
+                        </div>
+                    `;
+                }
+            });
+            
+            function renderUsageConditions(usageType) {
+                const conditions = {
+                    'سكني': [
+                        'عدم تجاوز نسبة البناء المسموح بها',
+                        'الالتزام بارتفاعات المباني المحددة',
+                        'التأكد من توفر وسائل الإطفاء'
+                    ],
+                    'تجاري': [
+                        'توفير مواقف سيارات كافية',
+                        'الالتزام بمواصفات الواجهات التجارية',
+                        'توفير مخارج طوارئ مناسبة'
+                    ],
+                    'صناعي': [
+                        'الالتزام بمسافات الأمان من المناطق السكنية',
+                        'توفير معالجات للمخلفات الصناعية',
+                        'التأكد من توفر وسائل السلامة الصناعية'
+                    ]
+                };
+                
+                const conditionList = conditions[usageType] || ['الشروط حسب الأنظمة المعمول بها'];
+                
+                let html = `
+                    <div class="checkbox-grid">
+                `;
+                
+                conditionList.forEach((condition, index) => {
+                    html += `
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="condition_${index}" checked>
+                            <label for="condition_${index}">${condition}</label>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                    </div>
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label class="form-label">الشروط الخاصة</label>
+                        <textarea id="specialConditionsText" class="form-textarea" rows="4" placeholder="اكتب الشروط الخاصة بموجب القرار"></textarea>
+                    </div>
+                `;
+                
+                usageConditions.innerHTML = html;
+            }
+        }
+        
+        // ====== إدارة التجاوزات ======
+        function initializeViolations() {
+            const violationType = document.getElementById('violationType');
+            const violationQty = document.getElementById('violationQty');
+            const btnAddViolation = document.getElementById('btnAddViolation');
+            const violationsDisplayList = document.getElementById('violationsDisplayList');
+            const violationsAlert = document.getElementById('violationsAlert');
+            const violationsList = document.getElementById('violationsList');
+            
+            if (!violationType || !violationQty || !btnAddViolation || !violationsDisplayList) return;
+            
+            // تحميل أنواع التجاوزات
+            const violationTypes = [
+                { value: 'exceed_height', label: 'تجاوز الارتفاع المسموح' },
+                { value: 'exceed_area', label: 'تجاوز المساحة المسموحة' },
+                { value: 'setback_violation', label: 'مخالفة الارتدادات' },
+                { value: 'unauthorized_construction', label: 'بناء غير مرخص' }
+            ];
+            
+            violationType.innerHTML = '<option value="">-- اختر نوع التجاوز --</option>';
+            violationTypes.forEach(v => {
+                const option = document.createElement('option');
+                option.value = v.value;
+                option.textContent = v.label;
+                violationType.appendChild(option);
+            });
+            
+            btnAddViolation.addEventListener('click', function() {
+                if (!violationType.value || !violationQty.value) {
+                    alert('يرجى اختيار نوع التجاوز وتحديد الكمية');
+                    return;
+                }
+                
+                const violationItem = document.createElement('div');
+                violationItem.className = 'element-card';
+                violationItem.innerHTML = `
+                    <div class="element-info">
+                        <div class="element-name">${violationType.options[violationType.selectedIndex].text}</div>
+                        <div class="element-details">الكمية: ${violationQty.value} وحدة</div>
+                    </div>
+                    <div class="element-actions">
+                        <button type="button" class="btn-delete" onclick="this.closest('.element-card').remove()">حذف</button>
+                    </div>
+                `;
+                
+                violationsDisplayList.appendChild(violationItem);
+                
+                // إظهار تنبيه المخالفات
+                if (violationsAlert) {
+                    violationsAlert.classList.remove('hidden');
+                    const li = document.createElement('li');
+                    li.textContent = `${violationType.options[violationType.selectedIndex].text}: ${violationQty.value} وحدة`;
+                    violationsList.appendChild(li);
+                }
+                
+                // إعادة تعيين الحقول
+                violationType.value = '';
+                violationQty.value = '';
+            });
+        }
+        
+        // ====== إدارة عناصر البناء ======
+        function initializeBuildingElements() {
+            const btnAddElement = document.getElementById('btnAddElement');
+            const elementsContainer = document.getElementById('elementsContainer');
+            const ratiosDisplay = document.getElementById('ratiosDisplay');
+            const buildingCoverageRatio = document.getElementById('buildingCoverageRatio');
+            const floorAreaRatio = document.getElementById('floorAreaRatio');
+            
+            if (!btnAddElement || !elementsContainer) return;
+            
+            // أنواع عناصر البناء
+            const elementTypes = [
+                { value: 'foundation', label: 'أساسات', unit: 'م²' },
+                { value: 'walls', label: 'جدران', unit: 'م' },
+                { value: 'floors', label: 'أرضيات', unit: 'م²' },
+                { value: 'roof', label: 'سقف', unit: 'م²' },
+                { value: 'stairs', label: 'سلالم', unit: 'م' }
+            ];
+            
+            btnAddElement.addEventListener('click', function() {
+                // ملء قائمة أنواع العناصر في المودال
+                const elementType = document.getElementById('elementType');
+                if (elementType) {
+                    elementType.innerHTML = '<option value="">-- اختر العنصر --</option>';
+                    elementTypes.forEach(el => {
+                        const option = document.createElement('option');
+                        option.value = el.value;
+                        option.textContent = el.label;
+                        elementType.appendChild(option);
+                    });
+                }
+                
+                // إظهار المودال
+                const modal = document.getElementById('addElementModal');
+                if (modal) {
+                    modal.classList.add('active');
+                }
+            });
+            
+            // تأكيد إضافة العنصر
+            document.getElementById('confirmAdd')?.addEventListener('click', function() {
+                const elementType = document.getElementById('elementType');
+                const elementValue = document.getElementById('elementValue');
+                
+                if (!elementType.value || !elementValue.value) {
+                    alert('يرجى اختيار نوع العنصر وإدخال القيمة');
+                    return;
+                }
+                
+                const selectedItem = elementTypes.find(el => el.value === elementType.value);
+                const elementCard = document.createElement('div');
+                elementCard.className = 'element-card';
+                elementCard.innerHTML = `
+                    <div class="element-info">
+                        <div class="element-name">${selectedItem.label}</div>
+                        <div class="element-details">القيمة: ${elementValue.value} ${selectedItem.unit}</div>
+                    </div>
+                    <div class="element-actions">
+                        <button type="button" class="btn-delete" onclick="this.closest('.element-card').remove()">حذف</button>
+                    </div>
+                `;
+                
+                // إزالة الحالة الفارغة إذا كانت موجودة
+                const emptyState = elementsContainer.querySelector('.empty-state');
+                if (emptyState) {
+                    emptyState.remove();
+                }
+                
+                elementsContainer.appendChild(elementCard);
+                
+                // إظهار نسب الحساب
+                if (ratiosDisplay) {
+                    ratiosDisplay.style.display = 'block';
+                    // حساب النسب (مثال بسيط)
+                    const totalArea = calculateTotalArea();
+                    const locationArea = parseFloat(document.getElementById('location_area').value) || 0;
+                    
+                    if (locationArea > 0) {
+                        const coverageRatio = ((totalArea / locationArea) * 100).toFixed(1);
+                        buildingCoverageRatio.textContent = `${coverageRatio}%`;
+                        floorAreaRatio.textContent = `${(coverageRatio * 2).toFixed(1)}%`;
+                    }
+                }
+                
+                // إغلاق المودال وإعادة تعيين الحقول
+                const modal = document.getElementById('addElementModal');
+                if (modal) {
+                    modal.classList.remove('active');
+                }
+                elementType.value = '';
+                elementValue.value = '';
+            });
+            
+            function calculateTotalArea() {
+                let total = 0;
+                const elementCards = elementsContainer.querySelectorAll('.element-card');
+                elementCards.forEach(card => {
+                    const details = card.querySelector('.element-details').textContent;
+                    const value = parseFloat(details.match(/([\d.]+)/)?.[1] || 0);
+                    total += value;
+                });
+                return total;
+            }
+        }
+        
+        // ====== إدارة البيانات ======
+        function initializeDataManagement() {
+            const btnSave = document.getElementById('btnSave');
+            const btnCalculate = document.getElementById('btnCalculate');
+            const statusMessage = document.getElementById('statusMessage');
+            
+            if (!btnSave || !btnCalculate || !statusMessage) return;
+            
+            btnSave.addEventListener('click', function() {
+                const formData = collectFormData();
+                localStorage.setItem('buildingLicenseData', JSON.stringify(formData));
+                showStatusMessage('تم حفظ البيانات بنجاح', 'success');
+            });
+            
+            btnCalculate.addEventListener('click', function() {
+                const formData = collectFormData();
+                if (validateFormData(formData)) {
+                    showStatusMessage('جاري معالجة البيانات وتوليد الرخصة...', 'info');
+                    setTimeout(() => {
+                        showStatusMessage('تمت معالجة البيانات وتوليد الرخصة بنجاح', 'success');
+                        // يمكن إضافة منطق لتوليد الرخصة هنا
+                    }, 2000);
+                } else {
+                    showStatusMessage('يرجى ملء جميع الحقول المطلوبة', 'error');
+                }
+            });
+            
+            function collectFormData() {
+                return {
+                    community: document.getElementById('community').value,
+                    governorate: document.getElementById('governorate').value,
+                    usageType: document.getElementById('usageType').value,
+                    procedureType: document.getElementById('procedureType').value,
+                    licenseIssueDate: document.getElementById('licenseIssueDate').value,
+                    sessionNumber: document.getElementById('sessionNumber').value,
+                    sessionDate: document.getElementById('sessionDate').value,
+                    fileNumber: document.getElementById('fileNumber').value,
+                    location: {
+                        governorate: document.getElementById('location_governorate').value,
+                        city: document.getElementById('location_city').value,
+                        district: document.getElementById('location_district').value,
+                        parcel: document.getElementById('location_parcel').value,
+                        basin: document.getElementById('location_basin').value,
+                        area: document.getElementById('location_area').value
+                    },
+                    applicant: {
+                        name: document.getElementById('applicant_name').value,
+                        id: document.getElementById('applicant_id').value,
+                        phone: document.getElementById('applicant_phone').value,
+                        address: document.getElementById('applicant_address').value
+                    },
+                    elements: Array.from(document.querySelectorAll('#elementsContainer .element-card')).map(card => {
+                        return {
+                            name: card.querySelector('.element-name').textContent,
+                            details: card.querySelector('.element-details').textContent
+                        };
+                    }),
+                    violations: Array.from(document.querySelectorAll('#violationsDisplayList .element-card')).map(card => {
+                        return {
+                            name: card.querySelector('.element-name').textContent,
+                            details: card.querySelector('.element-details').textContent
+                        };
+                    }),
+                    fees: {
+                        nonRefundable: {
+                            date: document.getElementById('nonRefundableFeeDate').value,
+                            receipt: document.getElementById('nonRefundableReceiptNumber').value
+                        },
+                        remaining: {
+                            date: document.getElementById('remainingFeeDate').value,
+                            receipt: document.getElementById('remainingReceiptNumber').value
+                        }
+                    }
+                };
+            }
+            
+            function validateFormData(data) {
+                return data.community && data.governorate && data.usageType && 
+                       data.licenseIssueDate && data.sessionNumber && data.sessionDate && 
+                       data.fileNumber && data.applicant.name && data.applicant.id;
+            }
+            
+            function showStatusMessage(message, type) {
+                statusMessage.textContent = message;
+                statusMessage.className = `status-message ${type}`;
+                statusMessage.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    statusMessage.classList.add('hidden');
+                }, 5000);
+            }
+        }
+        
+        // ====== تهيئة الصفحة ======
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeFixedFees();
+            initializeSetbacks();
+            initializeUsageConditions();
+            initializeViolations();
+            initializeBuildingElements();
+            initializeDataManagement();
+            
+            // تحميل البيانات المحفوظة إذا وجدت
+            const savedData = localStorage.getItem('buildingLicenseData');
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    populateFormWithData(data);
+                } catch (e) {
+                    console.error('خطأ في تحميل البيانات المحفوظة:', e);
+                }
+            }
+        });
+        
+        // ====== وظائف مساعدة ======
+        function populateFormWithData(data) {
+            // ملء الحقول الأساسية
+            document.getElementById('community').value = data.community || '';
+            document.getElementById('governorate').value = data.governorate || '';
+            document.getElementById('usageType').value = data.usageType || '';
+            document.getElementById('procedureType').value = data.procedureType || '';
+            document.getElementById('licenseIssueDate').value = data.licenseIssueDate || '';
+            document.getElementById('sessionNumber').value = data.sessionNumber || '';
+            document.getElementById('sessionDate').value = data.sessionDate || '';
+            document.getElementById('fileNumber').value = data.fileNumber || '';
+            
+            // ملء بيانات الموقع
+            if (data.location) {
+                document.getElementById('location_governorate').value = data.location.governorate || '';
+                document.getElementById('location_city').value = data.location.city || '';
+                document.getElementById('location_district').value = data.location.district || '';
+                document.getElementById('location_parcel').value = data.location.parcel || '';
+                document.getElementById('location_basin').value = data.location.basin || '';
+                document.getElementById('location_area').value = data.location.area || '';
+            }
+            
+            // ملء بيانات صاحب الطلب
+            if (data.applicant) {
+                document.getElementById('applicant_name').value = data.applicant.name || '';
+                document.getElementById('applicant_id').value = data.applicant.id || '';
+                document.getElementById('applicant_phone').value = data.applicant.phone || '';
+                document.getElementById('applicant_address').value = data.applicant.address || '';
+            }
+            
+            // ملء عناصر البناء
+            if (data.elements && data.elements.length > 0) {
+                const elementsContainer = document.getElementById('elementsContainer');
+                const emptyState = elementsContainer.querySelector('.empty-state');
+                if (emptyState) {
+                    emptyState.remove();
+                }
+                
+                data.elements.forEach(element => {
+                    const elementCard = document.createElement('div');
+                    elementCard.className = 'element-card';
+                    elementCard.innerHTML = `
+                        <div class="element-info">
+                            <div class="element-name">${element.name}</div>
+                            <div class="element-details">${element.details}</div>
+                        </div>
+                        <div class="element-actions">
+                            <button type="button" class="btn-delete" onclick="this.closest('.element-card').remove()">حذف</button>
+                        </div>
+                    `;
+                    elementsContainer.appendChild(elementCard);
+                });
+                
+                // إظهار نسب الحساب
+                const ratiosDisplay = document.getElementById('ratiosDisplay');
+                if (ratiosDisplay) {
+                    ratiosDisplay.style.display = 'block';
+                }
+            }
+            
+            // ملء التجاوزات
+            if (data.violations && data.violations.length > 0) {
+                const violationsDisplayList = document.getElementById('violationsDisplayList');
+                data.violations.forEach(violation => {
+                    const violationItem = document.createElement('div');
+                    violationItem.className = 'element-card';
+                    violationItem.innerHTML = `
+                        <div class="element-info">
+                            <div class="element-name">${violation.name}</div>
+                            <div class="element-details">${violation.details}</div>
+                        </div>
+                        <div class="element-actions">
+                            <button type="button" class="btn-delete" onclick="this.closest('.element-card').remove()">حذف</button>
+                        </div>
+                    `;
+                    violationsDisplayList.appendChild(violationItem);
+                });
+                
+                // إظهار تنبيه المخالفات
+                const violationsAlert = document.getElementById('violationsAlert');
+                if (violationsAlert) {
+                    violationsAlert.classList.remove('hidden');
+                }
+            }
+            
+            // ملء الرسوم
+            if (data.fees) {
+                if (data.fees.nonRefundable) {
+                    document.getElementById('nonRefundableFeeDate').value = data.fees.nonRefundable.date || '';
+                    document.getElementById('nonRefundableReceiptNumber').value = data.fees.nonRefundable.receipt || '';
+                }
+                if (data.fees.remaining) {
+                    document.getElementById('remainingFeeDate').value = data.fees.remaining.date || '';
+                    document.getElementById('remainingReceiptNumber').value = data.fees.remaining.receipt || '';
+                }
+            }
+        }
+        
+        // ====== إدارة تسجيل الخروج ======
+        document.getElementById('btnLogout')?.addEventListener('click', function() {
+            if (confirm('هل تريد تسجيل الخروج؟')) {
+                localStorage.removeItem('buildingLicenseData');
+                alert('تم تسجيل الخروج');
+                // يمكن إعادة التوجيه إلى صفحة تسجيل الدخول هنا
+                // window.location.href = 'login.html';
+            }
+        });
+        
+        // ====== إدارة إعادة التعيين ======
+        document.getElementById('btnReset')?.addEventListener('click', function() {
+            if (confirm('هل تريد إعادة تعيين جميع الحقول؟')) {
+                document.querySelectorAll('input, select, textarea').forEach(el => {
+                    if (el.type === 'checkbox') {
+                        el.checked = false;
+                    } else {
+                        el.value = '';
+                    }
+                });
+                
+                // مسح عناصر البناء
+                const elementsContainer = document.getElementById('elementsContainer');
+                elementsContainer.innerHTML = '<div class="empty-state"><p>لم يتم إضافة أي عناصر بعد. اضغط على "إضافة عنصر" لإضافة عناصر البناء.</p></div>';
+                
+                // مسح التجاوزات
+                const violationsDisplayList = document.getElementById('violationsDisplayList');
+                violationsDisplayList.innerHTML = '';
+                
+                // إخفاء الارتدادات
+                const setbacksSection = document.getElementById('setbacksSection');
+                if (setbacksSection) {
+                    setbacksSection.style.display = 'none';
+                }
+                
+                // إخفاء نسب الحساب
+                const ratiosDisplay = document.getElementById('ratiosDisplay');
+                if (ratiosDisplay) {
+                    ratiosDisplay.style.display = 'none';
+                }
+                
+                // إخفاء تنبيه المخالفات
+                const violationsAlert = document.getElementById('violationsAlert');
+                if (violationsAlert) {
+                    violationsAlert.classList.add('hidden');
+                    violationsAlert.innerHTML = `
+                        <div class="alert-icon">⚠️</div>
+                        <div class="alert-content">
+                            <h3 class="alert-title">تنبيهات المخالفات</h3>
+                            <ul id="violationsList"></ul>
+                        </div>
+                    `;
+                }
+                
+                // إظهار النص الإرشادي للرسوم
+                const feesPlaceholder = document.getElementById('feesPlaceholder');
+                if (feesPlaceholder) {
+                    feesPlaceholder.style.display = 'block';
+                }
+                
+                // إخفاء خيارات الرسوم
+                const fixedFeesContainer = document.getElementById('fixedFeesContainer');
+                const feeItems = fixedFeesContainer.querySelectorAll('.fee-item');
+                feeItems.forEach(item => item.style.display = 'none');
+                
+                alert('تم إعادة تعيين النموذج');
+            }
+        });
+        
+        // ====== إدارة المودال ======
+        const modal = document.getElementById('addElementModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelAdd = document.getElementById('cancelAdd');
+        
+        closeModal?.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+        
+        cancelAdd?.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+        
+        modal?.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

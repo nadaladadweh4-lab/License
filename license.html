@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رخصة إعمار - دولة فلسطين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="license-style.css">
+</head>
+<body>
+<div class="license-document">
+
+    <!-- ══════════════════════════════════════════════
+         الترويسة: جدول واحد - صفّان
+         صف1: يسار=دولة فلسطين | وسط=بسملة+شعار+رخصة | يمين=اللجنة+رقم
+         رقم الرخصة في نفس عمود اللجنة أسفلها مباشرة
+    ══════════════════════════════════════════════ -->
+    <!-- ══ الترويسة الجديدة: flex column ══ -->
+    <div class="header-wrap">
+
+        <!-- الصف العلوي: ثلاث كتل متوسطة عمودياً -->
+        <div class="hd-top-row">
+
+            <!-- يسار: دولة فلسطين -->
+            <div class="hd-block hd-left">
+                <div class="hd-palestine">دولة فلسطـين</div>
+                <div class="hd-subline">وزارة الحكم المحلي</div>
+                <div class="hd-subline">دائرة التنظيم وترخيص الأبنية</div>
+            </div>
+
+            <!-- وسط: البسملة + الشعار + رخصة الإعمار (في الأسفل) -->
+            <div class="hd-block hd-center">
+                <div class="hd-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                <img src="logo_license.png" alt="شعار فلسطين" class="hd-logo">
+                <div class="hd-permit-label">رخصة الإعمار</div>
+            </div>
+
+            <!-- يمين: اللجنة أعلى + رقم الرخصة أسفل (space-between) -->
+            <div class="hd-block hd-right">
+                <div class="hd-right-top">
+                    <div class="hd-committee">اللجنة الإقليمية للتخطيط والبناء</div>
+                    <div class="hd-governorate">محافظة: <span class="red-text" contenteditable="true" id="governorate">_______</span></div>
+                </div>
+                <div class="hd-license-num-wrap">
+                    <span class="lr-num" id="licenseId">24</span>
+                    <div class="paper-license-num" id="paperLicenseNumWrap" style="display:none;">
+                        (<span id="paperLicenseNum"></span>)
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         التواريخ: جدول شفاف صفّان
+         صف1: تاريخ إصدار الترخيص (يمين) | رقم الملف (يسار)
+         صف2: صدق بجلسة رقم + بتاريخ (يمين)
+    ══════════════════════════════════════════════ -->
+    <table class="dates-tbl">
+      <tbody>
+        <tr>
+            <td class="dt-right">تاريخ إصدار الترخيص:&nbsp;<span class="red-text" contenteditable="true" id="issueDate">8/1/2022</span></td>
+            <td class="dt-left">رقم الملف:&nbsp;<span class="red-text" contenteditable="true" id="fileNumber">12334/1/2022</span></td>
+        </tr>
+        <tr>
+            <td class="dt-right" colspan="2">
+                صدق بجلسة رقم:&nbsp;<span class="red-text" contenteditable="true" id="sessionNumber">_______</span>
+                &nbsp;&nbsp;&nbsp;
+                بتاريخ:&nbsp;<span class="red-text" contenteditable="true" id="sessionDate">1/1/2022</span>
+            </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ══ بداية المحتوى الوسط ══ -->
+    <div class="body-content">
+
+    <!-- جدول الموقع -->
+    <table class="info-table">
+        <thead>
+            <tr>
+                <th>المدينة / القرية</th>
+                <th>الحي</th>
+                <th>الشارع</th>
+                <th>الحوض</th>
+                <th>القسيمة</th>
+                <th>استعمال البناء</th>
+                <th>نوع البناء</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><span class="red-text" contenteditable="true" id="city">_______</span></td>
+                <td><span class="red-text" contenteditable="true" id="district">_______</span></td>
+                <td><span class="red-text" contenteditable="true" id="street">_______</span></td>
+                <td><span class="red-text" contenteditable="true" id="basin">_______</span></td>
+                <td><span class="red-text" contenteditable="true" id="parcel">_______</span></td>
+                <td><span class="red-text" contenteditable="true" id="usage">_______</span></td>
+                <td>
+                    <div>[ ] بناء جديد</div>
+                    <div>[ ] بناء إضافي</div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- جدول أصحاب العلاقة -->
+    <table class="stakeholders-table">
+        <thead>
+            <tr>
+                <th>الصفة</th>
+                <th>الاسم</th>
+                <th>رقم الهوية</th>
+                <th>العنوان</th>
+                <th>رقم الهاتف</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>صاحب الرخصة</td>
+                <td><span class="red-text" contenteditable="true" id="ownerName">_______</span></td>
+                <td><span class="red-text" contenteditable="true" id="ownerId">_______</span></td>
+                <td><span class="red-text" contenteditable="true" id="ownerAddress">_______</span></td>
+                <td><span class="red-text" contenteditable="true" id="ownerPhone">_______</span></td>
+            </tr>
+            <tr>
+                <td>المكتب المصمم</td>
+                <td><span class="red-text" contenteditable="true" id="designerName">_______</span></td>
+                <td><span class="red-text" contenteditable="true" id="designerId">_______</span></td>
+                <td><span class="red-text" contenteditable="true" id="designerAddress">_______</span></td>
+                <td><span class="red-text" contenteditable="true" id="designerPhone">_______</span></td>
+            </tr>
+            <tr>
+                <td>المهندس المشرف</td>
+                <td><span class="red-text" contenteditable="true" id="supervisorName">_______</span></td>
+                <td><span class="red-text" contenteditable="true" id="supervisorId">_______</span></td>
+                <td><span class="red-text" contenteditable="true" id="supervisorAddress">_______</span></td>
+                <td><span class="red-text" contenteditable="true" id="supervisorPhone">_______</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- نص الموافقة + نص الترخيص معاً -->
+    <div class="approval-section">
+        <p>إستناداً إلى مصادقة اللجنة الإقليمية المذكورة رقم:&nbsp;<span class="red-text" contenteditable="true" id="approvalNumber">_______</span>&nbsp;بتاريخ:&nbsp;<span class="red-text" contenteditable="true" id="approvalDate">1/1/2022</span>&nbsp;نسمح بترخيص الآتي:</p>
+        <p class="license-allowed-text"><span class="red-text" contenteditable="true" id="licenseAllowedText">_______</span></p>
+    </div>
+
+    <!-- خط فاصل واحد -->
+    <div class="sep-line"></div>
+
+    <!-- الشروط القانونية -->
+    <div class="legal-text">
+        <p>شريطة أن الأعمال المذكورة وفقاً لنظام الأبنية والتخطيط الصادر بمقتضى قانون تنظيم المدن والقرى رقم 79 لسنة 1966، ووفقاً للملحقات الموقعة والمصادق عليها والملحقة بهذه الرخصة وأن تنفيذ الشروط الخاصة التالية المعلنة بموجب القرار:</p>
+        <p><span class="red-text" contenteditable="true" id="specialConditionsText">_______</span></p>
+    </div>
+
+    <!-- خط فاصل -->
+    <div class="sep-line"></div>
+
+    <!-- جدول الرسوم -->
+    <table class="fees-table">
+        <thead>
+            <tr>
+                <th rowspan="2">وصف البناء</th>
+                <th rowspan="2">الكمية</th>
+                <th rowspan="2">وحدة القياس</th>
+                <th colspan="2">سعر الوحدة</th>
+                <th colspan="2">المجموع</th>
+            </tr>
+            <tr>
+                <th>فلس</th><th>دينار</th>
+                <th>فلس</th><th>دينار</th>
+            </tr>
+        </thead>
+        <tbody id="feesTableBody">
+            <tr><td>..................</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>..................</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>..................</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+        <tfoot>
+            <tr id="totalRow">
+                <td colspan="5" class="total-label">المجموع الإجمالي</td>
+                <td><span class="red-text" contenteditable="true" id="totalFils">000</span></td>
+                <td><span class="red-text" contenteditable="true" id="totalDinar">.........</span></td>
+            </tr>
+
+        </tfoot>
+    </table>
+
+    <!-- div قديم للإعفاء — مخفي دائماً (تم نقله داخل الجدول) -->
+    <div id="exemptionNotice" style="display:none;"></div>
+
+    <!-- رسوم التجاوزات -->
+    <div id="violationsSection" style="display:none; margin-top:6px;">
+        <h3 style="color:#e74c3c; border-bottom:1.5px solid #e74c3c; padding-bottom:3px; margin-bottom:5px; font-family:'Cairo',sans-serif; font-size:0.9em;">رسوم التجاوزات والمخالفات</h3>
+        <table class="fees-table">
+            <thead>
+                <tr style="background-color:#fdf2f2;">
+                    <th>نوع التجاوز</th><th>الكمية</th><th>سعر الوحدة (دينار)</th><th>المجموع (دينار)</th>
+                </tr>
+            </thead>
+            <tbody id="violationsTableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- معلومات الدفع -->
+    <div class="payment-section">
+        <p class="payment-line">رسوم (غير مستردة) بتاريخ:&nbsp;<span class="red-text" contenteditable="true" id="feeDate">_______</span>&nbsp;بموجب وصل رقم:&nbsp;<span class="red-text" contenteditable="true" id="receipt1">_______</span>.</p>
+        <!-- يظهر هذا السطر فقط عند عدم الإعفاء -->
+        <p class="payment-line" id="remainingFeeRow">دفعت بقية رسوم البناء بتاريخ:&nbsp;<span class="red-text" contenteditable="true" id="paymentDate">_______</span>&nbsp;بموجب وصل رقم:&nbsp;<span class="red-text" contenteditable="true" id="receipt2">_______</span>.</p>
+        <!-- يظهر هذا السطر فقط عند الإعفاء -->
+        <p class="payment-line" id="exemptReasonRow" style="display:none;">معفى من الرسوم بسبب:&nbsp;<span class="red-text" id="exemptReasonDisplay">_______</span>.</p>
+    </div>
+
+    <!-- خط فاصل -->
+    <div class="sep-line"></div>
+
+    </div><!-- نهاية المحتوى الوسط -->
+
+    <!-- ══════════════════════════════════════════════
+         التوقيعات: جدول شفاف
+         يمين=توقيع سكرتير | وسط=فارغ | يسار=توقيع رئيس+تاريخ
+    ══════════════════════════════════════════════ -->
+    <table class="sig-tbl">
+      <tbody><tr>
+        <!-- يمين: توقيع سكرتير اللجنة -->
+        <td class="sig-cell sig-right">
+            <div class="sig-label">توقيع سكرتير اللجنة:</div>
+            <div class="sig-line-div"></div>
+        </td>
+
+        <!-- وسط: فارغ -->
+        <td class="sig-cell sig-mid"></td>
+
+        <!-- يسار: التاريخ + توقيع رئيس اللجنة -->
+        <td class="sig-cell sig-left">
+            <div class="sig-label">التاريخ: _____ / _____ / _____</div>
+            <div class="sig-label" style="margin-top:0.8em;">توقيع رئيس اللجنة:</div>
+            <div class="sig-line-div"></div>
+        </td>
+      </tr></tbody>
+    </table>
+
+    <!-- أزرار التحكم -->
+    <div class="controls no-print">
+        <button onclick="printLicense()" class="btn-print">🖨️ طباعة</button>
+    </div>
+
+</div>
+<script>
+// ── تحميل بيانات الرخصة من URL قبل أي شيء آخر ─────────────────────
+(function () {
+    var editId = new URLSearchParams(window.location.search).get('edit')
+              || new URLSearchParams(window.location.search).get('id');
+    if (!editId) return;
+
+    // امسح بيانات الـ session القديمة فوراً حتى لا يعرضها loadApplicationData
+    // قبل وصول بيانات الـ fetch الجديد
+    var existingRaw = sessionStorage.getItem('currentApplication');
+    if (existingRaw) {
+        try {
+            var existing = JSON.parse(existingRaw);
+            var existingId = String(existing.LicenseID || existing.licenseNumber || '').trim();
+            if (existingId && existingId !== String(editId).trim()) {
+                // ID مختلف ← احذف القديم فوراً
+                sessionStorage.removeItem('currentApplication');
+            }
+        } catch (e) { sessionStorage.removeItem('currentApplication'); }
+    }
+
+    // نجيب البيانات بـ LicenseID فقط (by-id endpoint)
+    fetch('/api/applications/by-id/' + encodeURIComponent(editId), {
+        headers: { Accept: 'application/json' }
+    })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+        if (!data) return;
+        var rec = data.record || data.data || data;
+        if (!rec || !rec.LicenseID) return;
+
+        // ── تفضيل البيانات المحلية إذا كانت أحدث من السيرفر ──
+        var localRaw = localStorage.getItem('currentApplication') || sessionStorage.getItem('currentApplication');
+        if (localRaw) {
+            try {
+                var localRec = JSON.parse(localRaw);
+                var localId  = String(localRec.LicenseID || localRec.licenseNumber || '').trim();
+                var localTs  = localRec._localTimestamp || 0;
+                if (localId === String(rec.LicenseID).trim() && localTs > 0) {
+                    // بيانات محلية لنفس الرخصة وفيها timestamp → استخدمها بدل السيرفر
+                    sessionStorage.setItem('currentApplication', localRaw);
+                    window.applicationData = localRec;
+                    if (typeof window.loadApplicationData === 'function') {
+                        window.loadApplicationData();
+                    }
+                    return;
+                }
+            } catch(e) {}
+        }
+
+        // لا يوجد بيانات محلية أحدث → استخدم بيانات السيرفر
+        sessionStorage.setItem('currentApplication', JSON.stringify(rec));
+        window.applicationData = rec;
+        if (typeof window.loadApplicationData === 'function') {
+            window.loadApplicationData();
+        }
+    })
+    .catch(function (err) {
+        console.error('فشل تحميل بيانات الرخصة:', err);
+    });
+})();
+</script>
+<script src="license-app.js"></script>
+
+<!-- ══ مكتبات التوقيع والـ QR ══ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/4.1.7/signature_pad.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<!-- ══ منطق التوقيع والختم والـ QR (ملف خارجي) ══ -->
+<script src="license-signature.js"></script>
+<style>
+.paper-license-num {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.0em;
+    color: #c0392b;
+    font-weight: 600;
+    margin-top: 2px;
+    text-align: center;
+    direction: ltr;
+}
+</style>
+</body>
+</html>

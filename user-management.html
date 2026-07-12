@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المستخدمين والصلاحيات - نظام رخص البناء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A84C; --gold-d: #B8962E;
+            --brown: #7A4A2A; --brown-d: #5a3318; --brown-dk: #3D1F1A;
+            --cream: #F5EFE6; --beige: #EDE0C8; --ivory: #FDFAF5;
+            --text-d: #3D1F1A; --text-m: #7A4A2A;
+            --green: #27ae60; --red: #e74c3c; --blue: #2980b9; --orange: #e67e22;
+            --sidebar-w: 230px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cairo', sans-serif; background: var(--ivory); color: var(--text-d); min-height: 100vh; display: flex; }
+
+        /* ══ SIDEBAR ══ */
+        .sidebar {
+            width: var(--sidebar-w); background: linear-gradient(180deg, var(--brown-dk) 0%, var(--brown-d) 100%);
+            color: var(--cream); position: fixed; top: 0; right: 0; height: 100vh;
+            display: flex; flex-direction: column; z-index: 50; transition: transform .3s;
+        }
+        .sidebar-logo { padding: 22px 18px 14px; border-bottom: 1px solid rgba(201,168,76,.3); text-align: center; }
+        .sidebar-logo img { width: 52px; height: 52px; object-fit: contain; margin-bottom: 8px; }
+        .sidebar-logo .sys-name { font-size: 13px; font-weight: 800; color: var(--gold); }
+        .sidebar-logo .sys-sub  { font-size: 10px; opacity: .6; margin-top: 2px; }
+        .nav-section { padding: 14px 0; flex: 1; overflow-y: auto; }
+        .nav-label { font-size: 9px; font-weight: 800; letter-spacing: 2px; opacity: .45; padding: 0 16px 6px; text-transform: uppercase; }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px; padding: 10px 18px;
+            cursor: pointer; transition: all .2s; font-size: 13px; font-weight: 600;
+            border-right: 3px solid transparent; color: rgba(245,239,230,.8);
+        }
+        .nav-item:hover { background: rgba(201,168,76,.12); border-right-color: rgba(201,168,76,.5); color: var(--cream); }
+        .nav-item.active { background: rgba(201,168,76,.18); border-right-color: var(--gold); color: var(--gold); }
+        .nav-item svg { width: 15px; height: 15px; flex-shrink: 0; }
+        .sidebar-footer { padding: 14px 18px; border-top: 1px solid rgba(201,168,76,.2); }
+        .user-info { display: flex; align-items: center; gap: 10px; }
+        .user-avatar { width: 34px; height: 34px; background: rgba(201,168,76,.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: var(--gold); flex-shrink: 0; }
+        .user-name  { font-size: 12px; font-weight: 700; color: var(--cream); }
+        .user-role  { font-size: 10px; opacity: .55; }
+        .btn-logout { margin-top: 10px; width: 100%; padding: 8px; background: rgba(231,76,60,.12); border: 1px solid rgba(231,76,60,.25); border-radius: 8px; color: #f08080; font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s; }
+        .btn-logout:hover { background: rgba(231,76,60,.2); }
+
+        /* ══ MAIN ══ */
+        .main { margin-right: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+        /* ══ TOPBAR ══ */
+        .topbar { background: #fff; border-bottom: 1.5px solid rgba(201,168,76,.2); padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 40; }
+        .topbar-left h1 { font-size: 17px; font-weight: 800; }
+        .topbar-left p  { font-size: 12px; color: var(--text-m); margin-top: 2px; }
+        .topbar-right   { display: flex; gap: 8px; }
+
+        /* ══ BUTTONS ══ */
+        .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 9px; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; border: none; transition: all .2s; }
+        .btn svg { width: 14px; height: 14px; }
+        .btn-primary { background: linear-gradient(135deg, var(--brown), var(--brown-d)); color: var(--cream); border: 1px solid rgba(201,168,76,.35); }
+        .btn-primary:hover { box-shadow: 0 0 14px rgba(201,168,76,.3); transform: translateY(-1px); }
+        .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-d)); color: #fff; }
+        .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,168,76,.4); }
+        .btn-outline { background: transparent; color: var(--brown); border: 1.5px solid var(--gold); }
+        .btn-outline:hover { background: var(--beige); }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+        .btn-danger { background: rgba(231,76,60,.08); color: var(--red); border: 1px solid rgba(231,76,60,.25); }
+        .btn-danger:hover { background: rgba(231,76,60,.15); }
+
+        /* ══ TABS ══ */
+        .tabs { background: #fff; border-bottom: 2px solid var(--beige); padding: 0 28px; display: flex; gap: 0; }
+        .tab { padding: 13px 22px; font-size: 13px; font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; color: var(--text-m); transition: all .2s; display: flex; align-items: center; gap: 6px; }
+        .tab.active { color: var(--brown); border-bottom-color: var(--gold); }
+        .tab:hover:not(.active) { color: var(--brown-d); }
+        .tab-count { background: var(--cream); border: 1px solid rgba(201,168,76,.3); border-radius: 10px; padding: 1px 7px; font-size: 10px; font-weight: 800; color: var(--gold-d); }
+
+        /* ══ CONTENT ══ */
+        .content { padding: 24px 28px; flex: 1; }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+
+        /* ══ STATS ROW ══ */
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+        .stat-card { background: #fff; border: 1px solid rgba(201,168,76,.18); border-radius: 12px; padding: 16px; }
+        .stat-label { font-size: 11px; color: var(--text-m); font-weight: 700; margin-bottom: 6px; }
+        .stat-val   { font-size: 26px; font-weight: 800; color: var(--text-d); }
+        .stat-sub   { font-size: 11px; color: var(--text-m); margin-top: 3px; }
+        .stat-card.green .stat-val { color: var(--green); }
+        .stat-card.gold  .stat-val { color: var(--gold-d); }
+        .stat-card.red   .stat-val { color: var(--red); }
+
+        /* ══ PANEL ══ */
+        .panel { background: #fff; border: 1px solid rgba(201,168,76,.18); border-radius: 14px; overflow: hidden; margin-bottom: 20px; }
+        .panel-head { background: linear-gradient(135deg, var(--cream), var(--beige)); padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(201,168,76,.2); }
+        .panel-title { font-size: 14px; font-weight: 800; color: var(--text-d); display: flex; align-items: center; gap: 8px; }
+        .panel-title svg { width: 15px; height: 15px; color: var(--brown); }
+        .panel-actions { display: flex; gap: 8px; align-items: center; }
+
+        /* ══ BADGES ══ */
+        .badge { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+        .badge-green  { background: rgba(39,174,96,.1);  color: #1a6e3a; border: 1px solid rgba(39,174,96,.25); }
+        .badge-gold   { background: rgba(201,168,76,.12); color: var(--gold-d); border: 1px solid rgba(201,168,76,.3); }
+        .badge-red    { background: rgba(231,76,60,.1);   color: #c0392b; border: 1px solid rgba(231,76,60,.22); }
+        .badge-blue   { background: rgba(41,128,185,.1);  color: #1a5e8a; border: 1px solid rgba(41,128,185,.22); }
+        .badge-orange { background: rgba(230,126,34,.1);  color: #b84a0a; border: 1px solid rgba(230,126,34,.22); }
+
+        /* ══ PERMISSIONS TABLE ══ */
+        .tbl { width: 100%; border-collapse: collapse; }
+        .tbl th { padding: 10px 14px; text-align: right; font-size: 12px; font-weight: 800; color: var(--text-m); background: var(--cream); border-bottom: 1px solid rgba(201,168,76,.2); }
+        .tbl th.center { text-align: center; }
+        .tbl td { padding: 11px 14px; border-bottom: 1px solid rgba(201,168,76,.08); font-size: 13px; vertical-align: middle; }
+        .tbl td.center { text-align: center; }
+        .tbl tr:last-child td { border-bottom: none; }
+        .tbl tr:hover td { background: rgba(245,239,230,.45); }
+        .role-name-cell { display: flex; align-items: center; gap: 9px; font-weight: 700; }
+        .role-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .perm-icon { font-size: 17px; display: inline-block; }
+        .pi-yes    { color: var(--green); }
+        .pi-partial{ color: var(--orange); }
+        .pi-no     { color: var(--red); }
+
+        /* ══ USERS TABLE ══ */
+        .user-cell { display: flex; align-items: center; gap: 10px; }
+        .avatar    { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+        .user-fullname { font-weight: 700; font-size: 13px; }
+        .user-since    { font-size: 11px; color: var(--text-m); }
+        .action-btns { display: flex; gap: 5px; justify-content: center; }
+        .icon-btn { width: 30px; height: 30px; border-radius: 7px; border: 1px solid rgba(201,168,76,.22); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-m); transition: all .2s; }
+        .icon-btn svg { width: 13px; height: 13px; }
+        .icon-btn:hover { background: var(--beige); border-color: var(--gold); color: var(--brown); }
+        .icon-btn.del:hover { background: rgba(231,76,60,.08); border-color: var(--red); color: var(--red); }
+
+        /* ══ SEARCH BAR ══ */
+        .search-bar { display: flex; gap: 10px; align-items: center; }
+        .search-input { padding: 8px 12px; border: 1.5px solid rgba(201,168,76,.3); border-radius: 9px; font-family: 'Cairo', sans-serif; font-size: 13px; color: var(--text-d); background: #fff; outline: none; transition: border .2s; width: 200px; }
+        .search-input:focus { border-color: var(--gold); }
+        .filter-sel { padding: 8px 12px; border: 1.5px solid rgba(201,168,76,.3); border-radius: 9px; font-family: 'Cairo', sans-serif; font-size: 13px; color: var(--text-d); background: #fff; outline: none; cursor: pointer; }
+        .layer-card { display: flex; align-items: flex-start; gap: 14px; background: #fff; border: 1px solid rgba(201,168,76,.15); border-radius: 10px; padding: 14px; }
+        .layer-num  { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #fff; flex-shrink: 0; }
+        .layer-body h4 { font-size: 13px; font-weight: 800; margin-bottom: 4px; }
+        .layer-body p  { font-size: 12px; color: var(--text-m); line-height: 1.6; }
+
+        /* ══ MODAL ══ */
+        .modal-bg { display: none; position: fixed; inset: 0; background: rgba(61,31,26,.5); z-index: 200; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+        .modal-bg.open { display: flex; }
+        .modal { background: #fff; border-radius: 16px; padding: 26px; width: 520px; max-width: 95%; border: 1px solid rgba(201,168,76,.25); box-shadow: 0 24px 64px rgba(61,31,26,.22); max-height: 90vh; overflow-y: auto; }
+        .modal-title { font-size: 16px; font-weight: 800; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--beige); display: flex; align-items: center; gap: 8px; }
+        .form-group { margin-bottom: 14px; }
+        .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-m); margin-bottom: 5px; }
+        .form-label span.req { color: var(--red); }
+        .form-control { width: 100%; padding: 9px 12px; border: 1.5px solid rgba(201,168,76,.3); border-radius: 9px; font-family: 'Cairo', sans-serif; font-size: 13px; color: var(--text-d); background: #fff; outline: none; transition: border .2s; }
+        .form-control:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,.1); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .modal-footer { display: flex; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--beige); }
+        .notice-box { padding: 10px 14px; border-radius: 9px; font-size: 12px; margin-bottom: 14px; display: none; }
+        .notice-box.show { display: block; }
+        .notice-warn { background: rgba(230,126,34,.08); border: 1px solid rgba(230,126,34,.25); color: #b84a0a; }
+        .notice-info { background: rgba(41,128,185,.06); border: 1px solid rgba(41,128,185,.2); color: #1a5e8a; }
+
+        /* ══ PERM MATRIX ══ */
+        .perm-matrix { border: 1px solid rgba(201,168,76,.2); border-radius: 10px; overflow: hidden; }
+        .pm-head { display: grid; grid-template-columns: 1fr repeat(4,70px); background: var(--cream); padding: 9px 12px; font-size: 11px; font-weight: 800; color: var(--text-m); }
+        .pm-head span:not(:first-child), .pm-row span:not(:first-child) { text-align: center; }
+        .pm-row { display: grid; grid-template-columns: 1fr repeat(4,70px); padding: 9px 12px; border-top: 1px solid rgba(201,168,76,.1); align-items: center; font-size: 12px; }
+        .pm-row:hover { background: rgba(245,239,230,.4); }
+        .pm-row input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--gold-d); cursor: pointer; }
+        .pm-row input[type=checkbox]:disabled { opacity: .3; cursor: not-allowed; }
+
+        /* ══ LEGEND ══ */
+        .legend { display: flex; gap: 16px; flex-wrap: wrap; padding: 12px 18px; border-top: 1px solid rgba(201,168,76,.12); background: rgba(245,239,230,.35); }
+        .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-m); }
+        .legend-dot  { width: 9px; height: 9px; border-radius: 50%; }
+
+        /* ══ TOAST ══ */
+        .toast { position: fixed; bottom: 28px; left: 28px; padding: 12px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #fff; z-index: 9999; transform: translateY(80px); opacity: 0; transition: all .35s; pointer-events: none; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.success { background: var(--green); }
+        .toast.error   { background: var(--red); }
+
+        /* ══ EMPTY STATE ══ */
+        .empty-state { text-align: center; padding: 40px; color: var(--text-m); }
+        .empty-state svg { width: 48px; height: 48px; opacity: .3; margin-bottom: 10px; }
+        .empty-state p { font-size: 14px; font-weight: 700; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .badge-gray { background: rgba(150,150,150,.1); color: #888; border: 1px solid rgba(150,150,150,.25); }
+
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(100%); }
+            .main { margin-right: 0; }
+            .stats-row { grid-template-columns: 1fr 1fr; }
+            .logic-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════ SIDEBAR ════ -->
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <img src="logo login.png" alt="شعار" onerror="this.style.display='none'">
+        <div class="sys-name">نظام رخص البناء</div>
+        <div class="sys-sub">وزارة الحكم المحلي</div>
+    </div>
+    <nav class="nav-section">
+        <div class="nav-label">القائمة الرئيسية</div>
+        <div class="nav-item" onclick="location.href='home.html'">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+            الرئيسية
+        </div>
+        <div class="nav-label" style="margin-top:10px;">الإدارة</div>
+        <div class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            إدارة المستخدمين
+        </div>
+        <div class="nav-item" onclick="location.href='audit-log.html'">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+            سجل المراجعة
+        </div>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="user-info">
+            <div class="user-avatar" id="sidebarAvatar">م</div>
+            <div>
+                <div class="user-name" id="sidebarUsername">—</div>
+                <div class="user-role" id="sidebarRole">—</div>
+            </div>
+        </div>
+        <button class="btn-logout" onclick="logout()">تسجيل الخروج</button>
+    </div>
+</aside>
+
+<!-- ════ MAIN ════ -->
+<div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <h1>إدارة المستخدمين والصلاحيات</h1>
+            <p>تعريف الأدوار والوصول ومحافظة كل مستخدم</p>
+        </div>
+        <div class="topbar-right">
+            <button class="btn btn-outline btn-sm" onclick="openRoleModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                إضافة دور
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="openUserModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                مستخدم جديد
+            </button>
+        </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <div class="tab active" data-tab="perms" onclick="switchTab(this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            الأدوار والصلاحيات
+            <span class="tab-count" id="rolesCount">0</span>
+        </div>
+        <div class="tab" data-tab="users" onclick="switchTab(this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            المستخدمون
+            <span class="tab-count" id="usersCount">0</span>
+        </div>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <!-- ══ STATS ══ -->
+        <div class="stats-row" id="statsRow" style="display:none;">
+            <div class="stat-card green">
+                <div class="stat-label">مستخدمون نشطون</div>
+                <div class="stat-val" id="statActive">0</div>
+                <div class="stat-sub">من إجمالي المستخدمين</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">إجمالي المستخدمين</div>
+                <div class="stat-val" id="statTotal">0</div>
+                <div class="stat-sub">في النظام</div>
+            </div>
+            <div class="stat-card gold">
+                <div class="stat-label">الأدوار المُعرَّفة</div>
+                <div class="stat-val" id="statRoles">0</div>
+                <div class="stat-sub">نوع صلاحيات</div>
+            </div>
+            <div class="stat-card red">
+                <div class="stat-label">غير نشطون</div>
+                <div class="stat-val" id="statInactive">0</div>
+                <div class="stat-sub">يحتاجون مراجعة</div>
+            </div>
+        </div>
+
+        <!-- ══ TAB: PERMISSIONS ══ -->
+        <div id="pane-perms" class="tab-pane active">
+            <div class="panel">
+                <div class="panel-head">
+                    <div class="panel-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        جدول الصلاحيات حسب الأدوار
+                    </div>
+                </div>
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th style="min-width:200px">الدور / المجموعة</th>
+                            <th class="center">عرض<br><span style="font-weight:400;opacity:.65;font-size:10px">View</span></th>
+                            <th class="center">إضافة<br><span style="font-weight:400;opacity:.65;font-size:10px">Add</span></th>
+                            <th class="center">تعديل<br><span style="font-weight:400;opacity:.65;font-size:10px">Update</span></th>
+                            <th class="center">حذف<br><span style="font-weight:400;opacity:.65;font-size:10px">Delete</span></th>
+                            <th class="center">نطاق البيانات</th>
+                            <th class="center">المستخدمون</th>
+                            <th class="center">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rolesBody"></tbody>
+                </table>
+                <div class="legend">
+                    <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> مسموح لجميع المحافظات</div>
+                    <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div> محدود بمحافظة المستخدم</div>
+                    <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div> محظور</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ TAB: USERS ══ -->
+        <div id="pane-users" class="tab-pane">
+            <div class="panel">
+                <div class="panel-head">
+                    <div class="panel-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        قائمة المستخدمين
+                    </div>
+                    <div class="panel-actions">
+                        <input type="text" class="search-input" placeholder="🔍 بحث بالاسم أو المستخدم..." id="searchInput" oninput="filterUsers()">
+                        <select class="filter-sel" id="filterRole" onchange="filterUsers()">
+                            <option value="">كل الأدوار</option>
+                        </select>
+                        <select class="filter-sel" id="filterStatus" onchange="filterUsers()">
+                            <option value="">كل الحالات</option>
+                            <option value="active">نشط</option>
+                            <option value="inactive">غير نشط</option>
+                        </select>
+                    </div>
+                </div>
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th>المستخدم</th>
+                            <th>اسم الدخول</th>
+                            <th>الدور</th>
+                            <th>المحافظة</th>
+                            <th>تاريخ الإنشاء</th>
+                            <th>الحالة</th>
+                            <th class="center">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB LOGIC REMOVED -->
+        <div id="pane-logic" class="tab-pane" style="display:none!important">
+        </div>
+
+    </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ════ MODAL: ADD/EDIT USER ════ -->
+<div class="modal-bg" id="userModal">
+    <div class="modal">
+        <div class="modal-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            <span id="userModalTitle">إضافة مستخدم جديد</span>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">الاسم الكامل <span class="req">*</span></label>
+                <input class="form-control" id="u-name" placeholder="مثال: أحمد محمد عبد الله" oninput="generateUsername()">
+            </div>
+            <div class="form-group">
+                <label class="form-label">اسم الدخول <span class="req">*</span></label>
+                <input class="form-control" id="u-username" placeholder="يتولد تلقائياً" readonly style="background:var(--cream);color:var(--text-m);cursor:not-allowed;">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">الدور <span class="req">*</span></label>
+                <select class="form-control" id="u-role" onchange="onRoleChange()">
+                    <option value="">— اختر الدور —</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">المحافظة <span class="req">*</span></label>
+                <select class="form-control" id="u-gov">
+                    <option value="all">جميع المحافظات</option>
+                    <option>رام الله والبيرة</option>
+                    <option>نابلس</option>
+                    <option>الخليل</option>
+                    <option>بيت لحم</option>
+                    <option>جنين</option>
+                    <option>طولكرم</option>
+                    <option>قلقيلية</option>
+                    <option>سلفيت</option>
+                    <option>أريحا والأغوار</option>
+                    <option>طوباس</option>
+                    <option>القدس</option>
+                    <option>غزة</option>
+                    <option>الشمال (غزة)</option>
+                    <option>خان يونس</option>
+                    <option>رفح</option>
+                    <option>الوسطى (غزة)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">كلمة المرور <span class="req" id="passReqMark">*</span></label>
+                <input class="form-control" id="u-pass" type="password" placeholder="كلمة مرور قوية (8+ أحرف)">
+            </div>
+            <div class="form-group">
+                <label class="form-label">الحالة</label>
+                <select class="form-control" id="u-status">
+                    <option value="active">نشط</option>
+                    <option value="inactive">غير نشط</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="notice-box notice-warn" id="govNotice">
+            ⚠️ هذا الدور مرتبط بمحافظة محددة. سيُقيَّد وصول المستخدم ببيانات المحافظة المختارة فقط، ولن يستطيع رؤية أو تعديل تراخيص المحافظات الأخرى.
+        </div>
+        <div class="notice-box notice-info" id="adminNotice">
+            ℹ️ هذا الدور يمنح وصولاً لجميع المحافظات. سيتم تجاهل حقل المحافظة لأغراض الفلترة.
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-primary" onclick="saveUser()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg>
+                حفظ
+            </button>
+            <button class="btn btn-outline" onclick="closeModal('userModal')">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<!-- ════ MODAL: ADD ROLE ════ -->
+<div class="modal-bg" id="roleModal">
+    <div class="modal">
+        <div class="modal-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            إضافة دور جديد
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">اسم الدور <span class="req">*</span></label>
+                <input class="form-control" id="r-name" placeholder="مثال: مدقق المحافظة">
+            </div>
+            <div class="form-group">
+                <label class="form-label">اللون التعريفي</label>
+                <input class="form-control" id="r-color" type="color" value="#C9A84C" style="height:38px;padding:4px 8px;cursor:pointer;">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">نطاق البيانات <span class="req">*</span></label>
+            <select class="form-control" id="r-scope">
+                <option value="all">كل المحافظات (Admin-level)</option>
+                <option value="gov">محافظة محددة فقط</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">الصلاحيات لكل وحدة</label>
+            <div class="perm-matrix">
+                <div class="pm-head">
+                    <span>الوحدة / الموديول</span>
+                    <span>عرض</span><span>إضافة</span><span>تعديل</span><span>حذف</span>
+                </div>
+                <div class="pm-row">
+                    <span>التراخيص</span>
+                    <span><input type="checkbox" id="p-lic-v" checked></span>
+                    <span><input type="checkbox" id="p-lic-a"></span>
+                    <span><input type="checkbox" id="p-lic-u"></span>
+                    <span><input type="checkbox" id="p-lic-d"></span>
+                </div>
+                <div class="pm-row">
+                    <span>التقارير</span>
+                    <span><input type="checkbox" id="p-rep-v" checked></span>
+                    <span><input type="checkbox" id="p-rep-a"></span>
+                    <span><input type="checkbox" id="p-rep-u"></span>
+                    <span><input type="checkbox" id="p-rep-d"></span>
+                </div>
+                <div class="pm-row">
+                    <span>المستخدمون</span>
+                    <span><input type="checkbox" id="p-usr-v"></span>
+                    <span><input type="checkbox" id="p-usr-a"></span>
+                    <span><input type="checkbox" id="p-usr-u"></span>
+                    <span><input type="checkbox" id="p-usr-d"></span>
+                </div>
+                <div class="pm-row">
+                    <span>سجل المراجعة</span>
+                    <span><input type="checkbox" id="p-aud-v"></span>
+                    <span><input type="checkbox" id="p-aud-a" disabled></span>
+                    <span><input type="checkbox" id="p-aud-u" disabled></span>
+                    <span><input type="checkbox" id="p-aud-d" disabled></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-primary" onclick="saveRole()">حفظ الدور</button>
+            <button class="btn btn-outline" onclick="closeModal('roleModal')">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+// DATA STORE — بيانات حقيقية من قاعدة البيانات فقط
+// ══════════════════════════════════════
+const GOVERNORATES = [
+    'رام الله والبيرة','نابلس','الخليل','بيت لحم','جنين','طولكرم',
+    'قلقيلية','سلفيت','أريحا والأغوار','طوباس','القدس',
+    'غزة','الشمال (غزة)','خان يونس','رفح','الوسطى (غزة)'
+];
+
+// تبدأ فارغة — تُملأ من الـ API فقط
+let ROLES = [];
+let USERS = [];
+
+let editingUserId = null;
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+    const raw = sessionStorage.getItem('currentUser');
+    if (!raw) { window.location.href = 'login.html'; return; }
+    const u = JSON.parse(raw);
+    const uname = u.username || u['User Name'] || '';
+    const isAdmin = u.isAdmin || u.scope === 'all' || uname.startsWith('Molg_') || uname.endsWith('_admin');
+    if (!isAdmin) { alert('ليس لديك صلاحية الوصول لهذه الصفحة'); history.back(); return; }
+
+    document.getElementById('sidebarUsername').textContent = uname;
+    document.getElementById('sidebarRole').textContent = isAdmin ? 'مدير النظام' : 'مستخدم';
+    document.getElementById('sidebarAvatar').textContent = uname[0] || 'م';
+
+    // عرض حالة تحميل أولية
+    showTableLoading();
+    loadFromServer();
+});
+
+function showTableLoading() {
+    document.getElementById('usersBody').innerHTML = `
+        <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-m);">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:.4;animation:spin 1s linear infinite">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                </svg>
+                <span style="font-size:13px">جاري تحميل المستخدمين من قاعدة البيانات...</span>
+            </div>
+        </td></tr>`;
+    document.getElementById('rolesBody').innerHTML = `
+        <tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text-m);font-size:13px;opacity:.6;">
+            جاري التحميل...
+        </td></tr>`;
+}
+
+async function loadFromServer() {
+    try {
+        const res = await fetch('/api/users-management');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        // استخدام الأدوار من الـ API إذا وُجدت، وإلا الأدوار الافتراضية
+        const ROLE_RENAME = { admin: 'Admin', molg: 'Molg_' };
+        if (data.roles && data.roles.length) {
+            ROLES = data.roles.map(r => ROLE_RENAME[r.id] ? { ...r, name: ROLE_RENAME[r.id] } : r);
+        } else {
+            // أدوار افتراضية إذا لم تُنشأ الجداول بعد
+            ROLES = [
+                { id:'admin',       name:'Admin',              color:'#27ae60', scope:'all', perms:{ lic:{v:true,a:true,u:true,d:true},  rep:{v:true}, usr:{v:true,a:true}, aud:{v:true}  } },
+                { id:'molg',        name:'Molg_',              color:'#C9A84C', scope:'all', perms:{ lic:{v:true,a:true,u:true,d:false}, rep:{v:true}, usr:{v:true,a:true}, aud:{v:true}  } },
+                { id:'directorate', name:'مديرية المحافظة',    color:'#e67e22', scope:'gov', perms:{ lic:{v:true,a:true,u:true,d:false}, rep:{v:true}, usr:{v:false},       aud:{v:false} } },
+                { id:'auditor',     name:'مدقق',               color:'#2980b9', scope:'gov', perms:{ lic:{v:true,a:false,u:false,d:false},rep:{v:true}, usr:{v:false},       aud:{v:true}  } },
+                { id:'viewer',      name:'مُطَّلِع',           color:'#8e44ad', scope:'gov', perms:{ lic:{v:true,a:false,u:false,d:false},rep:{v:true}, usr:{v:false},       aud:{v:false} } },
+            ];
+        }
+
+        // المستخدمون من قاعدة البيانات الحقيقية
+        USERS = data.users || [];
+
+        renderAll();
+    } catch(e) {
+        console.error('❌ loadFromServer error:', e);
+        document.getElementById('usersBody').innerHTML = `
+            <tr><td colspan="7"><div class="empty-state">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <p>تعذّر تحميل البيانات — تأكد من تشغيل الخادم</p>
+                <button class="btn btn-outline btn-sm" onclick="loadFromServer()" style="margin-top:10px">إعادة المحاولة</button>
+            </div></td></tr>`;
+        document.getElementById('rolesBody').innerHTML = '';
+    }
+}
+
+function renderAll() {
+    renderRoles();
+    renderUsers();
+    updateCounts();
+    populateRoleSelects();
+}
+
+// ══════════════════════════════════════
+// TABS
+// ══════════════════════════════════════
+function switchTab(el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    const id = el.dataset.tab;
+    document.getElementById('pane-'+id).classList.add('active');
+
+    const statsRow = document.getElementById('statsRow');
+    statsRow.style.display = (id === 'users') ? 'grid' : 'none';
+}
+
+// ══════════════════════════════════════
+// ROLES TABLE
+// ══════════════════════════════════════
+function piIcon(val, scope) {
+    if (!val) return '<span class="perm-icon pi-no" title="محظور">✗</span>';
+    if (scope === 'all') return '<span class="perm-icon pi-yes" title="كل المحافظات">✓</span>';
+    return '<span class="perm-icon pi-partial" title="محافظة المستخدم فقط">◉</span>';
+}
+
+function renderRoles() {
+    const tbody = document.getElementById('rolesBody');
+    if (!ROLES.length) { tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><p>لا توجد أدوار بعد</p></div></td></tr>'; return; }
+    tbody.innerHTML = ROLES.map((r,i) => {
+        const userCount = USERS.filter(u => u.role === r.id).length;
+        const scopeBadge = r.scope === 'all'
+            ? '<span class="badge badge-green">كل المحافظات</span>'
+            : '<span class="badge badge-orange">محافظة محددة</span>';
+        return `<tr>
+            <td><div class="role-name-cell">
+                <div class="role-dot" style="background:${r.color}"></div>
+                <span>${r.name}</span>
+            </div></td>
+            <td class="center">${piIcon(r.perms.lic?.v, r.scope)}</td>
+            <td class="center">${piIcon(r.perms.lic?.a, r.scope)}</td>
+            <td class="center">${piIcon(r.perms.lic?.u, r.scope)}</td>
+            <td class="center">${piIcon(r.perms.lic?.d, false)}</td>
+            <td class="center">${scopeBadge}</td>
+            <td class="center"><span class="badge badge-gold">${userCount} مستخدم</span></td>
+            <td class="center"><div class="action-btns">
+                <button class="icon-btn" title="تعديل" onclick="editRole(${i})">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+                ${i >= 2 ? `<button class="icon-btn del" title="حذف" onclick="deleteRole('${r.id}')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                </button>` : ''}
+            </div></td>
+        </tr>`;
+    }).join('');
+    document.getElementById('rolesCount').textContent = ROLES.length;
+}
+
+// ══════════════════════════════════════
+// USERS TABLE
+// ══════════════════════════════════════
+function renderUsers(list) {
+    const tbody = document.getElementById('usersBody');
+    const src = list !== undefined ? list : USERS;
+    if (!src.length) {
+        tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><p>لا يوجد مستخدمون</p></div></td></tr>';
+        return;
+    }
+    tbody.innerHTML = src.map(u => {
+        const role  = ROLES.find(r => r.id === u.role);
+        const rName = role ? role.name : (u.role || null);
+        // الأحرف الأولى من اسم المستخدم (وليس الاسم الكامل لأنه أحياناً مساوٍ لـ username)
+        const displayName = (u.name && u.name !== u.username) ? u.name : u.username;
+        const init = displayName.split(/[\s_\-]+/).map(w => w[0]).join('').toUpperCase().slice(0,2) || '?';
+
+        const statBadge = u.status === 'active'
+            ? '<span class="badge badge-green">نشط</span>'
+            : '<span class="badge badge-red">غير نشط</span>';
+
+        // Badge الدور — يُظهر تحذير إذا لم يُعيَّن دور بعد
+        let roleBadge;
+        if (!u.role) {
+            roleBadge = `<span class="badge badge-gray" title="لم يُعيَّن دور — اضغط تعديل">⚠ بدون دور</span>`;
+        } else if (role) {
+            roleBadge = `<span class="badge" style="background:${role.color}22;color:${role.color};border:1px solid ${role.color}44">${rName}</span>`;
+        } else {
+            roleBadge = `<span class="badge badge-gold">${rName}</span>`;
+        }
+
+        const dotColor = role ? role.color : '#aaa';
+
+        return `<tr>
+            <td><div class="user-cell">
+                <div class="avatar" style="background:${dotColor}22;color:${dotColor}">${init}</div>
+                <div>
+                    <div class="user-fullname">${u.username}</div>
+                    <div class="user-since">${u.createdAt || '—'}</div>
+                </div>
+            </div></td>
+            <td style="font-family:monospace;font-size:12px;color:var(--text-m)">${u.username}</td>
+            <td>${roleBadge}</td>
+            <td style="font-size:12px">${u.gov || '—'}</td>
+            <td style="font-size:12px;color:var(--text-m)">${u.createdAt || '—'}</td>
+            <td>${statBadge}</td>
+            <td><div class="action-btns">
+                <button class="icon-btn" title="تعديل / تعيين دور" onclick="editUser(${u.id})">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+                <button class="icon-btn" title="تغيير الحالة" onclick="toggleStatus(${u.id})">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+                </button>
+                <button class="icon-btn del" title="حذف" onclick="deleteUser(${u.id})">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                </button>
+            </div></td>
+        </tr>`;
+    }).join('');
+    document.getElementById('usersCount').textContent = USERS.length;
+}
+
+function filterUsers() {
+    const q      = (document.getElementById('searchInput').value || '').toLowerCase();
+    const role   = document.getElementById('filterRole').value;
+    const status = document.getElementById('filterStatus').value;
+    const filtered = USERS.filter(u => {
+        const matchQ = !q
+            || (u.name    || '').toLowerCase().includes(q)
+            || (u.username|| '').toLowerCase().includes(q)
+            || (u.gov     || '').includes(q);
+        const matchR = !role   || u.role === role;
+        const matchS = !status || u.status === status;
+        return matchQ && matchR && matchS;
+    });
+    renderUsers(filtered);
+}
+
+// ══════════════════════════════════════
+// COUNTS / STATS
+// ══════════════════════════════════════
+function updateCounts() {
+    const active   = USERS.filter(u => u.status === 'active').length;
+    const inactive = USERS.filter(u => u.status === 'inactive').length;
+    document.getElementById('statTotal').textContent   = USERS.length;
+    document.getElementById('statActive').textContent  = active;
+    document.getElementById('statInactive').textContent= inactive;
+    document.getElementById('statRoles').textContent   = ROLES.length;
+    document.getElementById('usersCount').textContent  = USERS.length;
+    document.getElementById('rolesCount').textContent  = ROLES.length;
+}
+
+function populateRoleSelects() {
+    const sel   = document.getElementById('u-role');
+    const fSel  = document.getElementById('filterRole');
+    const opts  = ROLES.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+    sel.innerHTML  = '<option value="">— اختر الدور —</option>' + opts;
+    fSel.innerHTML = '<option value="">كل الأدوار</option>' + opts;
+}
+
+// ══════════════════════════════════════
+// USER CRUD
+// ══════════════════════════════════════
+function openUserModal() {
+    editingUserId = null;
+    document.getElementById('userModalTitle').textContent = 'إضافة مستخدم جديد';
+    document.getElementById('passReqMark').style.display = 'inline';
+    ['u-name','u-username','u-pass'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('u-role').value   = '';
+    document.getElementById('u-gov').value    = 'all';
+    document.getElementById('u-status').value = 'active';
+    document.getElementById('govNotice').classList.remove('show');
+    document.getElementById('adminNotice').classList.remove('show');
+    document.getElementById('userModal').classList.add('open');
+    document.getElementById('u-gov').disabled = false;
+}
+
+function editUser(id) {
+    const u = USERS.find(x => x.id === id);
+    if (!u) return;
+    editingUserId = id;
+    document.getElementById('userModalTitle').textContent = 'تعديل بيانات المستخدم';
+    document.getElementById('passReqMark').style.display = 'none';
+    document.getElementById('u-name').value     = u.name;
+    document.getElementById('u-username').value = u.username;
+    document.getElementById('u-role').value     = u.role;
+    document.getElementById('u-status').value   = u.status;
+    document.getElementById('u-pass').value     = '';
+    // Set governorate
+    const govSel = document.getElementById('u-gov');
+    govSel.value = u.gov;
+    if (!govSel.value) govSel.value = 'all';
+    document.getElementById('userModal').classList.add('open');
+    onRoleChange();
+}
+
+function deleteUser(id) {
+    const u = USERS.find(x => x.id === id);
+    if (!u) return;
+    if (!confirm(`هل أنت متأكد من حذف المستخدم "${u.username}"؟`)) return;
+
+    fetch(`/api/users-management/user/${encodeURIComponent(u.username)}`, { method: 'DELETE' })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                showToast('تم حذف المستخدم', 'success');
+                showTableLoading();
+                loadFromServer();
+            } else {
+                showToast(data.message || 'فشل الحذف', 'error');
+            }
+        })
+        .catch(() => showToast('خطأ في الاتصال', 'error'));
+}
+
+function toggleStatus(id) {
+    const u = USERS.find(x => x.id === id);
+    if (!u || !u.role) { showToast('عيِّن دوراً للمستخدم أولاً', 'error'); return; }
+    const newStatus = u.status === 'active' ? 'inactive' : 'active';
+
+    fetch('/api/users-management/user', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            username:    u.username,
+            roleId:      u.role,
+            governorate: (u.gov === 'جميع المحافظات') ? null : u.gov,
+            fullName:    u.name || u.username,
+            status:      newStatus
+        })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            u.status = newStatus;
+            filterUsers();
+            updateCounts();
+            showToast('تم تحديث حالة المستخدم', 'success');
+        } else {
+            showToast(data.message || 'فشل التحديث', 'error');
+        }
+    })
+    .catch(() => showToast('خطأ في الاتصال', 'error'));
+}
+
+function generateUsername() {
+    const name   = (document.getElementById('u-name').value.trim().split(/\s+/)[0] || '').toLowerCase();
+    const roleId = document.getElementById('u-role').value;
+    if (!name || !roleId) { document.getElementById('u-username').value = name || ''; return; }
+    let username = '';
+    if      (roleId === 'admin')       username = name + '_Admin';
+    else if (roleId === 'molg')        username = 'Molg_' + name;
+    else if (roleId === 'directorate' || roleId === 'auditor') username = name + '_user';
+    else if (roleId === 'viewer')      username = name + '_view';
+    else                               username = name + '_user';
+    document.getElementById('u-username').value = username;
+}
+
+function onRoleChange() {
+    const rid  = document.getElementById('u-role').value;
+    const role = ROLES.find(r => r.id === rid);
+    const govSel     = document.getElementById('u-gov');
+    const govNotice  = document.getElementById('govNotice');
+    const adminNotice= document.getElementById('adminNotice');
+    govNotice.classList.remove('show');
+    adminNotice.classList.remove('show');
+    if (!role) { govSel.disabled = false; return; }
+    if (role.scope === 'all') {
+        govSel.value = 'all'; govSel.disabled = true;
+        adminNotice.classList.add('show');
+    } else {
+        govSel.disabled = false;
+        govNotice.classList.add('show');
+    }
+    generateUsername();
+}
+
+function saveUser() {
+    const name     = document.getElementById('u-name').value.trim();
+    const username = document.getElementById('u-username').value.trim();
+    const roleId   = document.getElementById('u-role').value;
+    const govSel   = document.getElementById('u-gov');
+    const gov      = govSel.options[govSel.selectedIndex]?.text || 'جميع المحافظات';
+    const status   = document.getElementById('u-status').value;
+    const pass     = document.getElementById('u-pass').value;
+
+    if (!username) { showToast('اسم الدخول مطلوب', 'error'); return; }
+    if (!roleId)   { showToast('يرجى اختيار الدور', 'error'); return; }
+    if (!editingUserId && !pass) { showToast('كلمة المرور مطلوبة عند إضافة مستخدم جديد', 'error'); return; }
+    if (pass && pass.length < 8) { showToast('كلمة المرور يجب أن تكون 8 أحرف على الأقل', 'error'); return; }
+
+    // فحص تكرار اسم الدخول
+    const duplicate = USERS.find(u => u.username === username && u.id !== editingUserId);
+    if (duplicate) { showToast('اسم الدخول "' + username + '" مستخدم مسبقاً، غيّر الاسم الكامل', 'error'); return; }
+
+    const role  = ROLES.find(r => r.id === roleId);
+    const color = role ? role.color : '#888';
+    const govValue = (gov === 'جميع المحافظات' || govSel.value === 'all') ? null : gov;
+    const isEdit = !!editingUserId;
+
+    // الـ server يتعامل مع INSERT أو UPDATE تلقائياً حسب وجود الـ username
+    fetch('/api/users-management/user', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            username,
+            roleId,
+            governorate: govValue,
+            fullName: name || username,
+            status,
+            password: pass || undefined,
+            createdBy: (JSON.parse(sessionStorage.getItem('currentUser') || '{}')).username
+        })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            showToast(isEdit ? 'تم تحديث المستخدم' : 'تم حفظ المستخدم', 'success');
+            closeModal('userModal');
+            showTableLoading();
+            loadFromServer(); // أعد تحميل من قاعدة البيانات
+        } else {
+            showToast(data.message || 'فشل الحفظ', 'error');
+        }
+    })
+    .catch(() => showToast('خطأ في الاتصال بالخادم', 'error'));
+}
+
+// ══════════════════════════════════════
+// ROLE CRUD
+// ══════════════════════════════════════
+function openRoleModal() {
+    document.getElementById('r-name').value  = '';
+    document.getElementById('r-color').value = '#C9A84C';
+    document.getElementById('r-scope').value = 'gov';
+    ['v','a','u','d'].forEach(p => {
+        ['lic','rep','usr','aud'].forEach(m => {
+            const el = document.getElementById(`p-${m}-${p}`);
+            if (el && !el.disabled) el.checked = false;
+        });
+    });
+    document.getElementById('p-lic-v').checked = true;
+    document.getElementById('p-rep-v').checked = true;
+    document.getElementById('roleModal').classList.add('open');
+}
+
+function editRole(idx) {
+    const r = ROLES[idx];
+    if (!r) return;
+    document.getElementById('r-name').value  = r.name;
+    document.getElementById('r-color').value = r.color;
+    document.getElementById('r-scope').value = r.scope;
+    // Set checkboxes
+    const modMap = {lic:'lic',rep:'rep',usr:'usr',aud:'aud'};
+    const permMap = {v:'v',a:'a',u:'u',d:'d'};
+    Object.entries(modMap).forEach(([m]) => {
+        Object.entries(permMap).forEach(([p]) => {
+            const el = document.getElementById(`p-${m}-${p}`);
+            if (el && !el.disabled) el.checked = !!(r.perms[m]?.[p]);
+        });
+    });
+    document.getElementById('roleModal').classList.add('open');
+}
+
+function deleteRole(id) {
+    if (USERS.find(u => u.role === id)) { showToast('لا يمكن حذف دور مرتبط بمستخدمين. نقّل المستخدمين أولاً.', 'error'); return; }
+    if (!confirm('هل أنت متأكد من حذف هذا الدور؟')) return;
+    const idx = ROLES.findIndex(r => r.id === id);
+    if (idx > -1) { ROLES.splice(idx, 1); renderAll(); showToast('تم حذف الدور', 'success'); }
+}
+
+function saveRole() {
+    const name  = document.getElementById('r-name').value.trim();
+    const color = document.getElementById('r-color').value;
+    const scope = document.getElementById('r-scope').value;
+    if (!name) { showToast('أدخل اسم الدور', 'error'); return; }
+    const perms = {
+        lic:{ v: document.getElementById('p-lic-v').checked, a: document.getElementById('p-lic-a').checked, u: document.getElementById('p-lic-u').checked, d: document.getElementById('p-lic-d').checked },
+        rep:{ v: document.getElementById('p-rep-v').checked, a: document.getElementById('p-rep-a').checked, u: document.getElementById('p-rep-u').checked, d: document.getElementById('p-rep-d').checked },
+        usr:{ v: document.getElementById('p-usr-v').checked, a: document.getElementById('p-usr-a').checked, u: document.getElementById('p-usr-u').checked, d: document.getElementById('p-usr-d').checked },
+        aud:{ v: document.getElementById('p-aud-v').checked }
+    };
+    const id = 'role_' + Date.now();
+    ROLES.push({ id, name, color, scope, perms });
+    renderAll();
+    closeModal('roleModal');
+    showToast('تم حفظ الدور بنجاح', 'success');
+}
+
+// ══════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-bg').forEach(bg => {
+    bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); });
+});
+
+function showToast(msg, type='success') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = `toast ${type} show`;
+    setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function logout() { sessionStorage.clear(); window.location.href = 'login.html'; }
+</script>
+</body>
+</html>

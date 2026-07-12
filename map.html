@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خريطة الرخص</title>
+    <style id="arcgis-map-css-placeholder"></style>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold:  #C9A84C;
+            --goldf: #a8852e;
+            --dark:  #756345;
+            --dark2: #453824;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html, body {
+            width:100%; height:100%; overflow:hidden;
+            font-family:'Cairo',sans-serif;
+            background:#1B3A40;
+        }
+
+        /* ══ هيدر ══ */
+        #pageHeader {
+            position:absolute; top:0; left:0; right:0; z-index:30;
+            height:44px;
+            background:linear-gradient(135deg,#1B3A40,#243f45);
+            border-bottom:1px solid rgba(201,168,76,0.35);
+            display:flex; align-items:center; justify-content:space-between;
+            padding:0 14px; flex-shrink:0;
+        }
+        #pageHeader .hdr-left {
+            display:flex; align-items:center; gap:8px;
+            font-weight:700; font-size:0.82rem; color:var(--gold);
+        }
+        #pageHeader .hdr-right {
+            display:flex; align-items:center; gap:6px;
+        }
+        .hdr-btn {
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(201,168,76,0.3);
+            border-radius:7px; color:#FAF7F2;
+            width:32px; height:32px; cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            transition:all 0.2s; position:relative;
+        }
+        .hdr-btn:hover { background:rgba(201,168,76,0.18); color:var(--gold); border-color:var(--gold); }
+        .hdr-btn svg { pointer-events:none; }
+        .hdr-btn .tip {
+            position:absolute; bottom:-30px; left:50%; transform:translateX(-50%);
+            background:rgba(27,58,64,0.95); color:#FAF7F2;
+            font-size:0.68rem; white-space:nowrap;
+            padding:3px 8px; border-radius:5px;
+            border:1px solid rgba(201,168,76,0.25);
+            pointer-events:none; opacity:0; transition:opacity 0.2s;
+        }
+        .hdr-btn:hover .tip { opacity:1; }
+
+        /* ══ حاوية الخريطة ══ */
+        #mapWrap {
+            position:absolute;
+            top:44px; left:0; right:0; bottom:0;
+            display:flex; flex-direction:column;
+        }
+
+        /* ══ شريط علوي داخل الماب ══ */
+        #mapTopBar {
+            background:linear-gradient(135deg,#1B3A40,#243f45);
+            color:#FAF7F2; padding:0 10px;
+            display:flex; align-items:center; justify-content:space-between;
+            gap:8px; border-bottom:1px solid rgba(201,168,76,0.35);
+            flex-shrink:0; height:40px;
+        }
+        #mapTopBar .bar-title {
+            display:flex;align-items:center;gap:6px;
+            font-weight:700;font-size:0.8rem;color:var(--gold);white-space:nowrap;
+        }
+        #mapTopBar .bar-actions {
+            display:flex;gap:5px;align-items:center;flex-shrink:0;position:relative;
+        }
+
+        /* ══ زر أداة ══ */
+        .tool-btn {
+            background:rgba(255,255,255,0.08);color:var(--gold);
+            border:1px solid rgba(201,168,76,0.35);border-radius:6px;
+            width:30px;height:30px;cursor:pointer;
+            display:flex;align-items:center;justify-content:center;
+            transition:background 0.2s;
+        }
+        .tool-btn:hover { background:rgba(201,168,76,0.2); }
+
+        /* ══ حاوية الخريطة الفعلية ══ */
+        #inlineMapContainer {
+            flex:1; position:relative; overflow:hidden;
+        }
+
+        /* ══ شريط سفلي ══ */
+        #mapBottomBar {
+            background:linear-gradient(135deg,#1B3A40,#243f45);
+            color:#FAF7F2; padding:0 10px;
+            display:flex; align-items:center; justify-content:space-between;
+            gap:10px; border-top:1px solid rgba(201,168,76,0.35);
+            flex-shrink:0; height:36px;
+            font-family:'Cairo',sans-serif; font-size:0.75rem; direction:ltr;
+        }
+
+        /* ══ شريط المقياس ══ */
+        #scaleBarWidget {
+            display:flex;flex-direction:column;align-items:flex-start;
+            justify-content:center;gap:1px;flex-shrink:0;margin-right:2px;
+        }
+
+        /* ══ لوحة القياس ══ */
+        #measurePanel {
+            display:none; position:fixed; z-index:9999;
+            min-width:240px;
+            background:linear-gradient(160deg,#1B3A40f8,#243f45f8);
+            border:1px solid rgba(201,168,76,0.45); border-radius:10px;
+            box-shadow:0 8px 28px rgba(0,0,0,0.55); backdrop-filter:blur(10px);
+            padding:12px; font-family:'Cairo',sans-serif; direction:rtl;
+        }
+
+        /* ══ لوحة البحث ══ */
+        #topSearchDropdown {
+            display:none; position:fixed; z-index:9999;
+            width:230px;
+            background:linear-gradient(160deg,#1B3A40f8,#243f45f8);
+            border:1px solid rgba(201,168,76,0.45); border-radius:10px;
+            box-shadow:0 8px 28px rgba(0,0,0,0.55); backdrop-filter:blur(10px);
+            padding:12px; font-family:'Cairo',sans-serif; direction:rtl;
+        }
+
+        /* ══ Popup ماركر ══ */
+        #markerPopup {
+            display:none; position:absolute; z-index:20;
+            background:linear-gradient(160deg,#1B3A40f8,#243f45f8);
+            border:1.5px solid rgba(201,168,76,0.55); border-radius:12px;
+            padding:10px 14px; min-width:180px;
+            box-shadow:0 6px 24px rgba(0,0,0,0.5);
+            font-family:'Cairo',sans-serif; backdrop-filter:blur(8px);
+        }
+
+        /* ══ لوادر ══ */
+        #inlineMapLoading {
+            position:absolute; inset:0; z-index:50; background:#1B3A40;
+            display:flex; flex-direction:column; align-items:center;
+            justify-content:center; gap:14px; color:#FAF7F2;
+            font-family:'Cairo',sans-serif;
+        }
+        @keyframes spin { to { transform:rotate(360deg); } }
+
+        /* ══ إخفاء UI زائد ══ */
+        .esri-attribution { display:none !important; }
+        .esri-ui-bottom-right .esri-component:not(.esri-zoom) { display:none !important; }
+        .esri-ui-top-right .esri-component,
+        .esri-ui-top-left .esri-component,
+        .esri-ui-bottom-left .esri-component { display:none !important; }
+
+        /* ══ إخفاء الشريط العلوي الداخلي (مدمج مع الهيدر) ══ */
+        #mapTopBar { display:none !important; }
+        /* إخفاء تلميح النقر لإضافة نقطة (صفحة عرض فقط) */
+        #inlineClickHint { display:none !important; }
+    </style>
+</head>
+<body>
+
+<!-- ══ هيدر الصفحة ══ -->
+<div id="pageHeader">
+    <div class="hdr-left">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+        </svg>
+        خريطة رخص البناء
+    </div>
+    <div class="hdr-right">
+        <!-- زر أدوات القياس -->
+        <button id="measureToggleBtn" class="hdr-btn" onclick="toggleMeasurePanel()" title="أدوات القياس">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="10" rx="2"/>
+                <line x1="6" y1="11" x2="6" y2="14"/>
+                <line x1="10" y1="11" x2="10" y2="13"/>
+                <line x1="14" y1="11" x2="14" y2="13"/>
+                <line x1="18" y1="11" x2="18" y2="14"/>
+            </svg>
+            <span class="tip">أدوات القياس</span>
+        </button>
+        <!-- زر البحث بالإحداثيات -->
+        <button id="mapSearchToggleBtn" class="hdr-btn" onclick="toggleTopSearch()" title="البحث بالإحداثيات">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <span class="tip">البحث</span>
+        </button>
+        <!-- رجوع للرئيسية -->
+        <button class="hdr-btn" onclick="window.location.href='home.html'" title="الرئيسية">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span class="tip">الرئيسية</span>
+        </button>
+    </div>
+</div>
+
+<!-- ══ حاوية الخريطة ══ -->
+<div id="mapWrap">
+
+    <!-- شريط علوي داخلي -->
+    <div id="mapTopBar">
+        <div class="bar-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+            </svg>
+            خريطة رخص البناء
+        </div>
+        <div class="bar-actions">
+
+            <!-- زر أدوات القياس -->
+            <button id="measureToggleBtn" class="tool-btn" onclick="toggleMeasurePanel()" title="أدوات القياس">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="10" rx="2"/>
+                    <line x1="6"  y1="11" x2="6"  y2="14"/>
+                    <line x1="10" y1="11" x2="10" y2="13"/>
+                    <line x1="14" y1="11" x2="14" y2="13"/>
+                    <line x1="18" y1="11" x2="18" y2="14"/>
+                </svg>
+            </button>
+
+            <!-- لوحة أدوات القياس — منقولة لـ body -->
+
+            <!-- زر البحث بالإحداثيات -->
+            <button id="mapSearchToggleBtn" class="tool-btn" onclick="toggleTopSearch()" title="البحث بالإحداثيات">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </button>
+
+            <!-- لوحة البحث — منقولة لـ body -->
+
+        </div>
+    </div>
+
+    <!-- حاوية الخريطة -->
+    <div id="inlineMapContainer">
+
+        <!-- أزرار Zoom -->
+        <div style="position:absolute;right:12px;top:10px;z-index:20;display:flex;flex-direction:column;gap:6px;">
+            <button onclick="mapZoomIn()" title="تكبير" style="width:36px;height:36px;padding:0;background:rgba(27,58,64,0.88);border:1.5px solid rgba(201,168,76,0.55);border-radius:8px;color:#C9A84C;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:900;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,0.4);transition:all 0.2s;backdrop-filter:blur(6px);" onmouseover="this.style.background='rgba(201,168,76,0.3)'" onmouseout="this.style.background='rgba(27,58,64,0.88)'">+</button>
+            <button onclick="mapZoomOut()" title="تصغير" style="width:36px;height:36px;padding:0;background:rgba(27,58,64,0.88);border:1.5px solid rgba(201,168,76,0.55);border-radius:8px;color:#C9A84C;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:900;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,0.4);transition:all 0.2s;backdrop-filter:blur(6px);" onmouseover="this.style.background='rgba(201,168,76,0.3)'" onmouseout="this.style.background='rgba(27,58,64,0.88)'">−</button>
+        </div>
+
+        <!-- تلميح النقر -->
+        <div id="inlineClickHint" style="position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:10;background:rgba(27,58,64,0.88);color:#FAF7F2;padding:5px 16px;border-radius:20px;font-size:0.78rem;pointer-events:none;border:1px solid rgba(201,168,76,0.4);font-family:'Cairo',sans-serif;white-space:nowrap;transition:opacity 0.4s;">
+            📍 انقر على الخريطة لتحديد موقع
+        </div>
+
+        <!-- لوادر -->
+        <div id="inlineMapLoading">
+            <div style="width:40px;height:40px;border:4px solid rgba(201,168,76,0.3);border-top-color:#C9A84C;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+            <div style="font-size:0.9rem;">جارٍ تحميل الصور الجوية...</div>
+        </div>
+
+        <!-- Popup الماركر -->
+        <div id="markerPopup">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <span id="popupLicNum" style="color:#C9A84C;font-weight:900;font-size:0.95rem;"></span>
+                <button onclick="hideMarkerPopup()" style="background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.5);font-size:0.9rem;padding:0 2px;line-height:1;">✕</button>
+            </div>
+            <div style="height:1px;background:rgba(201,168,76,0.25);margin-bottom:7px;"></div>
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font-size:0.75rem;">
+                <span style="color:rgba(255,255,255,0.5);">X</span><span id="popupX" style="color:#e8e0cc;font-weight:700;direction:ltr;"></span>
+                <span style="color:rgba(255,255,255,0.5);">Y</span><span id="popupY" style="color:#e8e0cc;font-weight:700;direction:ltr;"></span>
+            </div>
+        </div>
+
+        <!-- حاوية ArcGIS -->
+        <div id="inlineViewDiv" style="width:100%;height:100%;"></div>
+    </div>
+
+    <!-- شريط سفلي -->
+    <div id="mapBottomBar">
+        <!-- المقياس -->
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <button id="scaleToggleBtn" onclick="toggleScaleBox()" title="المقياس" style="background:rgba(255,255,255,0.08);border:1px solid rgba(201,168,76,0.35);border-radius:4px;color:#C9A84C;cursor:pointer;width:26px;height:24px;padding:0;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.2s;">
+                <svg width="18" height="14" viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="4" width="24" height="20" rx="1.5"/>
+                    <text x="13" y="18" text-anchor="middle" font-size="8" font-family="monospace" fill="currentColor" stroke="none" font-weight="700">1:500</text>
+                    <line x1="30" y1="4" x2="30" y2="24"/>
+                    <polyline points="27,7 30,4 33,7"/><polyline points="27,21 30,24 33,21"/>
+                    <line x1="27" y1="4" x2="33" y2="4"/><line x1="27" y1="24" x2="33" y2="24"/>
+                </svg>
+            </button>
+            <div id="scaleBox" style="display:flex;align-items:center;gap:4px;">
+                <span style="color:rgba(255,255,255,0.5);font-size:0.7rem;white-space:nowrap;">Scale 1:</span>
+                <select id="scalePresets" onchange="onScalePreset()" style="background:#243f45;border:1px solid rgba(201,168,76,0.4);border-radius:4px;color:#FAF7F2;font-size:0.75rem;height:24px;padding:0 4px;cursor:pointer;outline:none;appearance:auto;">
+                    <option value="500">1:500</option>
+                    <option value="1000">1:1,000</option>
+                    <option value="2000" selected>1:2,000</option>
+                    <option value="5000">1:5,000</option>
+                    <option value="10000">1:10,000</option>
+                    <option value="25000">1:25,000</option>
+                    <option value="50000">1:50,000</option>
+                    <option value="100000">1:100,000</option>
+                    <option value="250000">1:250,000</option>
+                    <option value="500000">1:500,000</option>
+                    <option value="1000000">1:1,000,000</option>
+                    <option value="2000000">1:2,000,000</option>
+                </select>
+            </div>
+            <!-- Scale Bar -->
+            <div id="scaleBarWidget">
+                <div style="display:flex;align-items:center;gap:0;">
+                    <div style="width:1px;height:7px;background:#C9A84C;flex-shrink:0;"></div>
+                    <div id="scaleBarLine" style="width:80px;height:3px;background:linear-gradient(to right,#C9A84C 50%,rgba(255,255,255,0.7) 50%);flex-shrink:0;transition:width 0.3s ease;"></div>
+                    <div style="width:1px;height:7px;background:#C9A84C;flex-shrink:0;"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;width:calc(80px + 2px);padding:0 1px;">
+                    <span style="font-size:0.6rem;color:rgba(255,255,255,0.55);">0</span>
+                    <span id="scaleBarLabel" style="font-size:0.6rem;color:#C9A84C;font-weight:700;white-space:nowrap;">100 م</span>
+                </div>
+            </div>
+        </div>
+        <!-- الإحداثيات -->
+        <div style="display:flex;align-items:center;gap:10px;direction:ltr;">
+            <span style="color:rgba(255,255,255,0.4);">Y</span>
+            <span style="color:#e8dfc8;font-weight:700;" id="mapInlineY">—</span>
+            <span style="color:rgba(255,255,255,0.25);">|</span>
+            <span style="color:rgba(255,255,255,0.4);">X</span>
+            <span style="color:#e8dfc8;font-weight:700;" id="mapInlineX">—</span>
+        </div>
+    </div>
+
+</div><!-- end mapWrap -->
+
+<script>
+// ══════════════════════════════════════════════════════
+// متغيرات عامة
+// ══════════════════════════════════════════════════════
+let _inlineMapView     = null;
+let _inlineMapMarker   = null;
+let _inlineMapLabelGraphic = null;
+let _inlineMapReady    = false;
+let _inlineSelectedX   = null;
+let _inlineSelectedY   = null;
+let _inlineDragging    = false;
+let _inlineDragGraphic = null;
+let _inlinePendingCoords = null;
+
+// ══════════════════════════════════════════════════════
+// تحميل الخريطة
+// ══════════════════════════════════════════════════════
+function initInlineMap() {
+    function loadArcGISSDK(callback) {
+        if (window.__arcgisSDKLoaded) { callback(); return; }
+        if (!document.getElementById('arcgis-sdk-css')) {
+            const link = document.createElement('link');
+            link.id = 'arcgis-sdk-css';
+            link.rel = 'stylesheet';
+            link.href = 'https://js.arcgis.com/4.29/esri/themes/light/main.css';
+            document.head.appendChild(link);
+        }
+        const script = document.createElement('script');
+        script.src = 'https://js.arcgis.com/4.29/';
+        script.onload = () => { window.__arcgisSDKLoaded = true; callback(); };
+        script.onerror = () => {
+            document.getElementById('inlineMapLoading').innerHTML =
+                '<div style="color:#e74c3c;font-family:Cairo,sans-serif;padding:20px;text-align:center;">❌ فشل تحميل ArcGIS SDK</div>';
+        };
+        document.head.appendChild(script);
+    }
+
+    loadArcGISSDK(() => {
+        fetch('/api/arcgis-token')
+            .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(data => {
+                if (!data.token) throw new Error('لا يوجد token');
+                loadInlineMapWithToken(data.token);
+            })
+            .catch(err => {
+                document.getElementById('inlineMapLoading').innerHTML =
+                    '<div style="color:#e74c3c;font-family:Cairo,sans-serif;padding:20px;text-align:center;">❌ فشل تحميل التوكن: ' + err.message + '</div>';
+            });
+    });
+}
+
+function loadInlineMapWithToken(token) {
+    require([
+        'esri/Map', 'esri/views/MapView', 'esri/layers/TileLayer',
+        'esri/geometry/Point', 'esri/Graphic',
+        'esri/geometry/SpatialReference',
+    ], function(EsriMap, MapView, TileLayer, Point, Graphic, SpatialReference) {
+
+        const palGrid = new SpatialReference({ wkid: 28191 });
+
+        // TileLayer يتصل عبر /api/arcgis-proxy على سيرفرنا
+        // /api/* يمر عبر IIS إلى Node.js — لا اتصال مباشر بـ orthophotos.geomolg.ps
+        const orthoLayer = new TileLayer({
+            url: '/api/arcgis-proxy/adaptor/rest/services/Orthophotos_WB_2025_15cm_tif_PG1923/MapServer',
+        });
+
+        // ── أيقونة البالون (نفس index.html) ──
+        const svgPin = `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="54" viewBox="0 0 44 54">
+          <defs>
+            <filter id="mshadow" x="-30%" y="-20%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.45)"/>
+            </filter>
+            <linearGradient id="mbg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2d6b75"/>
+              <stop offset="100%" stop-color="#1B3A40"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="22" cy="52" rx="5" ry="1.8" fill="rgba(0,0,0,0.2)"/>
+          <path d="M4,4 Q4,1 7,1 L37,1 Q40,1 40,4 L40,34 Q40,37 37,37 L25,37 L22,50 L19,37 L7,37 Q4,37 4,34 Z"
+                fill="url(#mbg)" filter="url(#mshadow)"/>
+          <path d="M4,4 Q4,1 7,1 L37,1 Q40,1 40,4 L40,34 Q40,37 37,37 L25,37 L22,50 L19,37 L7,37 Q4,37 4,34 Z"
+                fill="none" stroke="#C9A84C" stroke-width="1.8"/>
+          <rect x="6" y="3" width="32" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
+          <path d="M16,13 Q16,10 19,10 L25,10 Q28,10 28,13" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="11" y="13" width="22" height="16" rx="2.5" fill="white" opacity="0.95"/>
+          <line x1="11" y1="21" x2="33" y2="21" stroke="#1B3A40" stroke-width="1.8"/>
+          <rect x="19.5" y="18.5" width="5" height="5" rx="1" fill="#C9A84C"/>
+        </svg>`;
+
+        const pinSymbol = {
+            type: 'picture-marker',
+            url: 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgPin))),
+            width: '44px', height: '54px',
+            xoffset: 0, yoffset: 27
+        };
+
+        function makeLabelSvg(licNum, x, y) {
+            const line1 = licNum ? `رخصة: ${licNum}` : 'موقع البناء';
+            const w = 160, h = 54, r = 10, arrowH = 10, totalH = h + arrowH;
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${totalH}" viewBox="0 0 ${w} ${totalH}">
+              <defs>
+                <filter id="lsh2" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="rgba(0,0,0,0.6)"/>
+                </filter>
+                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#243f45"/>
+                  <stop offset="100%" stop-color="#1a3035"/>
+                </linearGradient>
+              </defs>
+              <rect x="1" y="1" width="${w-2}" height="${h-2}" rx="${r}" ry="${r}" fill="url(#bgGrad)" filter="url(#lsh2)" opacity="0.97"/>
+              <rect x="1" y="1" width="${w-2}" height="${h-2}" rx="${r}" ry="${r}" fill="none" stroke="#C9A84C" stroke-width="1.8"/>
+              <rect x="1" y="1" width="${w-2}" height="20" rx="${r}" ry="${r}" fill="rgba(201,168,76,0.18)"/>
+              <rect x="1" y="15" width="${w-2}" height="6" fill="rgba(201,168,76,0.18)"/>
+              <circle cx="14" cy="11" r="3" fill="#C9A84C" opacity="0.7"/>
+              <text x="${w/2}" y="15" text-anchor="middle" font-family="Cairo,Arial,sans-serif" font-size="12" font-weight="900" fill="#C9A84C">${line1}</text>
+              <line x1="10" y1="22" x2="${w-10}" y2="22" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+              <text x="10" y="36" text-anchor="start" font-family="monospace,Arial" font-size="9.5" font-weight="400" fill="rgba(255,255,255,0.45)">X</text>
+              <text x="22" y="36" text-anchor="start" font-family="monospace,Arial" font-size="10.5" font-weight="700" fill="#e8dfc8">${Number(x).toFixed(1)}</text>
+              <text x="10" y="50" text-anchor="start" font-family="monospace,Arial" font-size="9.5" font-weight="400" fill="rgba(255,255,255,0.45)">Y</text>
+              <text x="22" y="50" text-anchor="start" font-family="monospace,Arial" font-size="10.5" font-weight="700" fill="#e8dfc8">${Number(y).toFixed(1)}</text>
+              <polygon points="${w/2-9},${h} ${w/2+9},${h} ${w/2},${totalH-1}" fill="#1a3035"/>
+              <line x1="${w/2-8}" y1="${h}" x2="${w/2}" y2="${totalH-2}" stroke="#C9A84C" stroke-width="1.6"/>
+              <line x1="${w/2+8}" y1="${h}" x2="${w/2}" y2="${totalH-2}" stroke="#C9A84C" stroke-width="1.6"/>
+            </svg>`;
+        }
+
+        const view = new MapView({
+            container: 'inlineViewDiv',
+            map: new EsriMap({ layers: [orthoLayer] }),
+            center: new Point({ x: 173062, y: 150867, spatialReference: palGrid }),
+            scale: 2000,
+            spatialReference: palGrid,
+            ui: { components: [] },
+            padding: { top: 10 },
+        });
+
+        window.__inlineMapModules = { Point, Graphic, palGrid, pinSymbol, makeLabelSvg };
+        _inlineMapView = view;
+        window._inlineMapView = view;
+
+        view.watch('scale', s => { syncScaleInput(s); updateScaleBar(s); });
+        updateScaleBar(2000);
+
+        // تحديث الإحداثيات عند تحريك الماوس
+        view.on('pointer-move', evt => {
+            if (_inlineDragging) return;
+            const pt = view.toMap({ x: evt.x, y: evt.y });
+            if (pt) {
+                document.getElementById('mapInlineX').textContent = pt.x.toFixed(2);
+                document.getElementById('mapInlineY').textContent = pt.y.toFixed(2);
+            }
+            if (_inlineMapMarker && !window._measureActive) {
+                view.hitTest({ x: evt.x, y: evt.y }).then(hit => {
+                    if (!_inlineDragging && !window._measureActive) {
+                        view.container.style.cursor =
+                            hit.results.find(r => r.graphic === _inlineMapMarker) ? 'grab' : '';
+                    }
+                });
+            }
+        });
+
+        // عرض فقط — النقر للقياس فقط، لا يُضاف ماركر جديد
+        view.on('click', evt => {
+            const pt = view.toMap({ x: evt.x, y: evt.y });
+            if (!pt) return;
+            if (window._measureActive && typeof window._measureHandleClick === 'function') {
+                window._measureHandleClick(pt);
+            }
+        });
+
+        view.on('double-click', evt => {
+            if (window._measureActive && typeof window._measureHandleDblClick === 'function') {
+                const pt = view.toMap({ x: evt.x, y: evt.y });
+                if (pt) window._measureHandleDblClick(pt);
+            }
+        });
+
+        view.when(() => {
+            document.getElementById('inlineMapLoading').style.display = 'none';
+            syncScaleInput(view.scale);
+            _inlineMapReady = true;
+            // إخفاء التلميح بعد 3 ثواني
+            setTimeout(() => {
+                const h = document.getElementById('inlineClickHint');
+                if (h) { h.style.opacity='0'; setTimeout(()=>h.style.display='none',400); }
+            }, 3000);
+
+            // ══ تحميل كل الرخص التي لها إحداثيات ══
+            loadAllLicenseMarkers(view, Point, Graphic, palGrid);
+        }).catch(err => {
+            document.getElementById('inlineMapLoading').innerHTML =
+                '<div style="color:#e74c3c;font-family:Cairo,sans-serif;padding:20px;text-align:center;">خطأ في تحميل الخريطة: ' + err.message + '</div>';
+        });
+    });
+}
+
+// ══ وضع الماركر ══
+function placeInlineMarker(x, y) {
+    if (!_inlineMapView || !window.__inlineMapModules) return;
+    const { Point, Graphic, palGrid, pinSymbol, makeLabelSvg } = window.__inlineMapModules;
+
+    if (_inlineMapMarker) _inlineMapView.graphics.remove(_inlineMapMarker);
+    if (_inlineMapLabelGraphic) _inlineMapView.graphics.remove(_inlineMapLabelGraphic);
+
+    const pt = new Point({ x, y, spatialReference: palGrid });
+    _inlineMapMarker = new Graphic({ geometry: pt, symbol: pinSymbol });
+    _inlineMapView.graphics.add(_inlineMapMarker);
+
+    const labelSvg = makeLabelSvg('', x, y);
+    _inlineMapLabelGraphic = new Graphic({
+        geometry: pt,
+        symbol: {
+            type: 'picture-marker',
+            url: 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(labelSvg))),
+            width: '160px', height: '64px',
+            xoffset: 0, yoffset: 95
+        }
+    });
+    _inlineMapView.graphics.add(_inlineMapLabelGraphic);
+    _inlineSelectedX = x; _inlineSelectedY = y;
+}
+
+// ══ تحميل ماركرز جميع الرخص من قاعدة البيانات ══
+let _licenseGraphics = [];
+
+function loadAllLicenseMarkers(view, Point, Graphic, palGrid) {
+    fetch('/api/map-licenses')
+        .then(r => r.json())
+        .then(res => {
+            if (!res.success || !res.data || res.data.length === 0) return;
+
+            const svgDot = `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="54" viewBox="0 0 44 54">
+              <defs>
+                <filter id="mshadow" x="-30%" y="-20%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.45)"/>
+                </filter>
+                <linearGradient id="mbg" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#2d6b75"/>
+                  <stop offset="100%" stop-color="#1B3A40"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="22" cy="52" rx="5" ry="1.8" fill="rgba(0,0,0,0.2)"/>
+              <path d="M4,4 Q4,1 7,1 L37,1 Q40,1 40,4 L40,34 Q40,37 37,37 L25,37 L22,50 L19,37 L7,37 Q4,37 4,34 Z"
+                    fill="url(#mbg)" filter="url(#mshadow)"/>
+              <path d="M4,4 Q4,1 7,1 L37,1 Q40,1 40,4 L40,34 Q40,37 37,37 L25,37 L22,50 L19,37 L7,37 Q4,37 4,34 Z"
+                    fill="none" stroke="#C9A84C" stroke-width="1.8"/>
+              <rect x="6" y="3" width="32" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
+              <path d="M16,13 Q16,10 19,10 L25,10 Q28,10 28,13" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="11" y="13" width="22" height="16" rx="2.5" fill="white" opacity="0.95"/>
+              <line x1="11" y1="21" x2="33" y2="21" stroke="#1B3A40" stroke-width="1.8"/>
+              <rect x="19.5" y="18.5" width="5" height="5" rx="1" fill="#C9A84C"/>
+            </svg>`;
+
+            const dotSymbol = {
+                type: 'picture-marker',
+                url: 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgDot))),
+                width: '44px', height: '54px',
+                xoffset: 0, yoffset: 27
+            };
+
+            _licenseGraphics.forEach(g => { try { view.graphics.remove(g); } catch(e){} });
+            _licenseGraphics = [];
+
+            res.data.forEach(lic => {
+                const x = parseFloat(lic.X_Coordinate);
+                const y = parseFloat(lic.Y_Coordinate);
+                if (!isFinite(x) || !isFinite(y)) return;
+                const pt = new Point({ x, y, spatialReference: palGrid });
+                const g  = new Graphic({ geometry: pt, symbol: dotSymbol, attributes: lic });
+                view.graphics.add(g);
+                _licenseGraphics.push(g);
+            });
+
+            // النقر على ماركر رخصة
+            view.on('click', evt => {
+                if (window._measureActive) return;
+                view.hitTest({ x: evt.x, y: evt.y }).then(hit => {
+                    const licHit = hit.results.find(r => _licenseGraphics.includes(r.graphic));
+                    if (licHit) {
+                        showLicensePopup(licHit.graphic.attributes, evt.native.clientX, evt.native.clientY);
+                    } else {
+                        hideLicensePopup();
+                    }
+                });
+            });
+
+            // عداد على شريط العنوان
+            const titleEl = document.querySelector('#mapTopBar .bar-title');
+            if (titleEl && !document.getElementById('licCounterBadge')) {
+                const badge = document.createElement('span');
+                badge.id = 'licCounterBadge';
+                badge.style.cssText = 'font-size:0.68rem;color:rgba(255,255,255,0.45);white-space:nowrap;margin-right:8px;';
+                badge.textContent = '| ' + res.data.length + ' رخصة على الخريطة';
+                titleEl.appendChild(badge);
+            }
+        })
+        .catch(err => console.warn('تحميل الرخص:', err));
+}
+
+function showLicensePopup(attr, clientX, clientY) {
+    let popup = document.getElementById('licensePopup');
+    if (!popup) {
+        popup = document.createElement('div');
+        popup.id = 'licensePopup';
+        document.body.appendChild(popup);
+    }
+
+    const licNum    = attr.licenseNumber || attr.paperLicenseNumber || attr.LicenseID || '—';
+    const owner     = attr.ownerName     || '—';
+    const community = attr.community     || '—';
+    const gov       = attr.governorate   || '';
+    const usage     = attr.usageType     || '—';
+    const proc      = attr.procedureType || '';
+    const date      = attr.licenseIssueDate ? String(attr.licenseIssueDate).slice(0,10) : '—';
+    const x         = parseFloat(attr.X_Coordinate).toFixed(1);
+    const y         = parseFloat(attr.Y_Coordinate).toFixed(1);
+
+    const row = (label, value) => `
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span style="font-size:0.7rem;color:rgba(255,255,255,0.4);white-space:nowrap;flex-shrink:0;">${label}</span>
+            <span style="font-size:0.78rem;font-weight:700;color:#FAF7F2;text-align:left;">${value}</span>
+        </div>`;
+
+    popup.style.cssText = `
+        position:fixed; z-index:9999;
+        width:240px;
+        background:linear-gradient(160deg,#162e33,#1e3c42);
+        border:1px solid rgba(201,168,76,0.35);
+        border-radius:12px;
+        box-shadow:0 12px 40px rgba(0,0,0,0.6);
+        font-family:Cairo,sans-serif;
+        backdrop-filter:blur(12px);
+        direction:rtl;
+        color:#FAF7F2;
+        overflow:hidden;
+    `;
+
+    popup.innerHTML = `
+        <!-- هيدر -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:rgba(201,168,76,0.12);border-bottom:1px solid rgba(201,168,76,0.2);">
+            <span style="font-size:0.95rem;font-weight:900;color:#C9A84C;">رخصة ${licNum}</span>
+            <button onclick="hideLicensePopup()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:6px;cursor:pointer;color:rgba(255,255,255,0.5);width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;">✕</button>
+        </div>
+
+        <!-- التفاصيل -->
+        <div style="padding:4px 12px 6px;">
+            ${row('المالك', owner)}
+            ${row('الموقع', community + (gov ? ' / ' + gov : ''))}
+            ${row('الاستعمال', usage + (proc ? ' · ' + proc : ''))}
+            ${row('تاريخ الإصدار', date)}
+            <div style="display:flex;justify-content:space-between;padding:5px 0;gap:8px;">
+                <span style="font-size:0.7rem;color:rgba(255,255,255,0.4);">X</span>
+                <span style="font-size:0.75rem;color:#e8dfc8;font-weight:600;direction:ltr;">${x}</span>
+                <span style="font-size:0.7rem;color:rgba(255,255,255,0.25);">|</span>
+                <span style="font-size:0.7rem;color:rgba(255,255,255,0.4);">Y</span>
+                <span style="font-size:0.75rem;color:#e8dfc8;font-weight:600;direction:ltr;">${y}</span>
+            </div>
+        </div>
+
+        <!-- زر -->
+        ${attr.LicenseID ? `
+        <div style="padding:0 10px 10px;">
+            <a href="index.html?edit=${attr.LicenseID}" style="display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#C9A84C,#a8852e);color:#1B3A40;border-radius:8px;padding:7px;font-family:Cairo,sans-serif;font-weight:900;font-size:0.78rem;text-decoration:none;box-shadow:0 3px 10px rgba(201,168,76,0.3);">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1B3A40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                فتح الرخصة
+            </a>
+        </div>` : '<div style="height:6px;"></div>'}
+    `;
+
+    const pw = 240, ph = 260;
+    let left = clientX - pw - 12;
+    let top  = clientY - ph / 2;
+    if (left < 8) left = clientX + 14;
+    if (top < 8) top = 8;
+    if (top + ph > window.innerHeight - 8) top = window.innerHeight - ph - 8;
+    popup.style.left = left + 'px';
+    popup.style.top  = top  + 'px';
+    popup.style.display = 'block';
+}
+
+function hideLicensePopup() {
+    const p = document.getElementById('licensePopup');
+    if (p) p.style.display = 'none';
+}
+
+// ══ البحث بالإحداثيات ══
+function toggleTopSearch() {
+    const dd = document.getElementById('topSearchDropdown');
+    const btn = document.getElementById('mapSearchToggleBtn');
+    const isOpen = dd.style.display === 'block';
+    dd.style.display = isOpen ? 'none' : 'block';
+    btn.style.background = isOpen ? 'rgba(255,255,255,0.08)' : 'rgba(201,168,76,0.2)';
+    if (!isOpen) {
+        const btn2 = document.getElementById('mapSearchToggleBtn');
+        const rect = btn2.getBoundingClientRect();
+        const pw = 230;
+        let left = rect.left + rect.width - pw;
+        if (left < 4) left = 4;
+        dd.style.top = (rect.bottom + 6) + 'px';
+        dd.style.left = left + 'px';
+        setTimeout(() => {
+            document.addEventListener('click', function closeDD(e) {
+                if (!dd.contains(e.target) && e.target !== btn2) {
+                    dd.style.display = 'none';
+                    btn2.style.background = 'rgba(255,255,255,0.08)';
+                    document.removeEventListener('click', closeDD);
+                }
+            });
+        }, 10);
+    }
+}
+
+function onCoordSystemChange() {
+    const sys = document.getElementById('coordSystemSelect').value;
+    const lx = document.getElementById('topSearchLabelX');
+    const ly = document.getElementById('topSearchLabelY');
+    const ix = document.getElementById('topSearchX');
+    const iy = document.getElementById('topSearchY');
+    if (sys === 'latlong') {
+        lx.textContent = 'Lng'; ly.textContent = 'Lat';
+        ix.placeholder = '35.2000'; iy.placeholder = '32.2000';
+        ix.step = '0.000001'; iy.step = '0.000001';
+    } else if (sys === 'ddm') {
+        lx.textContent = 'Lng'; ly.textContent = 'Lat';
+        ix.placeholder = '35 12.000'; iy.placeholder = '32 12.000';
+        ix.type = 'text'; iy.type = 'text';
+    } else {
+        lx.textContent = 'X'; ly.textContent = 'Y';
+        ix.placeholder = '173062'; iy.placeholder = '150867';
+        ix.step = '0.01'; iy.step = '0.01';
+        ix.type = 'number'; iy.type = 'number';
+    }
+}
+
+function doTopSearch() {
+    const sys = document.getElementById('coordSystemSelect').value;
+    const xRaw = document.getElementById('topSearchX').value.trim();
+    const yRaw = document.getElementById('topSearchY').value.trim();
+    const errEl = document.getElementById('topSearchError');
+    errEl.style.display = 'none';
+    let finalX, finalY;
+    if (sys === 'latlong') {
+        const lng = parseFloat(xRaw), lat = parseFloat(yRaw);
+        if (!isFinite(lng) || !isFinite(lat)) { errEl.style.display='block'; return; }
+        const c = wgs84ToPalGrid(lat, lng); finalX = c.x; finalY = c.y;
+    } else if (sys === 'ddm') {
+        function parseDDM(s) { const p = s.trim().split(/\s+/); if (p.length < 2) return NaN; return parseFloat(p[0]) + parseFloat(p[1]) / 60; }
+        const lng = parseDDM(xRaw), lat = parseDDM(yRaw);
+        if (!isFinite(lng) || !isFinite(lat)) { errEl.style.display='block'; return; }
+        const c = wgs84ToPalGrid(lat, lng); finalX = c.x; finalY = c.y;
+    } else {
+        finalX = parseFloat(xRaw); finalY = parseFloat(yRaw);
+        if (!isFinite(finalX) || !isFinite(finalY)) { errEl.style.display='block'; return; }
+    }
+    if (!window.__inlineMapModules) { errEl.style.display='block'; return; }
+    const { Point, palGrid } = window.__inlineMapModules;
+    placeInlineMarker(finalX, finalY);
+    window._inlineMapView.goTo(
+        { target: new Point({ x: finalX, y: finalY, spatialReference: palGrid }), scale: 2000 },
+        { duration: 900, easing: 'ease-in-out' }
+    );
+    document.getElementById('topSearchDropdown').style.display = 'none';
+    document.getElementById('mapSearchToggleBtn').style.background = 'rgba(255,255,255,0.08)';
+}
+
+function wgs84ToPalGrid(lat, lng) {
+    const x = (lng - 34.2231) * 131560;
+    const y = (lat - 29.6896) * 110940;
+    return { x: Math.round(x), y: Math.round(y) };
+}
+
+// ══ Zoom ══
+function mapZoomIn()  { if (window._inlineMapView) window._inlineMapView.zoom = (window._inlineMapView.zoom || 12) + 1; }
+function mapZoomOut() { if (window._inlineMapView) window._inlineMapView.zoom = Math.max(1, (window._inlineMapView.zoom || 12) - 1); }
+
+// ══ Scale Bar ══
+function updateScaleBar(scale) {
+    const barEl = document.getElementById('scaleBarLine');
+    const labelEl = document.getElementById('scaleBarLabel');
+    if (!barEl || !labelEl) return;
+    const pxToMeter = 0.000265;
+    const realMetersFor80px = scale * 80 * pxToMeter;
+    const niceValues = [1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000];
+    const nice = niceValues.reduce((prev, cur) =>
+        Math.abs(cur - realMetersFor80px) < Math.abs(prev - realMetersFor80px) ? cur : prev);
+    const newPx = Math.round(nice / (scale * pxToMeter));
+    const clampedPx = Math.max(30, Math.min(newPx, 120));
+    barEl.style.width = clampedPx + 'px';
+    const labelRow = labelEl.parentElement;
+    if (labelRow) labelRow.style.width = (clampedPx + 2) + 'px';
+    labelEl.textContent = nice >= 1000 ? (nice / 1000) + ' كم' : nice + ' م';
+}
+
+function toggleScaleBox() {
+    const box = document.getElementById('scaleBox');
+    const btn = document.getElementById('scaleToggleBtn');
+    const isVisible = box.style.display !== 'none';
+    box.style.display = isVisible ? 'none' : 'flex';
+    btn.style.background = isVisible ? 'rgba(255,255,255,0.08)' : 'rgba(201,168,76,0.25)';
+}
+
+function onScalePreset() {
+    const val = document.getElementById('scalePresets').value;
+    if (!val) return;
+    if (window._inlineMapView) window._inlineMapView.scale = parseFloat(val);
+}
+
+function syncScaleInput(scale) {
+    const rounded = Math.round(scale);
+    const sel = document.getElementById('scalePresets');
+    if (sel) {
+        const closest = [...sel.options].reduce((best, opt) =>
+            Math.abs(parseFloat(opt.value) - rounded) < Math.abs(parseFloat(best.value) - rounded) ? opt : best);
+        sel.value = closest.value;
+    }
+}
+
+// ══ Popup الماركر ══
+function showMarkerPopup(screenX, screenY, licNum, x, y) {
+    const popup = document.getElementById('markerPopup');
+    const container = document.getElementById('inlineMapContainer');
+    const rect = container.getBoundingClientRect();
+    document.getElementById('popupLicNum').textContent = licNum ? `رخصة: ${licNum}` : 'موقع البناء';
+    document.getElementById('popupX').textContent = Number(x).toFixed(2);
+    document.getElementById('popupY').textContent = Number(y).toFixed(2);
+    let left = screenX - rect.left - 90;
+    let top  = screenY - rect.top  - 115;
+    left = Math.max(5, Math.min(left, rect.width - 195));
+    top  = Math.max(5, top);
+    popup.style.left = left + 'px';
+    popup.style.top  = top  + 'px';
+    popup.style.display = 'block';
+}
+function hideMarkerPopup() {
+    const p = document.getElementById('markerPopup');
+    if (p) p.style.display = 'none';
+}
+
+// ══════════════════════════════════════════════════════
+// Measure Tool — نفس index.html
+// ══════════════════════════════════════════════════════
+(function() {
+    let _mode = null, _pts = [], _graphics = [], _lineGraphic = null;
+    let _moveHandler = null, _previewGraphic = null;
+
+    window.toggleMeasurePanel = function() {
+        const panel = document.getElementById('measurePanel');
+        const btn   = document.getElementById('measureToggleBtn');
+        const isOpen = panel.style.display !== 'none';
+        if (isOpen) { panel.style.display='none'; btn.style.background='rgba(255,255,255,0.08)'; _stop(); return; }
+        const rect = btn.getBoundingClientRect();
+        panel.style.display = 'block';
+        const pw = panel.offsetWidth || 240;
+        let left = rect.left + rect.width - pw;
+        if (left < 4) left = 4;
+        panel.style.top  = (rect.bottom + 6) + 'px';
+        panel.style.left = left + 'px';
+        btn.style.background = 'rgba(201,168,76,0.25)';
+        setTimeout(() => {
+            document.addEventListener('click', function _close(e) {
+                const p2 = document.getElementById('measurePanel');
+                const b2 = document.getElementById('measureToggleBtn');
+                if (p2 && !p2.contains(e.target) && !b2.contains(e.target)) {
+                    if (window._measureActive) return;
+                    p2.style.display = 'none'; b2.style.background = 'rgba(255,255,255,0.08)';
+                    _stop(); document.removeEventListener('click', _close);
+                }
+            });
+        }, 10);
+    };
+
+    window.activateMeasure = function(mode) {
+        _stop();
+        const view = window._inlineMapView;
+        const mods = window.__inlineMapModules;
+        if (!view || !mods) { _showResult('تنبيه','افتح الخريطة أولاً',''); return; }
+        _mode = mode; _pts = []; window._measureActive = true;
+        ['Distance','Area','Point'].forEach(m => {
+            const b = document.getElementById('measure'+m+'Btn');
+            if (b) b.style.background = 'rgba(255,255,255,0.07)';
+        });
+        const ids = { distance:'Distance', area:'Area', point:'Point' };
+        const ab = document.getElementById('measure'+ids[mode]+'Btn');
+        if (ab) ab.style.background = 'rgba(201,168,76,0.28)';
+        view.container.style.cursor = 'crosshair';
+        const hint = mode==='point' ? 'انقر على الخريطة لأخذ الإحداثيات'
+                   : mode==='distance' ? 'انقر لبدء — دبل كليك لإنهاء'
+                   : 'انقر لرسم المضلع — دبل كليك لإنهاء';
+        _showResult(mode==='point'?'إحداثيات نقطة':mode==='distance'?'قياس مسافة':'قياس مساحة', hint, '');
+
+        window._measureHandleClick = function(pt) {
+            if (_mode === 'point') {
+                _clearGraphics(); _addDot({ x: pt.x, y: pt.y });
+                _showResult('إحداثيات النقطة','X: ' + pt.x.toFixed(2),'Y: ' + pt.y.toFixed(2)); return;
+            }
+            _pts.push({ x: pt.x, y: pt.y }); _addDot({ x: pt.x, y: pt.y });
+            _redrawLine(false); _calcAndShow(false);
+        };
+        window._measureHandleDblClick = function(pt) {
+            if (_pts.length < 2) return;
+            _redrawLine(true); _calcAndShow(true);
+            if (_moveHandler) { _moveHandler.remove(); _moveHandler = null; }
+            if (_previewGraphic) { try { window._inlineMapView.graphics.remove(_previewGraphic); } catch(e){} _previewGraphic = null; }
+        };
+        if (mode !== 'point') {
+            _moveHandler = view.on('pointer-move', function(evt) {
+                if (!window._measureActive || _pts.length === 0) return;
+                const pt = view.toMap({ x: evt.x, y: evt.y });
+                if (!pt) return;
+                _redrawPreviewLine({ x: pt.x, y: pt.y });
+            });
+        }
+    };
+
+    window.clearMeasure = function() {
+        _stop();
+        document.getElementById('measureResult').style.display = 'none';
+        ['Distance','Area','Point'].forEach(m => {
+            const b = document.getElementById('measure'+m+'Btn');
+            if (b) b.style.background = 'rgba(255,255,255,0.07)';
+        });
+    };
+
+    function _stop() {
+        _mode = null; _pts = []; window._measureActive = false;
+        window._measureHandleClick = null; window._measureHandleDblClick = null;
+        if (_moveHandler) { _moveHandler.remove(); _moveHandler = null; }
+        const view = window._inlineMapView;
+        if (view) view.container.style.cursor = '';
+        _clearGraphics(); _lineGraphic = null;
+    }
+    function _addDot(pt) {
+        const view = window._inlineMapView, mods = window.__inlineMapModules;
+        if (!view || !mods) return;
+        const { Point, Graphic, palGrid } = mods;
+        const g = new Graphic({ geometry: new Point({ x: pt.x, y: pt.y, spatialReference: palGrid }), symbol: { type:'simple-marker', style:'circle', color:[201,168,76,1], size:'9px', outline:{ color:[255,255,255,1], width:1.5 } } });
+        view.graphics.add(g); _graphics.push(g);
+    }
+    function _redrawLine(close) {
+        const view = window._inlineMapView, mods = window.__inlineMapModules;
+        if (!view || !mods || _pts.length < 2) return;
+        const { Graphic, palGrid } = mods;
+        if (_lineGraphic) { try { view.graphics.remove(_lineGraphic); } catch(e){} }
+        let pathPts = _pts.map(p => [p.x, p.y]);
+        if (close && _mode === 'area') pathPts.push(pathPts[0]);
+        _lineGraphic = new Graphic({ geometry: { type:'polyline', paths:[pathPts], spatialReference: palGrid }, symbol: { type:'simple-line', color:[201,168,76,1], width:2.5, style:'solid' } });
+        view.graphics.add(_lineGraphic);
+    }
+    function _redrawPreviewLine(movePt) {
+        const view = window._inlineMapView, mods = window.__inlineMapModules;
+        if (!view || !mods) return;
+        const { Graphic, palGrid } = mods;
+        if (_previewGraphic) { try { view.graphics.remove(_previewGraphic); } catch(e){} }
+        const lastPt = _pts[_pts.length - 1];
+        _previewGraphic = new Graphic({ geometry: { type:'polyline', paths:[[[lastPt.x,lastPt.y],[movePt.x,movePt.y]]], spatialReference: palGrid }, symbol: { type:'simple-line', color:[201,168,76,0.5], width:1.5, style:'dash' } });
+        view.graphics.add(_previewGraphic);
+    }
+    function _calcAndShow(final) {
+        if (_mode === 'distance') {
+            let total = 0;
+            for (let i = 1; i < _pts.length; i++) { const dx=_pts[i].x-_pts[i-1].x, dy=_pts[i].y-_pts[i-1].y; total+=Math.sqrt(dx*dx+dy*dy); }
+            const label = total >= 1000 ? (total/1000).toFixed(3)+' كم' : total.toFixed(2)+' م';
+            _showResult('المسافة الإجمالية', label, final?'انتهى القياس':'دبل كليك للإنهاء — نقاط: '+_pts.length);
+        } else if (_mode === 'area') {
+            if (_pts.length < 3) { _showResult('قياس مساحة','نقاط: '+_pts.length,'دبل كليك للإنهاء (3 نقاط على الأقل)'); return; }
+            let area = 0;
+            for (let i = 0; i < _pts.length; i++) { const j=(i+1)%_pts.length; area+=_pts[i].x*_pts[j].y; area-=_pts[j].x*_pts[i].y; }
+            area = Math.abs(area) / 2;
+            const label = area >= 10000 ? (area/10000).toFixed(3)+' هكتار' : area.toFixed(2)+' م²';
+            _showResult('المساحة', label, final?'انتهى القياس':'دبل كليك للإنهاء — نقاط: '+_pts.length);
+        }
+    }
+    function _clearGraphics() {
+        const view = window._inlineMapView; if (!view) return;
+        _graphics.forEach(g => { try { view.graphics.remove(g); } catch(e){} }); _graphics = [];
+        if (_lineGraphic) { try { view.graphics.remove(_lineGraphic); } catch(e){} _lineGraphic = null; }
+        if (_previewGraphic) { try { view.graphics.remove(_previewGraphic); } catch(e){} _previewGraphic = null; }
+    }
+    function _showResult(title, value, sub) {
+        const res = document.getElementById('measureResult');
+        const txt = document.getElementById('measureResultText');
+        const subEl = document.getElementById('measureResultSub');
+        if (!res) return;
+        res.style.display = 'block';
+        txt.innerHTML = '<span style="color:rgba(255,255,255,0.5);font-size:0.65rem;display:block;margin-bottom:2px;">'+title+'</span>'
+                      + '<span style="font-size:0.95rem;font-weight:800;color:#C9A84C;">'+value+'</span>';
+        if (subEl) subEl.textContent = sub || '';
+    }
+})();
+
+// ══ تشغيل ══
+initInlineMap();
+</script>
+<!-- ══ لوحة أدوات القياس (body-level لتعمل مع هيدر مخفي) ══ -->
+<div id="measurePanel" style="display:none; position:fixed; z-index:9999;
+    min-width:240px;
+    background:linear-gradient(160deg,#1B3A40f8,#243f45f8);
+    border:1px solid rgba(201,168,76,0.45); border-radius:10px;
+    box-shadow:0 8px 28px rgba(0,0,0,0.55); backdrop-filter:blur(10px);
+    padding:12px; font-family:'Cairo',sans-serif; direction:rtl;">
+    <div style="font-size:0.75rem;font-weight:800;color:#C9A84C;margin-bottom:10px;border-bottom:1px solid rgba(201,168,76,0.25);padding-bottom:6px;display:flex;align-items:center;gap:5px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="10" rx="2"/>
+            <line x1="6" y1="11" x2="6" y2="14"/><line x1="10" y1="11" x2="10" y2="13"/>
+            <line x1="14" y1="11" x2="14" y2="13"/><line x1="18" y1="11" x2="18" y2="14"/>
+        </svg>
+        أدوات القياس
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+        <button id="measureDistBtn" onclick="activateMeasure('distance');event.stopPropagation();" style="flex:1;min-width:70px;background:rgba(255,255,255,0.07);border:1px solid rgba(201,168,76,0.3);border-radius:7px;color:#FAF7F2;cursor:pointer;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.65rem;font-family:'Cairo',sans-serif;transition:all 0.2s;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <polyline points="5 9 2 12 5 15"/><polyline points="19 9 22 12 19 15"/>
+                <line x1="8" y1="10" x2="8" y2="14"/><line x1="12" y1="10" x2="12" y2="14"/><line x1="16" y1="10" x2="16" y2="14"/>
+            </svg>
+            مسافة
+        </button>
+        <button id="measureAreaBtn" onclick="activateMeasure('area');event.stopPropagation();" style="flex:1;min-width:70px;background:rgba(255,255,255,0.07);border:1px solid rgba(201,168,76,0.3);border-radius:7px;color:#FAF7F2;cursor:pointer;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.65rem;font-family:'Cairo',sans-serif;transition:all 0.2s;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 20 12 4 21 20 3 20"/>
+            </svg>
+            مساحة
+        </button>
+        <button id="measurePointBtn" onclick="activateMeasure('point');event.stopPropagation();" style="flex:1;min-width:70px;background:rgba(255,255,255,0.07);border:1px solid rgba(201,168,76,0.3);border-radius:7px;color:#FAF7F2;cursor:pointer;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.65rem;font-family:'Cairo',sans-serif;transition:all 0.2s;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="10" r="4"/><line x1="12" y1="14" x2="12" y2="22"/>
+                <line x1="8" y1="22" x2="16" y2="22"/>
+            </svg>
+            إحداثيات
+        </button>
+    </div>
+    <div id="measureResult" style="display:none;background:rgba(0,0,0,0.25);border:1px solid rgba(201,168,76,0.25);border-radius:7px;padding:8px 12px;font-size:0.8rem;color:#FAF7F2;direction:ltr;text-align:left;">
+        <div id="measureResultText" style="font-weight:700;color:#C9A84C;"></div>
+        <div id="measureResultSub" style="font-size:0.68rem;color:rgba(255,255,255,0.45);margin-top:2px;"></div>
+    </div>
+    <button onclick="clearMeasure()" style="margin-top:8px;width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:7px;color:rgba(255,255,255,0.6);cursor:pointer;padding:6px;font-family:'Cairo',sans-serif;font-size:0.72rem;transition:all 0.2s;">
+        مسح القياس
+    </button>
+</div>
+
+<!-- ══ لوحة البحث بالإحداثيات (body-level) ══ -->
+<div id="topSearchDropdown" style="display:none; position:fixed; z-index:9999;
+    width:230px;
+    background:linear-gradient(160deg,#1B3A40f8,#243f45f8);
+    border:1px solid rgba(201,168,76,0.45); border-radius:10px;
+    box-shadow:0 8px 28px rgba(0,0,0,0.55); backdrop-filter:blur(10px);
+    padding:12px; font-family:'Cairo',sans-serif; direction:rtl;">
+    <div style="font-size:0.72rem;font-weight:800;color:#C9A84C;margin-bottom:8px;border-bottom:1px solid rgba(201,168,76,0.2);padding-bottom:6px;display:flex;align-items:center;gap:5px;">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        البحث بالإحداثيات
+    </div>
+    <div style="margin-bottom:8px;">
+        <label style="font-size:0.7rem;color:rgba(255,255,255,0.5);font-weight:600;display:block;margin-bottom:4px;">نظام الإحداثيات</label>
+        <select id="coordSystemSelect" onchange="onCoordSystemChange()" style="width:100%;background:#243f45;border:1px solid rgba(201,168,76,0.4);border-radius:6px;color:#FAF7F2;font-family:'Cairo',sans-serif;font-size:0.75rem;padding:5px 8px;outline:none;cursor:pointer;">
+            <option value="palGrid">Palestine Grid 1923</option>
+            <option value="latlong">WGS84 (Lat/Lng)</option>
+            <option value="ddm">DDM (درجة دقيقة)</option>
+        </select>
+    </div>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:5px 8px;align-items:center;margin-bottom:8px;">
+        <span id="topSearchLabelX" style="font-size:0.7rem;color:rgba(255,255,255,0.5);font-weight:600;">X</span>
+        <input type="number" id="topSearchX" placeholder="173062" step="0.01" style="background:rgba(255,255,255,0.08);border:1px solid rgba(201,168,76,0.35);border-radius:6px;padding:5px 9px;color:#FAF7F2;font-family:'Cairo',sans-serif;font-size:0.82rem;outline:none;direction:ltr;text-align:left;width:100%;box-sizing:border-box;">
+        <span id="topSearchLabelY" style="font-size:0.7rem;color:rgba(255,255,255,0.5);font-weight:600;">Y</span>
+        <input type="number" id="topSearchY" placeholder="150867" step="0.01" style="background:rgba(255,255,255,0.08);border:1px solid rgba(201,168,76,0.35);border-radius:6px;padding:5px 9px;color:#FAF7F2;font-family:'Cairo',sans-serif;font-size:0.82rem;outline:none;direction:ltr;text-align:left;width:100%;box-sizing:border-box;">
+    </div>
+    <div id="topSearchError" style="font-size:0.68rem;color:#e74c3c;text-align:center;display:none;">⚠ إحداثيات غير صحيحة</div>
+    <button onclick="doTopSearch()" style="width:100%;background:linear-gradient(135deg,#C9A84C,#a8852e);color:#1B3A40;border:none;border-radius:8px;padding:7px 10px;font-family:'Cairo',sans-serif;font-weight:800;font-size:0.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1B3A40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        انتقل إلى الموقع
+    </button>
+</div>
+
+</body>
+</html>

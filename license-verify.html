@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحقق من رخصة الإعمار</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body {
+            font-family:'Cairo',sans-serif; background:#f0ece4;
+            min-height:100vh; display:flex; align-items:center;
+            justify-content:center; padding:20px;
+        }
+        .card {
+            background:#fff; border-radius:16px;
+            box-shadow:0 4px 30px rgba(0,0,0,.12);
+            width:100%; max-width:620px; overflow:hidden;
+        }
+        /* ── هيدر ── */
+        .card-header {
+            background:linear-gradient(135deg,#1a3a5c 0%,#2e6da4 100%);
+            padding:24px 20px; text-align:center; color:#fff;
+        }
+        .card-header img { width:64px; margin-bottom:8px; }
+        .card-header h1 { font-size:1.1em; font-weight:800; margin-bottom:3px; }
+        .card-header p  { font-size:.78em; opacity:.85; }
+        /* ── حالة ── */
+        .vc-status { padding:20px; text-align:center; }
+        .s-icon  { font-size:3.2em; display:block; margin-bottom:8px; }
+        .s-title { font-size:1.2em; font-weight:700; margin-bottom:6px; }
+        .s-valid   { color:#1e8449; }
+        .s-invalid { color:#c0392b; }
+        .s-loading { color:#2980b9; }
+        .s-sub { font-size:.82em; color:#666; }
+        /* ── جسم ── */
+        .vc-body { padding:0 20px 20px; }
+        .sec-title {
+            font-size:.8em; font-weight:700; color:#999;
+            margin:14px 0 8px; border-bottom:1px solid #eee; padding-bottom:5px;
+        }
+        .fields { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .field { background:#f8f6f0; border-radius:8px; padding:8px 12px; }
+        .field .fl { font-size:.7em; color:#aaa; margin-bottom:2px; }
+        .field .fv { font-size:.85em; font-weight:600; color:#222; }
+        .field.full { grid-column:1/-1; }
+        /* ── شارة صلاحية ── */
+        .badge {
+            display:inline-flex; align-items:center; gap:6px;
+            padding:5px 14px; border-radius:20px; font-size:.82em; font-weight:700; margin-top:14px;
+        }
+        .b-ok  { background:#d5f5e3; color:#1e8449; border:1.5px solid #a9dfbf; }
+        .b-exp { background:#fde8e4; color:#c0392b; border:1.5px solid #f5b7b1; }
+        .b-warn{ background:#fef9e7; color:#b7950b; border:1.5px solid #f9e79f; }
+        /* ── خطأ ── */
+        .err-box {
+            margin:0 20px 20px; background:#fde8e4;
+            border:1.5px solid #f5b7b1; border-radius:10px;
+            padding:14px; font-size:.82em; color:#922b21;
+            text-align:center; display:none;
+        }
+        /* ── spinner ── */
+        .spin {
+            width:44px; height:44px; border:4px solid #e0e0e0;
+            border-top-color:#2980b9; border-radius:50%;
+            animation:spin .8s linear infinite; margin:0 auto 12px;
+        }
+        @keyframes spin { to { transform:rotate(360deg); } }
+        /* ── زر فتح ── */
+        .btn-open {
+            display:block; margin:14px auto 0; padding:9px 24px;
+            background:#1a3a5c; color:#fff; border:none; border-radius:8px;
+            font-size:.85em; font-weight:700; cursor:pointer;
+            font-family:'Cairo',sans-serif; text-decoration:none;
+            text-align:center; width:fit-content;
+        }
+        .btn-open:hover { background:#2e6da4; }
+        /* ── فوتر ── */
+        .card-footer {
+            background:#f8f6f0; padding:12px 20px; text-align:center;
+            font-size:.72em; color:#aaa; border-top:1px solid #eee;
+        }
+        @media (max-width:480px) { .fields { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+<div class="card">
+
+    <div class="card-header">
+        <img src="logo_license.png" alt="شعار فلسطين" onerror="this.style.display='none'">
+        <h1>التحقق من رخصة الإعمار</h1>
+        <p>دولة فلسطين — وزارة الحكم المحلي — دائرة التنظيم وترخيص الأبنية</p>
+    </div>
+
+    <div class="vc-status" id="vcStatus">
+        <div class="spin"></div>
+        <div class="s-title s-loading">جارٍ التحقق...</div>
+        <div class="s-sub" id="vcSub">يرجى الانتظار</div>
+    </div>
+
+    <div class="err-box" id="vcErr"></div>
+
+    <div class="vc-body" id="vcBody" style="display:none;">
+        <div class="sec-title">معلومات الرخصة</div>
+        <div class="fields">
+            <div class="field"><div class="fl">رقم الرخصة</div>   <div class="fv" id="f-id">—</div></div>
+            <div class="field"><div class="fl">تاريخ الإصدار</div> <div class="fv" id="f-date">—</div></div>
+            <div class="field"><div class="fl">المحافظة</div>      <div class="fv" id="f-gov">—</div></div>
+            <div class="field"><div class="fl">رقم الجلسة</div>    <div class="fv" id="f-sess">—</div></div>
+        </div>
+
+        <div class="sec-title">معلومات الموقع</div>
+        <div class="fields">
+            <div class="field"><div class="fl">المدينة / القرية</div><div class="fv" id="f-city">—</div></div>
+            <div class="field"><div class="fl">الحي / الشارع</div>  <div class="fv" id="f-dist">—</div></div>
+            <div class="field"><div class="fl">الحوض</div>          <div class="fv" id="f-basin">—</div></div>
+            <div class="field"><div class="fl">القسيمة</div>        <div class="fv" id="f-parcel">—</div></div>
+        </div>
+
+        <div class="sec-title">صاحب الرخصة</div>
+        <div class="fields">
+            <div class="field"><div class="fl">الاسم</div>        <div class="fv" id="f-owner">—</div></div>
+            <div class="field"><div class="fl">رقم الهوية</div>   <div class="fv" id="f-owid">—</div></div>
+            <div class="field full"><div class="fl">نوع البناء / الاستعمال</div><div class="fv" id="f-usage">—</div></div>
+        </div>
+
+        <div style="text-align:center;">
+            <span class="badge" id="f-badge">—</span>
+        </div>
+        <a id="btnOpen" class="btn-open" href="#" style="display:none;" target="_blank">
+            📄 فتح الرخصة الكاملة
+        </a>
+    </div>
+
+    <div class="card-footer">
+        تم إصدار هذا الرمز إلكترونياً — للتحقق الميداني فقط<br>
+        analytics.geomolg.ps
+    </div>
+
+</div>
+
+<script>
+// ── قراءة الـ id من URL ───────────────────────────────────
+const urlId = new URLSearchParams(window.location.search).get('id')?.trim() || '';
+
+// ── عرض الحالة ───────────────────────────────────────────
+function showStatus(icon, title, sub, cls) {
+    document.getElementById('vcStatus').innerHTML =
+        `<span class="s-icon">${icon}</span>
+         <div class="s-title ${cls}">${title}</div>
+         <div class="s-sub">${sub}</div>`;
+}
+
+// ── ملء الحقول ───────────────────────────────────────────
+function set(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val || '—';
+}
+
+function fillFields(r) {
+    set('f-id',     r.LicenseID    || r.licenseId    || r.id);
+    set('f-date',   r.LicenseIssueDate || r.licenseIssueDate || r.issueDate);
+    set('f-gov',    r.Governorate  || r.governorate);
+    set('f-sess',   r.SessionNumber|| r.sessionNumber);
+    set('f-city',   r.City         || r.city);
+    set('f-dist',   r.District     || r.district);
+    set('f-basin',  r.BasinNumber  || r.basinNumber);
+    set('f-parcel', r.ParcelNumber || r.parcelNumber);
+    set('f-owner',  r.OwnerName    || r.ownerName);
+    set('f-owid',   r.OwnerId      || r.ownerId);
+    set('f-usage',  [r.UsageType || r.usageType, r.ProcedureType || r.procedureType].filter(Boolean).join(' — '));
+
+    // ── شارة صلاحية (افتراض 2 سنة) ──
+    const badge = document.getElementById('f-badge');
+    const raw   = r.LicenseIssueDate || r.licenseIssueDate || r.issueDate || '';
+    if (raw) {
+        const parts = raw.split(/[\/\-\.]/);
+        if (parts.length === 3) {
+            const [a,b,c] = parts.map(Number);
+            const d = c > 1900 ? new Date(c,b-1,a) : new Date(a,b-1,c);
+            const exp = new Date(d); exp.setFullYear(exp.getFullYear() + 2);
+            const diff = Math.ceil((exp - new Date()) / 864e5);
+            if (diff < 0) {
+                badge.textContent = '⛔ انتهت صلاحية الرخصة';
+                badge.className = 'badge b-exp';
+            } else if (diff <= 60) {
+                badge.textContent = `⚠ تنتهي خلال ${diff} يوم`;
+                badge.className = 'badge b-warn';
+            } else {
+                badge.textContent = `✔ سارية حتى ${exp.toLocaleDateString('ar-PS')}`;
+                badge.className = 'badge b-ok';
+            }
+        }
+    } else { badge.style.display = 'none'; }
+
+    // ── زر فتح الرخصة ──
+    const id = r.LicenseID || r.licenseId || r.id || '';
+    if (id) {
+        const btn = document.getElementById('btnOpen');
+        btn.href = `/index.html?edit=${encodeURIComponent(id)}`;
+        btn.style.display = 'block';
+    }
+}
+
+// ── جلب من API ────────────────────────────────────────────
+async function fetchRecord(id) {
+    for (const url of [`/api/licenses/${encodeURIComponent(id)}`, `/api/applications/${encodeURIComponent(id)}`]) {
+        try {
+            const res = await fetch(url, { headers: { Accept: 'application/json' } });
+            if (!res.ok) continue;
+            const data = await res.json();
+            const rec  = data.record || data.data || (data.success === false ? null : data);
+            if (rec && (rec.LicenseID || rec.licenseId || rec.id)) return rec;
+        } catch (_) {}
+    }
+    return null;
+}
+
+// ── الدالة الرئيسية ───────────────────────────────────────
+async function main() {
+    if (!urlId || urlId === 'UNKNOWN') {
+        showStatus('❌', 'رابط غير صالح', 'لم يتم العثور على رقم رخصة في الرابط', 's-invalid');
+        const err = document.getElementById('vcErr');
+        err.style.display = 'block';
+        err.textContent   = 'الرجاء التحقق من أن الرابط صحيح أو مسح الرمز مجدداً.';
+        return;
+    }
+
+    document.getElementById('vcSub').textContent = `رقم الرخصة: ${urlId}`;
+
+    const rec = await fetchRecord(urlId);
+
+    if (!rec) {
+        showStatus('❌', 'لم يتم العثور على الرخصة', `لا توجد رخصة بالرقم: ${urlId}`, 's-invalid');
+        const err = document.getElementById('vcErr');
+        err.style.display = 'block';
+        err.textContent   = 'تأكد من صحة الرقم أو تواصل مع الجهة المصدِرة.';
+        return;
+    }
+
+    showStatus('✅', 'رخصة موثّقة وصحيحة', 'تم التحقق من صحة هذه الرخصة في قاعدة البيانات', 's-valid');
+    document.getElementById('vcBody').style.display = 'block';
+    fillFields(rec);
+}
+
+main();
+</script>
+</body>
+</html>
